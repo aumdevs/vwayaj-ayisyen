@@ -10,6 +10,7 @@ import {
   ExternalLink,
   FileBadge2,
   GraduationCap,
+  HeartPulse,
   House,
   Landmark,
   MessageCircle,
@@ -20,7 +21,7 @@ import {
   UsersRound,
   X
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   DESTINATION_COPY,
   getConsularHelp,
@@ -157,6 +158,24 @@ const chileTopics = {
       {
         title: "Kenbe prèv yo",
         body: "Konsève anons, foto, kontra, resi ak mesaj enpòtan yo. Pa voye depo sèlman paske yon moun di gen anpil lòt kliyan k ap tann."
+      }
+    ]
+  },
+  health: {
+    intro:
+      "Pou swen sante nan Chili, premye etap la se konnen ki sant sante ki toupre kay ou epi kijan enskripsyon an fèt selon sitiyasyon ou.",
+    items: [
+      {
+        title: "Nan yon ijans",
+        body: "Si lavi yon moun an danje, chèche èd ijans touswit. Pa tann yon demach papye fini anvan ou chèche swen."
+      },
+      {
+        title: "Enskripsyon ak FONASA",
+        body: "FONASA se sistèm sante piblik la. Kondisyon enskripsyon yo depann de estati ou ak dokiman ou genyen; verifye yo nan sant sante lokal la oswa sou paj FONASA."
+      },
+      {
+        title: "Pwoteje enfòmasyon sante ou",
+        body: "Pa pataje dyagnostik, rezilta egzamen oswa nimewo idantite nan gwoup piblik. Bay enfòmasyon sa yo sèlman bay pwofesyonèl sante ki responsab swen ou."
       }
     ]
   },
@@ -307,6 +326,24 @@ const brazilTopics = {
       }
     ]
   },
+  health: {
+    intro:
+      "Nan Brezil, SUS se sistèm sante piblik la. Lè ou konnen ki inite sante ki toupre kay ou, li pi fasil pou w jwenn swen regilye.",
+    items: [
+      {
+        title: "Nan yon ijans",
+        body: "Si lavi yon moun an danje, rele SAMU nan 192 oswa ale nan sèvis ijans ki pi pre a. Pa tann yon demach papye fini."
+      },
+      {
+        title: "Swen regilye ak kat SUS",
+        body: "Ale nan inite sante katye ou a (UBS) pou w enskri epi fè kat SUS ou. Mande ki dokiman yo bezwen; yo ka varye selon vil la."
+      },
+      {
+        title: "Pwoteje enfòmasyon sante ou",
+        body: "Pa pataje dyagnostik, rezilta egzamen oswa nimewo dokiman nan gwoup piblik. Bay enfòmasyon sa yo sèlman bay pwofesyonèl sante ki responsab swen ou."
+      }
+    ]
+  },
   study: {
     intro:
       "Pou etidye nan Brezil, chwazi yon enstitisyon serye, konprann kondisyon admisyon li epi verifye ki estati migratwa pwogram nan mande.",
@@ -381,6 +418,16 @@ export function MobileCountryGuide({ country, whatsappNumber }: MobileCountryGui
   const [actionOpen, setActionOpen] = useState(false);
   const [residence, setResidence] = useState<ResidenceCountryCode | "">("");
   const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const id = window.location.hash.replace("#", "");
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (target instanceof HTMLDetailsElement) {
+      target.open = true;
+      target.scrollIntoView({ block: "start" });
+    }
+  }, []);
   const destination = DESTINATION_COPY[country];
   const guide = COUNTRY_MIGRATION_GUIDES[country];
   const consularHelp = residence ? getConsularHelp(country, residence) : null;
@@ -488,19 +535,19 @@ export function MobileCountryGuide({ country, whatsappNumber }: MobileCountryGui
     {
       id: "visa",
       icon: FileBadge2,
-      title: "Koze viza Brezil",
+      title: "Viza pou Brezil",
       content: sections[0].content
     },
     {
       id: "work",
       icon: BriefcaseBusiness,
-      title: "Koze travay nan Brezil",
+      title: "Travay nan Brezil",
       content: <CountryTopic {...brazilTopics.work} />
     },
     {
       id: "documents",
       icon: Building2,
-      title: "Koze dokiman nan Brezil",
+      title: "Dokiman nan Brezil",
       content: <CountryTopic {...brazilTopics.documents} />
     },
     {
@@ -512,31 +559,37 @@ export function MobileCountryGuide({ country, whatsappNumber }: MobileCountryGui
     {
       id: "safety",
       icon: ShieldCheck,
-      title: "Koze sekirite nan Brezil",
+      title: "Sekirite nan Brezil",
       content: <CountryTopic {...brazilTopics.safety} />
     },
     {
       id: "immigration",
       icon: Route,
-      title: "Koze imigrasyon nan Brezil",
+      title: "Imigrasyon nan Brezil",
       content: <CountryTopic {...brazilTopics.immigration} />
     },
     {
       id: "housing",
       icon: House,
-      title: "Koze lwe ak achte kay nan Brezil",
+      title: "Lwe ak achte kay nan Brezil",
       content: <CountryTopic {...brazilTopics.housing} />
+    },
+    {
+      id: "health",
+      icon: HeartPulse,
+      title: "Sante nan Brezil",
+      content: <CountryTopic {...brazilTopics.health} />
     },
     {
       id: "study",
       icon: GraduationCap,
-      title: "Koze etidye nan Brezil",
+      title: "Etidye nan Brezil",
       content: <CountryTopic {...brazilTopics.study} />
     },
     {
       id: "business",
       icon: Store,
-      title: "Koze fè biznis nan Brezil",
+      title: "Fè biznis nan Brezil",
       content: <CountryTopic {...brazilTopics.business} />
     }
   ] as const;
@@ -544,19 +597,19 @@ export function MobileCountryGuide({ country, whatsappNumber }: MobileCountryGui
     {
       id: "visa",
       icon: FileBadge2,
-      title: "Koze viza Chili",
+      title: "Viza pou Chili",
       content: sections[0].content
     },
     {
       id: "work",
       icon: BriefcaseBusiness,
-      title: "Koze travay nan Chili",
+      title: "Travay nan Chili",
       content: <CountryTopic {...chileTopics.work} />
     },
     {
       id: "documents",
       icon: Building2,
-      title: "Koze dokiman nan Chili",
+      title: "Dokiman nan Chili",
       content: <CountryTopic {...chileTopics.documents} />
     },
     {
@@ -568,35 +621,55 @@ export function MobileCountryGuide({ country, whatsappNumber }: MobileCountryGui
     {
       id: "safety",
       icon: ShieldCheck,
-      title: "Koze sekirite nan Chili",
+      title: "Sekirite nan Chili",
       content: <CountryTopic {...chileTopics.safety} />
     },
     {
       id: "immigration",
       icon: Route,
-      title: "Koze imigrasyon nan Chili",
+      title: "Imigrasyon nan Chili",
       content: <CountryTopic {...chileTopics.immigration} />
     },
     {
       id: "housing",
       icon: House,
-      title: "Koze lwe ak achte kay nan Chili",
+      title: "Lwe ak achte kay nan Chili",
       content: <CountryTopic {...chileTopics.housing} />
+    },
+    {
+      id: "health",
+      icon: HeartPulse,
+      title: "Sante nan Chili",
+      content: <CountryTopic {...chileTopics.health} />
     },
     {
       id: "study",
       icon: GraduationCap,
-      title: "Koze etidye nan Chili",
+      title: "Etidye nan Chili",
       content: <CountryTopic {...chileTopics.study} />
     },
     {
       id: "business",
       icon: Store,
-      title: "Koze fè biznis nan Chili",
+      title: "Fè biznis nan Chili",
       content: <CountryTopic {...chileTopics.business} />
     }
   ] as const;
-  const displayedSections = country === "brazil" ? brazilSections : chileSections;
+  const sectionOrder = [
+    "documents",
+    "work",
+    "housing",
+    "health",
+    "visa",
+    "immigration",
+    "community",
+    "safety",
+    "study",
+    "business"
+  ];
+  const displayedSections = [...(country === "brazil" ? brazilSections : chileSections)].sort(
+    (a, b) => sectionOrder.indexOf(a.id) - sectionOrder.indexOf(b.id)
+  );
 
   return (
     <div className={`mobile-country-experience mobile-country-experience-${country}`}>
@@ -620,6 +693,31 @@ export function MobileCountryGuide({ country, whatsappNumber }: MobileCountryGui
         <p className="eyebrow">{destination.overviewTitle}</p>
         <p>{destination.shortIntroduction}</p>
       </section>
+
+      <nav className="mobile-country-topics" aria-label="Sijè prensipal yo">
+        {[
+          { id: "documents", label: "Dokiman" },
+          { id: "work", label: "Travay" },
+          { id: "housing", label: "Kay" },
+          { id: "health", label: "Sante" }
+        ].map((topic) => (
+          <a
+            href={`#${topic.id}`}
+            key={topic.id}
+            onClick={(event) => {
+              event.preventDefault();
+              const target = document.getElementById(topic.id);
+              if (target instanceof HTMLDetailsElement) {
+                target.open = true;
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+                window.history.replaceState(null, "", `#${topic.id}`);
+              }
+            }}
+          >
+            {topic.label}
+          </a>
+        ))}
+      </nav>
 
       <section
         className="mobile-country-accordions"
@@ -669,7 +767,7 @@ export function MobileCountryGuide({ country, whatsappNumber }: MobileCountryGui
                 value={residence}
               >
                 <option value="">Chwazi yon peyi</option>
-                {RESIDENCE_COUNTRIES.map((item) => (
+                {RESIDENCE_COUNTRIES.filter((item) => item.code !== country).map((item) => (
                   <option key={item.code} value={item.code}>
                     {item.label}
                   </option>

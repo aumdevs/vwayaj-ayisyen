@@ -17,9 +17,11 @@ const SUBTITLES: Record<string, string> = {
 
 export function TravelResidenceSelector({ destination }: { destination: AgencyDestination }) {
   const destinationCopy = DESTINATION_COPY[destination];
-  const ordered = ORDER.map((code) =>
-    RESIDENCE_COUNTRIES.find((residence) => residence.code === code)
-  ).filter((residence) => residence !== undefined);
+  // The destination itself never appears as a place of residence:
+  // going to Brazil, Brazil is not in the list; same for Chile.
+  const ordered = ORDER.filter((code) => code !== destination)
+    .map((code) => RESIDENCE_COUNTRIES.find((residence) => residence.code === code))
+    .filter((residence) => residence !== undefined);
 
   return (
     <main className={`travel-selector-page travel-selector-${destination}`}>

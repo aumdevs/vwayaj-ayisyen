@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, Newspaper } from "lucide-react";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/public/ad-slot";
 import { NEWS_ARTICLES } from "@/content/agency";
@@ -19,21 +19,21 @@ export default async function NewsPage({ params, searchParams }: NewsPageProps) 
   const requestedCountry = Array.isArray(query.country) ? undefined : query.country;
   const country =
     requestedCountry === "chile" ? "Chili" : requestedCountry === "brazil" ? "Brezil" : null;
-  const articles = country
-    ? NEWS_ARTICLES.filter((article) => article.country === country)
-    : NEWS_ARTICLES;
+  const articles = [...NEWS_ARTICLES]
+    .filter((article) => !country || article.country === country)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
   return (
     <div className="news-experience">
       <header className="news-index-header">
         <div className="shell">
-          <p className="eyebrow">
-            <Sparkles aria-hidden="true" size={16} /> Enfòmasyon ki konte pou ou
+          <p className="news-header-badge">
+            <Newspaper aria-hidden="true" size={18} /> Pou Ayisyen nan Chili ak Brezil
           </p>
           <h1>Nouvèl enpòtan</h1>
           <p>
-            Sa k ap chanje sou viza, rezidans, dokiman ak lavi chak jou—eksplike klè pou kominote
-            ayisyèn nan.
+            Sa k ap pase ak Ayisyen k ap viv Chili ak Brezil: papye, travay, fanmi ak lavi chak jou.
+            Nou eksplike l klè, an kreyòl.
           </p>
           <div className="news-country-filters" aria-label="Filtre nouvèl yo">
             <Link aria-current={!country ? "page" : undefined} href={localizedPath("ht", "news")}>
@@ -75,6 +75,7 @@ export default async function NewsPage({ params, searchParams }: NewsPageProps) 
               <div className="news-card-copy">
                 <div>
                   <span>{article.country}</span>
+                  {article.sourceName ? <span>{article.sourceName}</span> : null}
                   <time dateTime={article.publishedAt}>
                     <CalendarDays aria-hidden="true" size={14} />
                     {formatLocalizedDate(article.publishedAt, "ht")}

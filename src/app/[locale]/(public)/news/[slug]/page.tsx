@@ -67,6 +67,12 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
           ) : null}
         </div>
         <AdSlot placement="article" />
+        <p className="news-article-source">
+          Sous nouvèl la:{" "}
+          <a href={article.sourceUrl} rel="noreferrer" target="_blank">
+            {article.sourceName ?? "paj ofisyèl la"}
+          </a>
+        </p>
         <nav className="news-article-actions" aria-label="Apre nouvèl la">
           <SaveNewsButton initialSaved={initialSaved} signedIn={Boolean(viewer)} slug={slug} />
           <Link className="button button-quiet" href={localizedPath("ht", "news")}>

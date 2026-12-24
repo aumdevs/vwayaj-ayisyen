@@ -11,7 +11,7 @@ import {
   FileText,
   HeartPulse,
   House,
-  MessageCircle,
+  MessageCircle
 } from "lucide-react";
 import { useState } from "react";
 import {
@@ -48,11 +48,15 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
       <section className="desktop-agency-home" aria-labelledby="desktop-agency-title">
         <div className="shell desktop-agency-grid">
           <div className="desktop-agency-copy">
-            <p className="eyebrow">Ajans Vwayaj Ayisyen</p>
-            <h1 id="desktop-agency-title">Ou vle ale Chili oswa Brezil?</h1>
+            <p className="eyebrow">Vwayaj Ayisyen</p>
+            <h1 id="desktop-agency-title">Byenvini sou Vwayaj Ayisyen</h1>
             <p>
-              Chwazi Chili oswa Brezil. N ap montre w chemen ki koresponn ak peyi kote w ap viv la,
-              epi w ap deside si w vle fè demach la poukont ou oswa mande nou èd.
+              Isit la w ap jwenn enfòmasyon klè pou w prepare vwayaj ou pou Chili oswa Brezil:
+              dokiman, travay, kay ak sante, etap pa etap, an kreyòl senp.
+            </p>
+            <p className="simple-home-note">
+              Sonje byen: nou pataje enfòmasyon sèlman. Nou pa òganize vwayaj, epi nou pa ka pwomèt
+              ou yon viza.
             </p>
             <p className="simple-home-seal">
               <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • san pwomès viza
@@ -102,11 +106,13 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
                     value={residence}
                   >
                     <option value="">Chwazi yon peyi</option>
-                    {RESIDENCE_COUNTRIES.map((country) => (
-                      <option key={country.code} value={country.code}>
-                        {country.label}
-                      </option>
-                    ))}
+                    {RESIDENCE_COUNTRIES.filter((country) => country.code !== destination).map(
+                      (country) => (
+                        <option key={country.code} value={country.code}>
+                          {country.label}
+                        </option>
+                      )
+                    )}
                   </select>
                   <ChevronDown aria-hidden="true" size={18} />
                 </span>
@@ -164,9 +170,9 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
               Bonjou, {displayName}. {dailyMessage}
             </p>
           ) : null}
-          <h1 id="mobile-home-title">Ou vle ale Chili oswa Brezil?</h1>
+          <h1 id="mobile-home-title">Byenvini sou Vwayaj Ayisyen</h1>
           <p className="simple-home-intro">
-            Nou eksplike w etap pa etap, an kreyòl senp, sa lalwa di.
+            Isit la w ap jwenn enfòmasyon klè pou w prepare vwayaj ou pou Chili oswa Brezil.
           </p>
           <p className="simple-home-seal">
             <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • san pwomès viza
@@ -229,6 +235,10 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
             </div>
           </section>
 
+          <p className="simple-home-note">
+            <strong>Sonje byen:</strong> nou pataje enfòmasyon sèlman. Nou pa òganize vwayaj, epi
+            nou pa ka pwomèt ou yon viza.
+          </p>
         </div>
       </section>
     </>

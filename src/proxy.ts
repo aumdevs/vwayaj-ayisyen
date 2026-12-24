@@ -9,7 +9,8 @@ function buildContentSecurityPolicy(nonce: string): string {
   const connectSources = ["'self'"];
   const scriptSources = ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'"];
   const frameSources: string[] = [];
-  const imageSources = ["'self'", "blob:", "data:"];
+  // img.youtube.com serves the real video thumbnails shown before the click.
+  const imageSources = ["'self'", "blob:", "data:", "https://img.youtube.com"];
   const firebase = getFirebasePublicConfig();
   if (firebase) {
     connectSources.push(

@@ -117,7 +117,7 @@ const spanishTerms: LegalDocumentContent = {
       title: "5. Cambios y contacto",
       paragraphs: [
         "Podemos corregir, actualizar o retirar contenido para mantener las guías útiles y seguras. La versión y la fecha vigentes aparecen en esta página.",
-        `Para comunicar un enlace incorrecto, escribe a ${LEGAL_ENTITY.email.support}.`
+        `Para preguntas generales, escribe a ${LEGAL_ENTITY.email.support}.`
       ]
     }
   ]
@@ -167,7 +167,7 @@ const portugueseTerms: LegalDocumentContent = {
       title: "5. Alterações e contato",
       paragraphs: [
         "Podemos corrigir, atualizar ou retirar conteúdo para manter os guias úteis e seguros. A versão e a data vigentes aparecem nesta página.",
-        `Para comunicar um link incorreto, escreva para ${LEGAL_ENTITY.email.support}.`
+        `Para perguntas gerais, escreva para ${LEGAL_ENTITY.email.support}.`
       ]
     }
   ]
