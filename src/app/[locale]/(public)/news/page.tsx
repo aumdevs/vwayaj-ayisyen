@@ -30,26 +30,26 @@ export default async function NewsPage({ params, searchParams }: NewsPageProps) 
           <p className="eyebrow">
             <Sparkles aria-hidden="true" size={16} /> Enfòmasyon ki konte pou ou
           </p>
-          <h1>Dènye nouvèl sou Chili ak Brezil</h1>
+          <h1>Nouvèl enpòtan</h1>
           <p>
             Sa k ap chanje sou viza, rezidans, dokiman ak lavi chak jou—eksplike klè pou kominote
             ayisyèn nan.
           </p>
           <div className="news-country-filters" aria-label="Filtre nouvèl yo">
             <Link aria-current={!country ? "page" : undefined} href={localizedPath("ht", "news")}>
-              Tout
+              TOUT
             </Link>
             <Link
               aria-current={country === "Chili" ? "page" : undefined}
               href={{ pathname: localizedPath("ht", "news"), query: { country: "chile" } }}
             >
-              Chili
+              CHILI
             </Link>
             <Link
               aria-current={country === "Brezil" ? "page" : undefined}
               href={{ pathname: localizedPath("ht", "news"), query: { country: "brazil" } }}
             >
-              Brezil
+              BREZIL
             </Link>
           </div>
         </div>

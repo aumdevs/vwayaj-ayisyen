@@ -8647,3 +8647,761 @@ h3 {
   overflow: hidden;
   text-align: center;
 }
+
+/* ===== Rediseño simple completo (aprobado por Wood, 2026-12-24) =====
+   Móvil primero, gente básica: colores claros, botones enormes,
+   lista ordenada, encabezado limpio sin avión. */
+.simple-page {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 1.1rem 7rem;
+  background: #f4f8fc;
+}
+.simple-page h1 {
+  margin: 0;
+  color: #0a2e5c;
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.simple-page-intro {
+  margin: 0.9rem 0 1.6rem;
+  color: #40536b;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+.simple-countries .simple-country-buttons {
+  display: grid;
+  gap: 0.9rem;
+}
+.simple-countries .simple-country-button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 6.2rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1.25rem;
+  color: #fff;
+  text-decoration: none;
+}
+.simple-countries .simple-country-brazil {
+  background: #00913f;
+}
+.simple-countries .simple-country-chile {
+  background: #0067c8;
+}
+.simple-countries .simple-country-flag {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 3px solid #fff;
+  border-radius: 1rem;
+  background: #fff;
+  font-size: 2.3rem;
+}
+.simple-countries .simple-country-button strong {
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+}
+.simple-countries .simple-country-button small {
+  display: block;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.simple-countries .simple-country-arrow {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #ffd900;
+  color: #10233c;
+}
+.simple-countries .simple-country-chile .simple-country-arrow {
+  background: #d52b1e;
+  color: #fff;
+}
+.simple-home-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.4rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #10233c;
+  font-weight: 800;
+}
+.simple-home-seal svg {
+  color: #00913f;
+}
+
+/* Selector de país de origen (imagen A) */
+.travel-selector-page {
+  background: #f4f8fc;
+}
+.travel-selector-panel {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 1.1rem 7rem;
+}
+.travel-selector-panel > h1 {
+  margin: 0;
+  color: #0a2e5c;
+  font-size: clamp(2rem, 8.5vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.travel-selector-intro {
+  margin: 0.9rem 0 1.6rem;
+  color: #40536b;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+.travel-residence-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+.travel-residence-button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5.6rem;
+  padding: 1rem 1.2rem;
+  border-radius: 1.25rem;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgb(7 21 46 / 16%);
+}
+.travel-residence-button strong {
+  display: block;
+  font-size: 1.65rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+.travel-residence-button small {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.02rem;
+  font-weight: 650;
+  opacity: 0.92;
+}
+.travel-residence-arrow {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #0a2e5c;
+}
+.travel-residence-haiti {
+  background: #0067c8;
+}
+.travel-residence-dominican-republic {
+  background: #0a2e5c;
+}
+.travel-residence-mexico {
+  background: #00913f;
+}
+.travel-residence-usa {
+  background: #14509e;
+}
+.travel-residence-chile {
+  background: #d52b1e;
+}
+.travel-residence-brazil {
+  background: #00913f;
+}
+.travel-residence-other {
+  background: #5b6b7f;
+}
+.travel-selector-seal {
+  color: #007a34;
+  background: transparent;
+  padding-left: 0;
+}
+
+/* Videos (imagen D) */
+.simple-video-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1.1rem;
+}
+.simple-video-filter {
+  padding: 0.65rem 1.3rem;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: #dbe7f3;
+  color: #0a2e5c;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+.simple-video-filter[aria-pressed="true"] {
+  background: #0a2e5c;
+  color: #fff;
+}
+.simple-video-filter-brezil[aria-pressed="true"] {
+  background: #00913f;
+}
+.simple-video-filter-chili[aria-pressed="true"] {
+  background: #0067c8;
+}
+.simple-video-list {
+  display: grid;
+  gap: 1.1rem;
+}
+.simple-video-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #d7e4f0;
+  border-radius: 1.25rem;
+  background: #fff;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgb(7 21 46 / 8%);
+}
+.simple-video-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 7.5rem;
+  padding: 1.1rem 1.2rem;
+  background: #00913f;
+}
+.simple-video-chile .simple-video-band {
+  background: #0067c8;
+}
+.simple-video-kicker {
+  color: #ffd900;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.simple-video-play {
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #d52b1e;
+}
+.simple-video-copy {
+  display: block;
+  padding: 1.05rem 1.2rem 1.2rem;
+}
+.simple-video-copy strong {
+  display: block;
+  color: #10233c;
+  font-size: 1.35rem;
+  font-weight: 850;
+  line-height: 1.3;
+}
+.simple-video-copy small {
+  display: block;
+  margin-top: 0.35rem;
+  color: #5b6b7f;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.simple-videos-note {
+  margin: 1.1rem 0 0;
+  color: #40536b;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+/* Ayuda / WhatsApp (imagen C) */
+.simple-whatsapp-card {
+  padding: 1.3rem;
+  border: 1px solid #bfe6cd;
+  border-radius: 1.4rem;
+  background: #e9f9ef;
+}
+.simple-whatsapp-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.simple-whatsapp-icon {
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 4.2rem;
+  flex: none;
+  border-radius: 50%;
+  background: #22c55e;
+  color: #fff;
+}
+.simple-whatsapp-head strong {
+  display: block;
+  color: #0a2e5c;
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+.simple-whatsapp-head small {
+  display: block;
+  color: #40536b;
+  font-size: 1.05rem;
+}
+.simple-whatsapp-button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  padding: 1.05rem 1.2rem;
+  border-radius: 1.1rem;
+  background: #22c55e;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+.simple-whatsapp-button .travel-residence-arrow {
+  color: #16a34a;
+}
+.simple-whatsapp-soon {
+  margin: 1rem 0 0;
+  color: #40536b;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.simple-contact-cards {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+.simple-contact-cards > a {
+  display: block;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid #d7e4f0;
+  border-radius: 1.1rem;
+  background: #fff;
+  color: #10233c;
+  text-decoration: none;
+}
+.simple-contact-cards strong {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 850;
+}
+.simple-contact-cards p {
+  margin: 0.35rem 0 0;
+  color: #40536b;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.simple-contact-cards span {
+  display: block;
+  margin-top: 0.35rem;
+  color: #0067c8;
+  font-weight: 750;
+}
+.simple-warning-card {
+  margin-top: 1.4rem;
+  padding: 1.2rem;
+  border: 1px solid #f3d9a4;
+  border-radius: 1.1rem;
+  background: #fff4dd;
+}
+.simple-warning-card strong {
+  color: #b91c1c;
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+.simple-warning-card p {
+  margin: 0.45rem 0 0;
+  color: #40536b;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.simple-contact-note {
+  margin-top: 1.2rem;
+  color: #5b6b7f;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Guía por origen y detalle de país: misma lista ordenada (imagen B) */
+.travel-topics {
+  margin-top: 2rem;
+}
+.travel-topics h2 {
+  color: #10233c;
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+.travel-official-big {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.1rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: 1.2rem;
+  background: #0a2e5c;
+  color: #fff;
+  text-decoration: none;
+}
+.travel-official-big strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+.travel-official-big small {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  /* Encabezado limpio, sin avión */
+  .mobile-app-bar {
+    background: #fff;
+    border-bottom: 1px solid #d7e4f0;
+  }
+  .mobile-app-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+  }
+  .mobile-app-brand-text strong {
+    display: block;
+    color: #0a2e5c;
+    font-size: 1.12rem;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+  }
+  .mobile-app-brand-text small {
+    display: block;
+    color: #5b6b7f;
+    font-size: 0.82rem;
+    font-weight: 650;
+  }
+  .mobile-app-help {
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    background: #e3f0fb;
+    color: #0067c8;
+    font-weight: 900;
+    text-decoration: none;
+  }
+  .mobile-app-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  /* Selector: sin foto que tape, directo a los botones */
+  .travel-selector-hero {
+    display: none;
+  }
+  .travel-selector-page {
+    display: block;
+  }
+  .travel-selector-panel {
+    padding: 1.4rem 1.1rem 7rem;
+  }
+
+  /* Guía por origen: hero claro y pasos en lista */
+  .travel-origin-page {
+    background: #f4f8fc;
+    padding-bottom: 6.5rem;
+  }
+  .travel-origin-hero {
+    min-height: 0;
+    background: #e3f0fb;
+  }
+  .travel-origin-hero > img,
+  .travel-origin-hero > span {
+    display: none;
+  }
+  .travel-origin-hero .shell {
+    padding: 1.4rem 1.1rem 0.4rem;
+  }
+  .travel-origin-hero-card {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+  }
+  .travel-origin-hero h1 {
+    color: #0a2e5c;
+    font-size: clamp(1.9rem, 8.5vw, 2.7rem);
+    font-weight: 900;
+    line-height: 1.12;
+  }
+  .travel-origin-hero p {
+    color: #40536b;
+    font-size: 1.08rem;
+    line-height: 1.55;
+  }
+  .travel-origin-layout {
+    padding: 1.2rem 1.1rem 0;
+  }
+  .travel-step-list {
+    display: grid;
+    gap: 0.9rem;
+    padding: 0;
+    list-style: none;
+  }
+  .travel-step-list > li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+    padding: 1.1rem 1.15rem;
+    border: 1px solid #d7e4f0;
+    border-radius: 1.15rem;
+    background: #fff;
+  }
+  .travel-step-list > li > span {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 50%;
+    background: #00913f;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 900;
+  }
+  .travel-origin-chile .travel-step-list > li > span {
+    background: #0067c8;
+  }
+  .travel-step-list h3 {
+    margin: 0.15rem 0 0.35rem;
+    color: #10233c;
+    font-size: 1.28rem;
+    font-weight: 850;
+  }
+  .travel-step-list p {
+    margin: 0;
+    color: #40536b;
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+  .travel-checklist,
+  .travel-official-panel {
+    margin-top: 1.6rem;
+    padding: 1.2rem;
+    border: 1px solid #d7e4f0;
+    border-radius: 1.15rem;
+    background: #fff;
+  }
+  .travel-checklist li {
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+  .travel-topics .simple-topic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .travel-topics .simple-topic {
+    padding: 1.1rem 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  /* Detalle de país: misma lista, acordeones grandes */
+  .mobile-country-experience {
+    background: #f4f8fc;
+    padding-bottom: 6.5rem;
+  }
+  .mobile-country-banner {
+    min-height: 9rem;
+  }
+  .mobile-country-banner h1 {
+    font-size: 2.4rem;
+    font-weight: 900;
+  }
+  .mobile-country-introduction {
+    padding: 1.2rem 1.1rem 0;
+  }
+  .mobile-country-introduction > p:last-child {
+    color: #40536b;
+    font-size: 1.08rem;
+    line-height: 1.6;
+  }
+  .mobile-country-accordions {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.2rem 1.1rem 0;
+  }
+  .mobile-country-accordions details {
+    border: 1px solid #d7e4f0;
+    border-radius: 1.15rem;
+    background: #fff;
+    overflow: hidden;
+  }
+  .mobile-country-accordions summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.1rem 1.15rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .mobile-country-accordions summary strong {
+    color: #10233c;
+    font-size: 1.22rem;
+    font-weight: 850;
+  }
+  .mobile-accordion-content {
+    padding: 0 1.15rem 1.2rem;
+    color: #40536b;
+    font-size: 1.06rem;
+    line-height: 1.65;
+  }
+  .mobile-guide-topic-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .mobile-guide-topic-list article {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+    padding: 1rem;
+    border: 1px solid #e2ecf5;
+    border-radius: 1rem;
+    background: #f8fbfe;
+  }
+  .mobile-guide-topic-list article > span {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: #00913f;
+    color: #fff;
+    font-weight: 900;
+  }
+  .mobile-country-experience-chile .mobile-guide-topic-list article > span {
+    background: #0067c8;
+  }
+  .mobile-guide-topic-list h3 {
+    margin: 0.1rem 0 0.3rem;
+    color: #10233c;
+    font-size: 1.15rem;
+  }
+
+  /* Noticias y artículo: tarjetas limpias, texto grande */
+  .news-experience {
+    background: #f4f8fc;
+    padding-bottom: 6.5rem;
+  }
+  .news-index-header {
+    background: #e3f0fb;
+  }
+  .news-index-header .shell {
+    padding: 1.4rem 1.1rem 1.5rem;
+  }
+  .news-index-header h1 {
+    color: #0a2e5c;
+    font-size: clamp(2rem, 9vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .news-index-header p {
+    color: #40536b;
+    font-size: 1.08rem;
+    line-height: 1.55;
+  }
+  .news-country-filters {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.1rem;
+  }
+  .news-country-filters a {
+    padding: 0.65rem 1.25rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #0a2e5c;
+    font-weight: 900;
+    text-decoration: none;
+  }
+  .news-country-filters a[aria-current="page"] {
+    background: #0a2e5c;
+    color: #fff;
+  }
+  .news-index-main {
+    padding: 1.3rem 1.1rem 0;
+  }
+  .news-card-grid {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .news-card {
+    overflow: hidden;
+    border: 1px solid #d7e4f0;
+    border-left: 0.55rem solid #0067c8;
+    border-radius: 1.15rem;
+    background: #fff;
+  }
+  .news-card[data-country="Brezil"] {
+    border-left-color: #00913f;
+  }
+  .news-card-copy {
+    padding: 1.1rem 1.15rem 1.2rem;
+  }
+  .news-card h2 {
+    font-size: 1.35rem;
+    line-height: 1.32;
+  }
+  .news-card p {
+    color: #40536b;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .news-article {
+    background: #f4f8fc;
+    padding-bottom: 6.5rem;
+  }
+  .news-article-body p {
+    font-size: 1.12rem;
+    line-height: 1.75;
+  }
+  .news-article-body h2 {
+    color: #0a2e5c;
+    font-size: 1.5rem;
+    font-weight: 900;
+  }
+
+  /* About / FAQ / legal: presentación limpia */
+  .page-hero {
+    background: #e3f0fb;
+  }
+  .page-hero h1 {
+    color: #0a2e5c;
+    font-size: clamp(1.9rem, 8.5vw, 2.7rem);
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  .page-hero .page-lede {
+    color: #40536b;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .section {
+    padding-bottom: 6.5rem;
+  }
+}

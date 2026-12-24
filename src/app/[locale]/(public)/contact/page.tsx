@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
-import { Link2, Mail, Scale, ShieldCheck } from "lucide-react";
+import { ArrowRight, Link2, Mail, MessageCircle, Scale, ShieldCheck } from "lucide-react";
 import { LEGAL_ENTITY } from "@/content/legal";
-import { publicCopy } from "@/content/public-copy";
 import { isLocale } from "@/lib/i18n/config";
 import type { Locale } from "@/types/domain";
 
@@ -69,50 +68,154 @@ const contactCopy = {
   }
 >;
 
+const whatsappCopy = {
+  ht: {
+    title: "Ou bezwen èd?",
+    intro: "Ekri nou. N ap reponn ou an kreyòl, senp.",
+    button: "Ekri sou WhatsApp",
+    hint: "Klike bouton an, ekri mesaj ou a.",
+    soon: "Nimewo WhatsApp la ap parèt isit la byento. Pou kounye a, ekri nou pa imèl.",
+    question: "Kesyon sou Brezil oswa Chili",
+    questionBody: "Di nou peyi w ye a ak sa w vle fè.",
+    broken: "Yon lyen pa mache",
+    brokenBody: "Voye nou non paj la, n ap korije l.",
+    warning: "Atansyon: nou pa vann viza.",
+    warningBody: "Si yon moun mande w lajan pou papye garanti, se fwod."
+  },
+  fr: {
+    title: "Besoin d’aide ?",
+    intro: "Écrivez-nous. Nous répondons simplement.",
+    button: "Écrire sur WhatsApp",
+    hint: "Cliquez sur le bouton et écrivez votre message.",
+    soon: "Le numéro WhatsApp apparaîtra ici bientôt. Pour l’instant, écrivez-nous par e-mail.",
+    question: "Question sur le Brésil ou le Chili",
+    questionBody: "Dites-nous où vous vivez et ce que vous voulez faire.",
+    broken: "Un lien ne fonctionne pas",
+    brokenBody: "Envoyez-nous le nom de la page, nous le corrigerons.",
+    warning: "Attention : nous ne vendons pas de visas.",
+    warningBody: "Si quelqu’un demande de l’argent pour des papiers garantis, c’est une fraude."
+  },
+  es: {
+    title: "¿Necesitas ayuda?",
+    intro: "Escríbenos. Te respondemos simple.",
+    button: "Escribir por WhatsApp",
+    hint: "Toca el botón y escribe tu mensaje.",
+    soon: "El número de WhatsApp aparecerá aquí pronto. Por ahora, escríbenos por correo.",
+    question: "Pregunta sobre Brasil o Chile",
+    questionBody: "Dinos en qué país estás y qué quieres hacer.",
+    broken: "Un enlace no funciona",
+    brokenBody: "Envíanos el nombre de la página y lo corregimos.",
+    warning: "Atención: no vendemos visas.",
+    warningBody: "Si alguien te pide dinero por papeles garantizados, es fraude."
+  },
+  pt: {
+    title: "Precisa de ajuda?",
+    intro: "Escreva para nós. Respondemos de forma simples.",
+    button: "Escrever no WhatsApp",
+    hint: "Toque no botão e escreva sua mensagem.",
+    soon: "O número de WhatsApp aparecerá aqui em breve. Por enquanto, escreva por e-mail.",
+    question: "Pergunta sobre Brasil ou Chile",
+    questionBody: "Diga em que país você está e o que quer fazer.",
+    broken: "Um link não funciona",
+    brokenBody: "Envie o nome da página e corrigimos.",
+    warning: "Atenção: não vendemos vistos.",
+    warningBody: "Se alguém pedir dinheiro por papéis garantidos, é fraude."
+  },
+  en: {
+    title: "Need help?",
+    intro: "Write to us. We reply in simple words.",
+    button: "Write on WhatsApp",
+    hint: "Tap the button and write your message.",
+    soon: "The WhatsApp number will appear here soon. For now, email us.",
+    question: "Question about Brazil or Chile",
+    questionBody: "Tell us which country you are in and what you want to do.",
+    broken: "A link does not work",
+    brokenBody: "Send us the page name and we will fix it.",
+    warning: "Warning: we do not sell visas.",
+    warningBody: "If someone asks for money for guaranteed papers, it is fraud."
+  }
+} satisfies Record<Locale, Record<string, string>>;
+
 type ContactPageProps = { params: Promise<{ locale: string }> };
 
 export default async function ContactPage({ params }: ContactPageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const page = contactCopy[locale];
-  const copy = publicCopy[locale];
+
+  const help = whatsappCopy[locale];
+  const whatsappValue = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";
+  const whatsappUrl = /^\d{8,15}$/.test(whatsappValue)
+    ? `https://wa.me/${whatsappValue}?text=${encodeURIComponent("Bonjou, mwen bezwen èd Vwayaj Ayisyen.")}`
+    : null;
 
   return (
-    <>
-      <section className="page-hero page-hero-contact">
-        <div className="shell page-hero-inner">
-          <p className="eyebrow">{copy.navigation.contact}</p>
-          <h1>{page.title}</h1>
-          <p className="page-lede">{page.body}</p>
+    <main className="simple-page simple-contact">
+      <h1>{help.title}</h1>
+      <p className="simple-page-intro">{help.intro}</p>
+
+      <section className="simple-whatsapp-card" aria-label="WhatsApp">
+        <div className="simple-whatsapp-head">
+          <span aria-hidden="true" className="simple-whatsapp-icon">
+            <MessageCircle size={30} />
+          </span>
+          <span>
+            <strong>WhatsApp</strong>
+            <small>{help.hint}</small>
+          </span>
         </div>
+        {whatsappUrl ? (
+          <a className="simple-whatsapp-button" href={whatsappUrl} rel="noreferrer" target="_blank">
+            {help.button}
+            <span aria-hidden="true" className="travel-residence-arrow">
+              <ArrowRight size={22} />
+            </span>
+          </a>
+        ) : (
+          <a className="simple-whatsapp-button" href={`mailto:${LEGAL_ENTITY.email.support}`}>
+            {help.button}
+            <span aria-hidden="true" className="travel-residence-arrow">
+              <ArrowRight size={22} />
+            </span>
+          </a>
+        )}
+        {whatsappUrl ? null : <p className="simple-whatsapp-soon">{help.soon}</p>}
       </section>
-      <section className="section section-white">
-        <div className="shell contact-channels premium-contact-channels">
-          <div className="contact-channel-grid">
-            <a href={`mailto:${LEGAL_ENTITY.email.support}`}>
-              <Link2 aria-hidden="true" size={25} />
-              <strong>{page.support}</strong>
-              <p>{page.supportBody}</p>
-              <span>{LEGAL_ENTITY.email.support}</span>
-            </a>
-            <a href={`mailto:${LEGAL_ENTITY.email.legal}`}>
-              <Scale aria-hidden="true" size={25} />
-              <strong>{page.legal}</strong>
-              <p>{page.legalBody}</p>
-              <span>{LEGAL_ENTITY.email.legal}</span>
-            </a>
-          </div>
-          <aside className="contact-security-note">
-            <ShieldCheck aria-hidden="true" size={21} />
-            <div>
-              <strong>
-                <Mail aria-hidden="true" size={17} /> {copy.footer.privacy}
-              </strong>
-              <p>{page.notice}</p>
-            </div>
-          </aside>
-        </div>
-      </section>
-    </>
+
+      <div className="simple-contact-cards">
+        <a href={`mailto:${LEGAL_ENTITY.email.support}`}>
+          <strong>{help.question}</strong>
+          <p>{help.questionBody}</p>
+        </a>
+        <a href={`mailto:${LEGAL_ENTITY.email.support}`}>
+          <strong>{help.broken}</strong>
+          <p>{help.brokenBody}</p>
+        </a>
+        <a href={`mailto:${LEGAL_ENTITY.email.support}`}>
+          <strong>
+            <Mail aria-hidden="true" size={18} /> Imèl
+          </strong>
+          <p>{LEGAL_ENTITY.email.support}</p>
+        </a>
+        <a href={`mailto:${LEGAL_ENTITY.email.legal}`}>
+          <strong>
+            <Scale aria-hidden="true" size={18} /> {page.legal}
+          </strong>
+          <p>{page.legalBody}</p>
+          <span>{LEGAL_ENTITY.email.legal}</span>
+        </a>
+      </div>
+
+      <aside className="simple-warning-card">
+        <strong>{help.warning}</strong>
+        <p>{help.warningBody}</p>
+        <p>
+          <ShieldCheck aria-hidden="true" size={17} /> {page.notice}
+        </p>
+      </aside>
+      <p className="simple-contact-note">
+        <Link2 aria-hidden="true" size={16} /> {page.body}
+      </p>
+    </main>
   );
 }
