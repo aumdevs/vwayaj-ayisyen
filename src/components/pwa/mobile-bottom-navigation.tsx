@@ -13,12 +13,7 @@ export function MobileBottomNavigation({ locale }: { locale: Locale }) {
   const items = [
     { href: localizedPath(locale), icon: House, label: "Akèy", key: "home" },
     { href: localizedPath(locale, "news"), icon: Newspaper, label: "Nouvèl", key: "news" },
-    {
-      href: `${localizedPath(locale)}#videyo` as ReturnType<typeof localizedPath>,
-      icon: Play,
-      label: "Videyo",
-      key: "videos"
-    },
+    { href: localizedPath(locale, "videos"), icon: Play, label: "Videyo", key: "videos" },
     { href: localizedPath(locale, "contact"), icon: CircleHelp, label: "Èd", key: "help" }
   ] as const;
 

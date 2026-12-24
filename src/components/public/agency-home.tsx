@@ -12,20 +12,15 @@ import {
   HeartPulse,
   House,
   MessageCircle,
-  Play
 } from "lucide-react";
 import { useState } from "react";
 import {
   DESTINATION_COPY,
-  NEWS_ARTICLES,
   getConsularHelp,
   RESIDENCE_COUNTRIES,
   type AgencyDestination,
   type ResidenceCountryCode
 } from "@/content/agency";
-import { AdSlot } from "@/components/public/ad-slot";
-import { COMMUNITY_VIDEOS } from "@/content/videos";
-import { formatLocalizedDate } from "@/lib/i18n/dates";
 import { localizedPath } from "@/lib/i18n/paths";
 
 type AgencyHomeProps = {
@@ -47,10 +42,6 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
   const [residence, setResidence] = useState<ResidenceCountryCode | "">("");
   const result = destination && residence ? getConsularHelp(destination, residence) : null;
   const whatsappUrl = destination ? buildWhatsappUrl(whatsappNumber, destination) : null;
-  const [videoFilter, setVideoFilter] = useState<"Tout" | "Brezil" | "Chili">("Tout");
-  const visibleVideos = COMMUNITY_VIDEOS.filter(
-    (video) => videoFilter === "Tout" || video.country === videoFilter || video.country === "Tou de"
-  );
 
   return (
     <>
@@ -238,88 +229,6 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
             </div>
           </section>
 
-          <section aria-labelledby="simple-step-news">
-            <div className="simple-section-head">
-              <h2 id="simple-step-news">3. Nouvèl enpòtan</h2>
-              <Link className="simple-all-news" href={localizedPath("ht", "news")}>
-                Tout nouvèl
-              </Link>
-            </div>
-            <div className="simple-news-list">
-              {[
-                NEWS_ARTICLES.find((article) => article.country === "Brezil"),
-                NEWS_ARTICLES.find((article) => article.country === "Chili")
-              ]
-                .filter((article) => article !== undefined)
-                .map((article) => (
-                  <article
-                    className={`simple-news-card simple-news-${article.country === "Brezil" ? "brazil" : "chile"}`}
-                    key={article.slug}
-                  >
-                    <p className="simple-news-meta">
-                      {article.country.toUpperCase()} •{" "}
-                      <time dateTime={article.publishedAt}>
-                        {formatLocalizedDate(article.publishedAt, "ht")}
-                      </time>
-                    </p>
-                    <h3>{article.title}</h3>
-                    <Link
-                      className="simple-news-link"
-                      href={localizedPath("ht", `news/${article.slug}`)}
-                    >
-                      Li nouvèl la <ArrowRight aria-hidden="true" size={16} />
-                    </Link>
-                  </article>
-                ))}
-            </div>
-          </section>
-
-          <AdSlot placement="home" />
-
-          <section aria-labelledby="simple-step-videos" id="videyo">
-            <h2 id="simple-step-videos">4. Videyo moun k ap pale</h2>
-            <p className="simple-videos-intro">
-              Ayisyen k ap viv Brezil ak Chili ap eksplike lavi a.
-            </p>
-            <div className="simple-video-filters" aria-label="Filtre videyo yo">
-              {(["Tout", "Brezil", "Chili"] as const).map((filter) => (
-                <button
-                  aria-pressed={videoFilter === filter}
-                  className={`simple-video-filter simple-video-filter-${filter.toLowerCase()}`}
-                  key={filter}
-                  onClick={() => setVideoFilter(filter)}
-                  type="button"
-                >
-                  {filter.toUpperCase()}
-                </button>
-              ))}
-            </div>
-            <div className="simple-video-list">
-              {visibleVideos.map((video) => (
-                <a
-                  className={`simple-video-card simple-video-${video.country === "Chili" ? "chile" : "brazil"}`}
-                  href={video.url}
-                  key={video.url}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  <span className="simple-video-band">
-                    <span className="simple-video-kicker">{video.country.toUpperCase()}</span>
-                    <span aria-hidden="true" className="simple-video-play">
-                      <Play size={26} />
-                    </span>
-                  </span>
-                  <span className="simple-video-copy">
-                    <strong>{video.title}</strong>
-                    <small>{video.language} • YouTube</small>
-                  </span>
-                </a>
-              ))}
-            </div>
-            <p className="simple-videos-note">
-              Videyo yo se oryantasyon. Verifye toujou nan sous ofisyèl yo.
-            </p>
-          </section>
         </div>
       </section>
     </>
