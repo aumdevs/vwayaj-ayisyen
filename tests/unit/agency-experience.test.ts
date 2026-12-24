@@ -29,9 +29,9 @@ describe("agency experience", () => {
     expect(getConsularHelp("chile", "mexico").title).toContain("Meksik");
   });
 
-  it("publishes exactly ten substantial Haitian Creole news articles", () => {
-    expect(NEWS_ARTICLES).toHaveLength(10);
-    expect(new Set(NEWS_ARTICLES.map(({ slug }) => slug)).size).toBe(10);
+  it("publishes substantial Haitian Creole news articles about Chile and Brazil", () => {
+    expect(NEWS_ARTICLES.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(NEWS_ARTICLES.map(({ slug }) => slug)).size).toBe(NEWS_ARTICLES.length);
     for (const article of NEWS_ARTICLES) {
       expect(article.paragraphs).toHaveLength(3);
       expect(article.sourceUrl).toMatch(/^https:\/\//);

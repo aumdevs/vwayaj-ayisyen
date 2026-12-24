@@ -27,10 +27,6 @@ const faqCopy = {
       [
         "Èske Vwayaj Ayisyen vann randevou oswa viza?",
         "Non. Nou pa vann viza, randevou gouvènman oswa garanti. Ajans lan ka ede w konprann epi prepare demach la, men se otorite a sèlman ki pran desizyon an."
-      ],
-      [
-        "Kijan mwen ka rapòte yon lyen ki pa bon?",
-        "Ekri nou nan adrès sipò ki sou paj kontak la epi bay non peyi a ak lyen an."
       ]
     ]
   },
@@ -57,10 +53,6 @@ const faqCopy = {
       [
         "Vwayaj Ayisyen vend-il des rendez-vous ou des visas?",
         "Non. Nous ne vendons ni rendez-vous, ni visa, ni garantie. Utilisez uniquement le canal indiqué par l’autorité."
-      ],
-      [
-        "Comment signaler un lien incorrect?",
-        "Écrivez à l’adresse d’assistance de la page contact avec le nom du pays et le lien."
       ]
     ]
   },
@@ -87,10 +79,6 @@ const faqCopy = {
       [
         "¿Vwayaj Ayisyen vende citas o visas?",
         "No. No vendemos citas, visas ni garantías. Utiliza únicamente el canal indicado por la autoridad."
-      ],
-      [
-        "¿Cómo informo de un enlace incorrecto?",
-        "Escribe a la dirección de soporte de la página de contacto e indica el país y el enlace."
       ]
     ]
   },
@@ -117,10 +105,6 @@ const faqCopy = {
       [
         "Vwayaj Ayisyen vende agendamentos ou vistos?",
         "Não. Não vendemos agendamentos, vistos nem garantias. Use somente o canal indicado pela autoridade."
-      ],
-      [
-        "Como aviso sobre um link incorreto?",
-        "Escreva para o endereço de suporte na página de contato e informe o país e o link."
       ]
     ]
   },
@@ -147,10 +131,6 @@ const faqCopy = {
       [
         "Does Vwayaj Ayisyen sell appointments or visas?",
         "No. We do not sell appointments, visas or guarantees. Use only the channel identified by the authority."
-      ],
-      [
-        "How do I report a broken link?",
-        "Write to the support address on the contact page and include the country and link."
       ]
     ]
   }

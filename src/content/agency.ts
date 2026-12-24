@@ -84,9 +84,147 @@ export type NewsArticle = {
   paragraphs: readonly string[];
   points?: readonly string[];
   sourceUrl: string;
+  sourceName?: string;
 };
 
 export const NEWS_ARTICLES: readonly NewsArticle[] = [
+  {
+    slug: "brezil-12-mil-viza-reyinifikasyon-fanmi-2026",
+    country: "Brezil",
+    publishedAt: "2026-12-18",
+    title: "Brezil bay plis pase 12 mil viza pou fanmi ayisyen reyini",
+    summary:
+      "Ministè Jistis la fè bilan ane a: travay, dokiman ak viza reyinyon fanmi pou Ayisyen.",
+    image: "/images/editorial/news-brazil-community.webp",
+    imageAlt: "Yon fanmi ayisyen reyini nan yon katye São Paulo",
+    paragraphs: [
+      "Nan okazyon Jounen Entènasyonal Migran an, 18 desanm 2026, Ministè Jistis Brezil prezante bilan travay li pou ane a. Dapre ministè a, plis pase 12 mil 500 viza reyinyon fanmi te bay pou Ayisyen pandan ane 2026 la, apre yo te renouvle règ ki pèmèt pwosedi sa a.",
+      "Ministè a pale tou de 28 mil nouvo plas travay pou migran ki otorize travay, epi prèske 7 mil demann natiralizasyon ki te apwouve. Ayiti parèt pami peyi kote moun ki natiralize an 2026 yo soti plis.",
+      "Si fanmi ou vle reyini nan Brezil, kòmanse ak paj ofisyèl reyinyon fanmi an epi swiv etap yo la. Pa peye yon moun ki pwomèt ou viza a pi vit: desizyon an rete nan men otorite yo."
+    ],
+    points: [
+      "Plis pase 12 mil 500 viza reyinyon fanmi pou Ayisyen an 2026.",
+      "Pwosedi a kòmanse ak moun ki deja ap viv legalman nan Brezil.",
+      "Verifye etap yo sou paj ofisyèl la anvan ou peye anyen."
+    ],
+    sourceName: "Ministério da Justiça (gov.br)",
+    sourceUrl:
+      "https://www.gov.br/mj/pt-br/assuntos/noticias/dia-internacional-do-migrante-brasil-avanca-na-integracao-de-migrantes-com-acesso-ao-trabalho-a-documentacao-e-a-direitos"
+  },
+  {
+    slug: "sao-paulo-sant-gratis-dokiman-travay-migran",
+    country: "Brezil",
+    publishedAt: "2026-12-17",
+    title: "São Paulo: yon sant gratis ede migran ak dokiman ak travay",
+    summary:
+      "CIC do Imigrante resevwa Ayisyen tou: RNM, oryantasyon travay ak kou pòtigè, san peye.",
+    image: "/images/editorial/news-brazil-contributions.webp",
+    imageAlt: "Moun ayisyen ak brezilyen k ap bati yon pwojè kominotè ansanm",
+    paragraphs: [
+      "Sant Entegrasyon Sitwayènte pou Imigran an (CIC do Imigrante), nan sant São Paulo, te fè plis pase 54 mil sèvis pandan ane 2026 la pou moun ki soti nan 63 peyi. Ayisyen fè pati nasyonalite yo resevwa plis la.",
+      "Nan sant la, yon moun ka fè oswa renouvle Registro Nacional Migratório (RNM), mande oryantasyon pou travay, resevwa èd pou prepare CV li, swiv kou pòtigè epi jwenn enfòmasyon sou plas travay. Sèvis yo gratis.",
+      "Si ou ap viv São Paulo epi ou bezwen regilarize dokiman ou oswa chèche travay, sant sa a se yon bon premye pòt. Ale ak dokiman ou genyen yo epi mande oryantasyon anvan ou peye yon entèmedyè."
+    ],
+    points: [
+      "Sèvis yo gratis nan CIC do Imigrante, São Paulo.",
+      "Yo ede ak RNM, travay, CV ak kou pòtigè.",
+      "Ayisyen fè pati moun yo resevwa plis la."
+    ],
+    sourceName: "Agência SP",
+    sourceUrl: "https://www.agenciasp.sp.gov.br/justica-e-cidadania/migrantes-documentos/"
+  },
+  {
+    slug: "chili-kou-travay-komite-ayisyen-fodep",
+    country: "Chili",
+    publishedAt: "2026-11-24",
+    title: "Chili: Ayisyen fini kou pou yo ka jwenn travay pi fasil",
+    summary:
+      "Kominote ayisyèn nan fini kou bankè, kwafè ak koud, epi yo resevwa èd legal pou papye yo.",
+    image: "/images/editorial/news-chile-work-health.webp",
+    imageAlt: "Pwofesyonèl ayisyen k ap resevwa konsèy sou travay nan Santiago",
+    paragraphs: [
+      "Yon pwojè fòmasyon pou Kominote Ayisyèn nan Chili ap avanse. Nan rapò 24 novanm 2026 la, responsab pwojè a di patisipan yo fini kou sèvis bankè ak dekorasyon, yo fini pati teyori kou kwafè a, epi nan kou koud la yo koupe twal yo deja.",
+      "Pwojè a òganize tou yon premye jounen konsèy legal pou ede patisipan yo konprann difikilte yo genyen nan demach migrasyon yo, epi deside kiyès ki bezwen swivi an pèsòn oswa sou entènèt.",
+      "Fòmasyon pratik ak bon oryantasyon legal ede yon moun antre nan mache travay la ak plis konfyans. Si ou patisipe nan yon pwogram konsa, kenbe sètifika ou yo epi verifye toujou si estati migratwa ou pèmèt ou travay."
+    ],
+    sourceName: "FODEP",
+    sourceUrl: "https://fodep.cl/fdp/2026/11/24/seguimiento-de-proyectos-fodep-13/"
+  },
+  {
+    slug: "brezil-festival-ayiti-sao-paulo-2026",
+    country: "Brezil",
+    publishedAt: "2026-11-30",
+    title: "Festival Ayiti nan São Paulo rasanble kominote a",
+    summary:
+      "Debat, mizik, literati ak pwodwi ayisyen: kominote a lanse yon rezo solidarite ak Ayiti.",
+    image: "/images/editorial/news-brazil-community.webp",
+    imageAlt: "Yon fanmi ayisyen reyini nan yon katye São Paulo",
+    paragraphs: [
+      "Festival «O Haiti É Aqui» te fèt 5 desanm 2026 nan FESPSP, São Paulo. Te gen debat, literati, mizik ak yon fwa pwodwi tipik ayisyen. Kominote ayisyèn nan Brezil te pwofite moman an pou lanse yon rezo solidarite ak Ayiti.",
+      "Òganizasyon ayisyèn tankou MAPA ak USIH te patisipe nan òganizasyon an ansanm ak òganizasyon brezilyen. Dapre yon pwofesè yo site, plis pase 200 mil migran ayisyen ap viv nan Brezil, sitou nan Sidès ak nan Sid peyi a.",
+      "Aktivite kominotè konsa ede nouvo moun jwenn kontak, enfòmasyon ak sipò. Men pou papye ak demach ofisyèl, toujou verifye enfòmasyon an nan sous ofisyèl yo."
+    ],
+    sourceName: "FESPSP",
+    sourceUrl:
+      "https://fespsp.org.br/festival-promove-debates-cultura-e-solidariedade-ao-haiti-no-campus-da-fespsp/"
+  },
+  {
+    slug: "brezil-tribinal-fanmi-ayisyen-antre-san-viza",
+    country: "Brezil",
+    publishedAt: "2026-11-26",
+    title: "Tribinal otorize madanm ak pitit yon Ayisyen antre Brezil san viza anvan",
+    summary:
+      "Jij yo konsidere pwoteksyon fanmi an ak difikilte pou jwenn viza nan konsila Brezil ann Ayiti.",
+    image: "/images/editorial/news-brazil-humanitarian.webp",
+    imageAlt: "Moun ayisyen k ap resevwa oryantasyon nan yon sant akèy Brezil",
+    paragraphs: [
+      "Tribinal Rejyonal Federal 6yèm Rejyon an (TRF-6) konfime yon desizyon ki otorize konpayon ak pitit minè yon Ayisyen antre nan Brezil san viza konsilè anvan. Nonm lan ap viv legalman nan Brezil depi 2014, ak dokiman migratwa valab epi yon travay.",
+      "Tribinal la konsidere diyite moun, pwoteksyon fanmi an ak timoun nan, epi difikilte reyèl pou jwenn viza nan konsila Brezil ann Ayiti. Desizyon an pa retire kontwòl otorite migrasyon yo sou antre a ni regilarizasyon dokiman apre a.",
+      "Se yon desizyon pou yon ka presi, se pa yon règ otomatik pou tout fanmi. Si sitiyasyon ou sanble ak sa, chèche asistans legal serye epi prepare prèv lyen fanmi an ak lavi ou nan Brezil."
+    ],
+    sourceName: "Consultor Jurídico (Conjur)",
+    sourceUrl:
+      "https://conjur.com.br/2026-nov-26/trf-6-autoriza-entrada-de-companheira-e-filho-de-haitiano-no-brasil-sem-visto-previo/"
+  },
+  {
+    slug: "chili-tribinal-rejte-anpago-ekspilsyon-ayisyen",
+    country: "Chili",
+    publishedAt: "2026-12-16",
+    title: "Chili: tribinal rejte demann yon Ayisyen kont ekspilsyon li",
+    summary: "Menm ak rezidans definitif, yon arestasyon pou zam te mennen yon lòd ekspilsyon.",
+    image: "/images/editorial/news-chile-documents.webp",
+    imageAlt: "Yon fanm ayisyèn k ap resevwa konsèy sou rezidans nan Santiago",
+    paragraphs: [
+      "Kou Apèl Valparaíso rejte 14 desanm 2026 demann pwoteksyon yon sitwayen ayisyen kont lòd ekspilsyon Soussekretè Enteryè a te bay kont li. Tribinal la di yon lòt tribinal te deja egzamine ka a 11 desanm, san nouvo eleman.",
+      "Nonm lan te di li gen madanm ak yon pitit chilyen, epi li te gen rezidans definitif. Dapre otorite yo, rezon ekspilsyon an se arestasyon li 18 oktòb 2026 nan Melipilla pou pote yon zam koupe oswa pwenti.",
+      "Ka sa a montre rezidans definitif pa pwoteje yon moun kont tout konsekans legal. Si ou resevwa yon lòd ekspilsyon, chèche asistans legal touswit epi respekte delè tribinal yo."
+    ],
+    sourceName: "Veredictum",
+    sourceUrl: "https://veredictum.cl/?p=92815"
+  },
+  {
+    slug: "chili-rapò-kontwolè-timoun-ayisyen-reyinifikasyon",
+    country: "Chili",
+    publishedAt: "2026-06-24",
+    title: "Timoun ayisyen nan Chili: rapò final montre gwo dezòd nan pwogram nan",
+    summary:
+      "Kontwolè Jeneral la jwenn sètifika ekspire, dokiman ki manke, epi li mande ankèt administratif.",
+    image: "/images/editorial/news-chile-temporary-residence.webp",
+    imageAlt: "Yon fanm ayisyèn k ap prepare dokiman rezidans tanporè anvan vwayaj",
+    paragraphs: [
+      "Kontwolè Jeneral Repiblik Chili a pibliye 24 jen 2026 rapò final li sou pwogram reyinyon fanmi ki te fè timoun ayisyen antre nan peyi a. Yon jou anvan, PDI te lokalize 64 timoun òganis la pa t ka jwenn tras yo.",
+      "Rapò a jwenn pèmi ki te bay ak sètifika ekspire oswa ki pa legalize, dokiman obligatwa ki te manke, epi pwoblèm nan kontwòl vòl charter yo. Kontwolè a mande ankèt administratif nan Sèvis Nasyonal Migrasyon, PDI ak Soussekretarya Timoun nan, epi swivi aktif pou timoun yo.",
+      "Pou fanmi ki vle reyini, leson an klè: prepare dokiman timoun yo kòrèkteman, ak sètifika valab ak legalizasyon ki mande yo, epi fè demach la sèlman nan chanèl ofisyèl yo."
+    ],
+    points: [
+      "64 timoun yo te lokalize anvan rapò a soti.",
+      "Gen ankèt administratif ki louvri nan twa enstitisyon.",
+      "Dokiman timoun yo dwe valab epi konplè depi nan kòmansman."
+    ],
+    sourceName: "Diario y Radio Universidad Chile",
+    sourceUrl:
+      "https://radio.uchile.cl/2026/06/24/ninos-haitianos-contraloria-publica-su-informe-final-y-acusa-desorden-en-instituciones-a-cargo-del-programa-de-reunificacion-familiar/"
+  },
   {
     slug: "brezil-plan-nasyonal-migrasyon-2026",
     country: "Brezil",

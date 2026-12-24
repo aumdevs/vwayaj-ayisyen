@@ -9440,13 +9440,27 @@ h3 {
   border: 0;
   color: #fff;
 }
-.travel-residence-grid a.travel-residence-haiti { background: #0067c8; }
-.travel-residence-grid a.travel-residence-dominican-republic { background: #0a2e5c; }
-.travel-residence-grid a.travel-residence-mexico { background: #00913f; }
-.travel-residence-grid a.travel-residence-usa { background: #14509e; }
-.travel-residence-grid a.travel-residence-chile { background: #d52b1e; }
-.travel-residence-grid a.travel-residence-brazil { background: #00913f; }
-.travel-residence-grid a.travel-residence-other { background: #5b6b7f; }
+.travel-residence-grid a.travel-residence-haiti {
+  background: #0067c8;
+}
+.travel-residence-grid a.travel-residence-dominican-republic {
+  background: #0a2e5c;
+}
+.travel-residence-grid a.travel-residence-mexico {
+  background: #00913f;
+}
+.travel-residence-grid a.travel-residence-usa {
+  background: #14509e;
+}
+.travel-residence-grid a.travel-residence-chile {
+  background: #d52b1e;
+}
+.travel-residence-grid a.travel-residence-brazil {
+  background: #00913f;
+}
+.travel-residence-grid a.travel-residence-other {
+  background: #5b6b7f;
+}
 .travel-residence-grid a > span.travel-residence-text {
   width: auto;
   height: auto;
@@ -9483,7 +9497,9 @@ h3 {
   font-weight: 900;
   line-height: 1.15;
 }
-.travel-residence-text { text-align: left; }
+.travel-residence-text {
+  text-align: left;
+}
 
 /* Mobile bottom spacing: nothing hidden behind the fixed bottom bar.
    The bar is 4.55rem + safe-area; extra air keeps the last content
@@ -9501,5 +9517,266 @@ h3 {
     height: auto;
     min-height: 0;
     overflow: visible;
+  }
+}
+
+/* ===== Correcciones de Wood (2026-12-24, tanda 2) ===== */
+/* 1. Sin huecos blancos grandes abajo: solo el aire justo sobre la barra. */
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .public-app-content {
+    padding-bottom: calc(4.55rem + env(safe-area-inset-bottom) + 0.9rem);
+  }
+  .simple-home,
+  .travel-origin-page,
+  .mobile-country-experience,
+  .news-experience,
+  .news-article,
+  .section {
+    padding-bottom: 1.2rem;
+  }
+}
+.simple-page,
+.travel-selector-panel,
+.videos-page {
+  padding-bottom: 1.6rem;
+}
+
+/* Portada: nota clara de solo información */
+.simple-home-note {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid #f3d9a4;
+  border-radius: 1rem;
+  background: #fff4dd;
+  color: #5b4320;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.desktop-agency-copy .simple-home-note {
+  margin-top: 1rem;
+}
+
+/* 2. Noticias: encabezado bonito, texto blanco sobre azul marino */
+.news-index-header {
+  background: linear-gradient(135deg, #0a2e5c, #0067c8);
+}
+.news-index-header .shell {
+  padding-top: 1.6rem;
+  padding-bottom: 1.7rem;
+}
+.news-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 16%);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 850;
+}
+.news-index-header h1 {
+  color: #fff;
+}
+.news-index-header p {
+  color: rgb(255 255 255 / 92%);
+}
+.news-country-filters a {
+  border: 2px solid rgb(255 255 255 / 55%);
+  background: transparent;
+  color: #fff;
+}
+.news-country-filters a[aria-current="page"] {
+  border-color: #ffd900;
+  background: #ffd900;
+  color: #0a2e5c;
+}
+.news-article-source {
+  margin: 1.4rem 0 0;
+  color: #40536b;
+  font-size: 1.02rem;
+}
+.news-article-source a {
+  color: #0067c8;
+  font-weight: 800;
+}
+
+/* 3. Videos: miniatura real de YouTube */
+.simple-video-card {
+  background: #fff;
+  color: #10233c;
+}
+.simple-video-card:nth-child(even) {
+  background: #fff;
+}
+.simple-video-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0a2e5c;
+}
+.simple-video-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.simple-video-thumb .simple-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 8px 22px rgb(7 21 46 / 35%);
+}
+.simple-video-thumb .simple-video-kicker {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(10 46 92 / 88%);
+  color: #ffd900;
+}
+.simple-video-copy strong {
+  color: #10233c;
+}
+.simple-video-copy small {
+  color: #5b6b7f;
+}
+
+/* 6. Ayuda: formulario simple */
+.help-form-card {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+  padding: 1.3rem;
+  border: 1px solid #d7e4f0;
+  border-radius: 1.4rem;
+  background: #fff;
+}
+.help-form-card h2 {
+  margin: 0;
+  color: #0a2e5c;
+  font-size: 1.55rem;
+  font-weight: 900;
+}
+.help-form-card > p {
+  margin: 0;
+  color: #40536b;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.help-form-card label {
+  display: grid;
+  gap: 0.4rem;
+  color: #10233c;
+  font-weight: 800;
+}
+.help-form-card input,
+.help-form-card textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid #c3d5e8;
+  border-radius: 0.9rem;
+  background: #f8fbfe;
+  color: #10233c;
+  font: inherit;
+  font-size: 1.05rem;
+}
+.help-form-card input:focus,
+.help-form-card textarea:focus {
+  border-color: #0067c8;
+  outline: 3px solid rgb(0 103 200 / 20%);
+}
+.help-form-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.05rem 1.2rem;
+  border-radius: 1.1rem;
+  background: #0067c8;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+.help-form-send-off {
+  background: #a9bccd;
+  pointer-events: none;
+}
+.help-form-hint {
+  font-size: 0.98rem !important;
+}
+
+/* 5. Información: accesos directos a los 4 temas */
+.mobile-country-topics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  padding: 1.1rem 1.1rem 0;
+}
+.mobile-country-topics a {
+  padding: 0.8rem 0.2rem;
+  border-radius: 999px;
+  background: #0a2e5c;
+  color: #fff;
+  font-weight: 900;
+  text-align: center;
+  text-decoration: none;
+}
+.mobile-country-accordions details {
+  scroll-margin-top: 1rem;
+}
+
+/* 7. Barra inferior: círculo de página activa en los 4 botones */
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .mobile-bottom-navigation a > span {
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 50%;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+  .mobile-bottom-navigation a[aria-current="page"] {
+    color: #0a2e5c;
+  }
+  .mobile-bottom-navigation a[aria-current="page"]::before {
+    background: transparent;
+  }
+  .mobile-bottom-navigation a[aria-current="page"] > span {
+    background: linear-gradient(135deg, #0067c8, #00913f);
+    box-shadow:
+      0 0 0 4px rgb(0 156 59 / 22%),
+      0 8px 20px rgb(0 63 145 / 30%);
+    color: #fff;
+    transform: translateY(-0.35rem);
+    animation: nav-active-pop 0.35s ease;
+  }
+  .mobile-bottom-navigation a[aria-current="page"] small {
+    color: #0a2e5c;
+    font-weight: 900;
+  }
+  @keyframes nav-active-pop {
+    0% {
+      transform: translateY(0) scale(0.85);
+    }
+    60% {
+      transform: translateY(-0.45rem) scale(1.08);
+    }
+    100% {
+      transform: translateY(-0.35rem) scale(1);
+    }
   }
 }

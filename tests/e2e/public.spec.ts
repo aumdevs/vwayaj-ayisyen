@@ -33,7 +33,7 @@ test("the agency home presents only Chile and Brazil", async ({ page }, testInfo
     await expect(page.locator(".mobile-app-airplane")).toHaveCount(0);
     await expect(page.locator(".simple-home")).toBeVisible();
     await expect(
-      page.getByRole("heading", { level: 1, name: "Ou vle ale Chili oswa Brezil?" })
+      page.getByRole("heading", { level: 1, name: "Byenvini sou Vwayaj Ayisyen" })
     ).toBeVisible();
     await expect(page.locator(".simple-country-button")).toHaveCount(2);
     await expect(page.locator(".simple-home")).toContainText("BREZIL");
@@ -55,7 +55,7 @@ test("the agency home presents only Chile and Brazil", async ({ page }, testInfo
     await expect(page.getByRole("heading", { name: /Nan ki peyi ou ye kounye a\?/ })).toBeVisible();
   } else {
     await expect(
-      page.getByRole("heading", { level: 1, name: "Ou vle ale Chili oswa Brezil?" })
+      page.getByRole("heading", { level: 1, name: "Byenvini sou Vwayaj Ayisyen" })
     ).toBeVisible();
     await expect(page.locator(".desktop-destination-choice")).toHaveCount(2);
     await expect(page.locator(".desktop-agency-home")).not.toContainText(/Etazini|Meksik/);
@@ -83,7 +83,7 @@ test("mobile first visit shows the home directly without onboarding", async ({
   test.skip(testInfo.project.name !== "mobile", "The entry flow exists only in the mobile app.");
   await page.goto("/ht");
   await expect(
-    page.getByRole("heading", { level: 1, name: "Ou vle ale Chili oswa Brezil?" })
+    page.getByRole("heading", { level: 1, name: "Byenvini sou Vwayaj Ayisyen" })
   ).toBeVisible({ timeout: 10_000 });
   await expect(page.locator(".simple-country-button")).toHaveCount(2);
   await expect(page.locator(".mobile-onboarding")).toHaveCount(0);
