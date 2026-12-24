@@ -54,7 +54,6 @@ export function MobileEntryGate({ accountsReady }: { accountsReady: boolean }) {
   const [slideIndex, setSlideIndex] = useState(0);
 
   useEffect(() => {
-    let phaseTimer: number | undefined;
     let installTimer: number | undefined;
     const setupTimer = window.setTimeout(() => {
       const media = window.matchMedia(APP_EXPERIENCE_MEDIA_QUERY);
@@ -86,23 +85,14 @@ export function MobileEntryGate({ accountsReady }: { accountsReady: boolean }) {
         return;
       }
 
-      const onboardingDone = window.localStorage.getItem(ONBOARDING_KEY) === "done";
-      const splashShown = window.sessionStorage.getItem(SPLASH_SESSION_KEY) === "shown";
-      if (splashShown) {
-        setPhase(onboardingDone ? "hidden" : "onboarding");
-        return;
-      }
-
-      window.sessionStorage.setItem(SPLASH_SESSION_KEY, "shown");
-      setPhase("splash");
-      phaseTimer = window.setTimeout(
-        () => setPhase(onboardingDone ? "hidden" : "onboarding"),
-        1350
-      );
+      // The home page must be visible immediately: no splash, onboarding or
+      // login gate covers it on a first visit. The onboarding slides only
+      // appear when explicitly restarted with ?onboarding=restart.
+      window.localStorage.setItem(ONBOARDING_KEY, "done");
+      setPhase("hidden");
     }, 0);
     return () => {
       window.clearTimeout(setupTimer);
-      if (phaseTimer) window.clearTimeout(phaseTimer);
       if (installTimer) window.clearTimeout(installTimer);
     };
   }, [pathname, searchParams]);
