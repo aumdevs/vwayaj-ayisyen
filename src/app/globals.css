@@ -9405,3 +9405,101 @@ h3 {
     padding-bottom: 6.5rem;
   }
 }
+
+/* Tarjetas de video: texto blanco sobre fondo de color */
+.simple-video-card {
+  background: #123a5e;
+  color: #fff;
+}
+.simple-video-card:nth-child(even) {
+  background: #43256b;
+}
+.simple-video-band {
+  min-height: 0;
+  padding-bottom: 0;
+  background: transparent;
+}
+.simple-video-chile .simple-video-band {
+  background: transparent;
+}
+.simple-video-copy strong {
+  color: #fff;
+}
+.simple-video-copy small {
+  color: rgb(255 255 255 / 85%);
+}
+
+/* Selector de país: botones grandes de un solo color, texto legible */
+.travel-residence-grid {
+  grid-template-columns: 1fr;
+  grid-template-rows: none;
+}
+.travel-residence-grid a.travel-residence-button {
+  min-height: 5.6rem;
+  padding: 1rem 1.2rem;
+  border: 0;
+  color: #fff;
+}
+.travel-residence-grid a.travel-residence-haiti { background: #0067c8; }
+.travel-residence-grid a.travel-residence-dominican-republic { background: #0a2e5c; }
+.travel-residence-grid a.travel-residence-mexico { background: #00913f; }
+.travel-residence-grid a.travel-residence-usa { background: #14509e; }
+.travel-residence-grid a.travel-residence-chile { background: #d52b1e; }
+.travel-residence-grid a.travel-residence-brazil { background: #00913f; }
+.travel-residence-grid a.travel-residence-other { background: #5b6b7f; }
+.travel-residence-grid a > span.travel-residence-text {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.travel-residence-grid a strong {
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+.travel-residence-grid a > span.travel-residence-arrow {
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  background: #fff;
+}
+.travel-residence-grid a:last-child {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  justify-content: stretch;
+}
+
+/* Página de videos separada de la portada */
+.videos-page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.4rem 1.1rem 7rem;
+}
+.videos-page h1 {
+  margin: 0 0 0.6rem;
+  color: #0a2e5c;
+  font-size: clamp(1.9rem, 8.5vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1.15;
+}
+.travel-residence-text { text-align: left; }
+
+/* Mobile bottom spacing: nothing hidden behind the fixed bottom bar.
+   The bar is 4.55rem + safe-area; extra air keeps the last content
+   (e.g. Dokiman/Travay/Kay/Sante) fully visible. */
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .public-app-content {
+    padding-bottom: calc(4.55rem + env(safe-area-inset-bottom) + 2.5rem);
+  }
+
+  /* The selector had a fixed legacy app height that clipped its buttons. */
+  .travel-selector-page {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+}

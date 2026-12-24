@@ -42,12 +42,12 @@ test("the agency home presents only Chile and Brazil", async ({ page }, testInfo
       "href",
       "/ht/travel/brazil"
     );
-    await expect(page.locator(".simple-news-card")).toHaveCount(2);
-    await expect(page.locator("#videyo")).toContainText("Videyo moun k ap pale");
-    await expect(page.locator(".simple-video-card")).toHaveCount(8);
+    await expect(page.locator(".mobile-app-bar")).toHaveCount(0);
+    await expect(page.locator(".simple-news-card")).toHaveCount(0);
+    await expect(page.locator(".simple-video-card")).toHaveCount(0);
     await expect(page.locator('.mobile-bottom-navigation [data-nav-key="videos"]')).toHaveAttribute(
       "href",
-      "/ht#videyo"
+      "/ht/videos"
     );
     await page.getByRole("link", { name: /CHILI/ }).click();
     await expect(page).toHaveURL(/\/ht\/travel\/chile$/);
@@ -174,17 +174,12 @@ test("desktop and mobile navigation are public-only", async ({ page }, testInfo)
   const desktopHeader = page.locator(".site-header");
 
   if (testInfo.project.name === "mobile") {
-    await expect(appBar).toBeVisible();
+    await expect(appBar).toHaveCount(0);
     await expect(bottomNavigation).toBeVisible();
     await expect(desktopHeader).toBeHidden();
     await expect(bottomNavigation.getByRole("link")).toHaveCount(4);
     await expect(bottomNavigation).toContainText("Videyo");
     await expect(bottomNavigation).toContainText("Èd");
-    await page.getByRole("button", { name: "Plis" }).click();
-    const informationDialog = page.getByRole("dialog", { name: "Enfòmasyon itil" });
-    await expect(informationDialog).toBeVisible();
-    await expect(informationDialog.getByRole("link")).toHaveCount(4);
-    await expect(informationDialog).not.toContainText(/Chili|Brezil|Nouvèl|Pwofil mwen/);
   } else {
     await expect(desktopHeader).toBeVisible();
     await expect(appBar).toBeHidden();

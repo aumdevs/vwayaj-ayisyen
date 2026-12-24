@@ -5,7 +5,6 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { InstallAppPrompt } from "@/components/pwa/install-app-prompt";
 import { GuestAccountReminder } from "@/components/pwa/guest-account-reminder";
 import { MobileEntryGate } from "@/components/pwa/mobile-entry-gate";
-import { MobileAppBar } from "@/components/pwa/mobile-app-bar";
 import { MobileBottomNavigation } from "@/components/pwa/mobile-bottom-navigation";
 import { StructuredData } from "@/components/seo/structured-data";
 import { BRAND } from "@/config/brand";
@@ -45,7 +44,6 @@ export default async function PublicLayout({ children, params }: PublicLayoutPro
           }
         ]}
       />
-      <MobileAppBar locale={locale} />
       <main className="public-app-content" id="main-content" tabIndex={-1}>
         {children}
       </main>
