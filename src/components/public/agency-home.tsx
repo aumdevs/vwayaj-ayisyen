@@ -23,6 +23,7 @@ import {
   type AgencyDestination,
   type ResidenceCountryCode
 } from "@/content/agency";
+import { AdSlot } from "@/components/public/ad-slot";
 import { COMMUNITY_VIDEOS } from "@/content/videos";
 import { formatLocalizedDate } from "@/lib/i18n/dates";
 import { localizedPath } from "@/lib/i18n/paths";
@@ -268,6 +269,8 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
                 ))}
             </div>
           </section>
+
+          <AdSlot placement="home" />
 
           <section aria-labelledby="simple-step-videos" id="videyo">
             <h2 id="simple-step-videos">4. Videyo moun k ap pale</h2>

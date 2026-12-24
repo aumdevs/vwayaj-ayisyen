@@ -8638,3 +8638,12 @@ h3 {
     font-size: 0.72rem;
   }
 }
+
+/* Reserved AdSense space: only rendered once AdSense ids are configured. */
+.ad-slot {
+  margin: 2rem auto;
+  max-width: 60rem;
+  min-height: 6rem;
+  overflow: hidden;
+  text-align: center;
+}
