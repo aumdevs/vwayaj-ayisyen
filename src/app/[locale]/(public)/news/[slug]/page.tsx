@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, CalendarDays } from "lucide-react";
 import { notFound } from "next/navigation";
 import { SaveNewsButton } from "@/components/auth/save-news-button";
+import { AdSlot } from "@/components/public/ad-slot";
 import { getNewsArticle, NEWS_ARTICLES } from "@/content/agency";
 import { formatLocalizedDate } from "@/lib/i18n/dates";
 import { localizedPath } from "@/lib/i18n/paths";
@@ -65,6 +66,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
             </aside>
           ) : null}
         </div>
+        <AdSlot placement="article" />
         <nav className="news-article-actions" aria-label="Apre nouvèl la">
           <SaveNewsButton initialSaved={initialSaved} signedIn={Boolean(viewer)} slug={slug} />
           <Link className="button button-quiet" href={localizedPath("ht", "news")}>

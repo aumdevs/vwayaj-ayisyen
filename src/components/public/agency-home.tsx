@@ -2,24 +2,30 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight,
+  BadgeCheck,
+  Briefcase,
   ChevronDown,
   ExternalLink,
-  Landmark,
+  FileText,
+  HeartPulse,
+  House,
   MessageCircle,
-  Newspaper,
-  Search
+  Play
 } from "lucide-react";
 import { useState } from "react";
 import {
   DESTINATION_COPY,
+  NEWS_ARTICLES,
   getConsularHelp,
   RESIDENCE_COUNTRIES,
   type AgencyDestination,
   type ResidenceCountryCode
 } from "@/content/agency";
+import { AdSlot } from "@/components/public/ad-slot";
+import { COMMUNITY_VIDEOS } from "@/content/videos";
+import { formatLocalizedDate } from "@/lib/i18n/dates";
 import { localizedPath } from "@/lib/i18n/paths";
 
 type AgencyHomeProps = {
@@ -37,10 +43,8 @@ function buildWhatsappUrl(number: string | null, destination: AgencyDestination)
 }
 
 export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: AgencyHomeProps) {
-  const router = useRouter();
   const [destination, setDestination] = useState<AgencyDestination | null>(null);
   const [residence, setResidence] = useState<ResidenceCountryCode | "">("");
-  const [homeSearch, setHomeSearch] = useState("");
   const result = destination && residence ? getConsularHelp(destination, residence) : null;
   const whatsappUrl = destination ? buildWhatsappUrl(whatsappNumber, destination) : null;
 
@@ -50,10 +54,13 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
         <div className="shell desktop-agency-grid">
           <div className="desktop-agency-copy">
             <p className="eyebrow">Ajans Vwayaj Ayisyen</p>
-            <h1 id="desktop-agency-title">Ki kote ou vle ale?</h1>
+            <h1 id="desktop-agency-title">Ou vle ale Chili oswa Brezil?</h1>
             <p>
               Chwazi Chili oswa Brezil. N ap montre w chemen ki koresponn ak peyi kote w ap viv la,
               epi w ap deside si w vle fè demach la poukont ou oswa mande nou èd.
+            </p>
+            <p className="simple-home-seal">
+              <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • san pwomès viza
             </p>
           </div>
 
@@ -155,114 +162,157 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
         </div>
       </section>
 
-      <section className="mobile-agency-home" aria-labelledby="mobile-home-title">
-        <div className="mobile-home-shell">
-          <div className="mobile-home-hero">
-            <span className="mobile-home-hero-shade" aria-hidden="true" />
-            <div className="mobile-home-hero-content">
-              <header className="mobile-home-heading">
-                {displayName ? (
-                  <>
-                    <h1 id="mobile-home-title">Bonjou, {displayName}.</h1>
-                    <p className="mobile-home-member-message">{dailyMessage}</p>
-                  </>
-                ) : (
-                  <h1 className="mobile-home-welcome" id="mobile-home-title">
-                    Byenvini sou
-                    <br /> Vwayaj Ayisyen
-                  </h1>
-                )}
-                <p className="mobile-home-intro">
-                  Dekouvri, konpare epi pran pi bon desizyon pou avni ou ant Chili ak Brezil.
-                </p>
-              </header>
+      <section className="simple-home" aria-labelledby="mobile-home-title">
+        <div className="simple-home-hero">
+          {displayName ? (
+            <p className="simple-home-greeting">
+              Bonjou, {displayName}. {dailyMessage}
+            </p>
+          ) : null}
+          <h1 id="mobile-home-title">Ou vle ale Chili oswa Brezil?</h1>
+          <p className="simple-home-intro">
+            Nou eksplike w etap pa etap, an kreyòl senp, sa lalwa di.
+          </p>
+          <p className="simple-home-seal">
+            <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • san pwomès viza
+          </p>
+        </div>
 
-              <form
-                className="mobile-home-search"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  const term = homeSearch.trim().toLocaleLowerCase("ht");
-                  const path =
-                    term.includes("chili") || term.includes("chile")
-                      ? "travel/chile"
-                      : term.includes("brezil") || term.includes("brazil")
-                        ? "travel/brazil"
-                        : "news";
-                  router.push(localizedPath("ht", path));
-                }}
-                role="search"
+        <div className="simple-home-body">
+          <section aria-labelledby="simple-step-country">
+            <h2 id="simple-step-country">1. Chwazi peyi a</h2>
+            <div className="simple-country-buttons">
+              <Link
+                className="simple-country-button simple-country-brazil"
+                href={localizedPath("ht", "travel/brazil")}
               >
-                <Search aria-hidden="true" size={19} />
-                <input
-                  aria-label="Chèche sou Vwayaj Ayisyen"
-                  id="mobile-home-search-input"
-                  onChange={(event) => setHomeSearch(event.target.value)}
-                  placeholder="Kisa w ap chèche jodi a?"
-                  type="search"
-                  value={homeSearch}
-                />
-                <button aria-label="Chèche" type="submit">
-                  <ArrowRight aria-hidden="true" size={19} />
-                </button>
-              </form>
-
-              <Link className="mobile-home-feature" href={localizedPath("ht", "about")}>
-                <Image
-                  alt="Yon koup ayisyen k ap prepare pwojè vwayaj yo ansanm"
-                  fill
-                  priority
-                  sizes="(max-width: 1366px) calc(100vw - 2rem), 1px"
-                  src="/images/editorial/onboarding-guidance.webp"
-                />
-              </Link>
-
-              <section
-                className="mobile-home-destinations"
-                aria-labelledby="mobile-destination-title"
-              >
-                <header>
-                  <h2 id="mobile-destination-title">Chwazi destinasyon ou</h2>
-                  <p>Chak gid adapte ak peyi ou chwazi a.</p>
-                </header>
-                <div>
-                  {(["chile", "brazil"] as const).map((code) => {
-                    const country = DESTINATION_COPY[code];
-                    return (
-                      <Link
-                        className={`mobile-destination-card mobile-destination-card-${code}`}
-                        href={localizedPath("ht", `travel/${code}`)}
-                        key={code}
-                      >
-                        <Image alt={country.imageAlt} fill sizes="45vw" src={country.image} />
-                        <span aria-hidden="true" className="mobile-destination-shade" />
-                        <span className="mobile-destination-copy">
-                          <span className="mobile-destination-title">
-                            <span aria-hidden="true">{code === "chile" ? "🇨🇱" : "🇧🇷"}</span>
-                            <strong>{country.name}</strong>
-                          </span>
-                          <span className="mobile-destination-capital">
-                            <Landmark aria-hidden="true" size={15} /> {country.capital}
-                          </span>
-                        </span>
-                        <ArrowRight aria-hidden="true" size={19} />
-                      </Link>
-                    );
-                  })}
-                </div>
-              </section>
-
-              <Link className="mobile-home-update" href={localizedPath("ht", "news")}>
-                <span aria-hidden="true">
-                  <Newspaper size={18} />
+                <span aria-hidden="true" className="simple-country-flag">
+                  🇧🇷
                 </span>
                 <span>
-                  <small>Nouvèl enpòtan</small>
-                  <strong>Dènye mizajou sou Chili ak Brezil</strong>
+                  <strong>BREZIL</strong>
+                  <small>Klike la a: gid Brezil la</small>
                 </span>
-                <ArrowRight aria-hidden="true" size={18} />
+                <span aria-hidden="true" className="simple-country-arrow">
+                  <ArrowRight size={22} />
+                </span>
+              </Link>
+              <Link
+                className="simple-country-button simple-country-chile"
+                href={localizedPath("ht", "travel/chile")}
+              >
+                <span aria-hidden="true" className="simple-country-flag">
+                  🇨🇱
+                </span>
+                <span>
+                  <strong>CHILI</strong>
+                  <small>Klike la a pou w wè gid Chili a</small>
+                </span>
+                <span aria-hidden="true" className="simple-country-arrow">
+                  <ArrowRight size={22} />
+                </span>
               </Link>
             </div>
-          </div>
+          </section>
+
+          <section aria-labelledby="simple-step-topics">
+            <h2 id="simple-step-topics">2. Sa w bezwen konnen</h2>
+            <div className="simple-topic-grid">
+              {[
+                { icon: FileText, label: "Dokiman" },
+                { icon: Briefcase, label: "Travay" },
+                { icon: House, label: "Kay" },
+                { icon: HeartPulse, label: "Sante" }
+              ].map(({ icon: Icon, label }) => (
+                <Link className="simple-topic" href={localizedPath("ht", "countries")} key={label}>
+                  <span aria-hidden="true">
+                    <Icon size={22} />
+                  </span>
+                  <strong>{label}</strong>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <section aria-labelledby="simple-step-news">
+            <div className="simple-section-head">
+              <h2 id="simple-step-news">3. Nouvèl enpòtan</h2>
+              <Link className="simple-all-news" href={localizedPath("ht", "news")}>
+                Tout nouvèl
+              </Link>
+            </div>
+            <div className="simple-news-list">
+              {[
+                NEWS_ARTICLES.find((article) => article.country === "Brezil"),
+                NEWS_ARTICLES.find((article) => article.country === "Chili")
+              ]
+                .filter((article) => article !== undefined)
+                .map((article) => (
+                  <article
+                    className={`simple-news-card simple-news-${article.country === "Brezil" ? "brazil" : "chile"}`}
+                    key={article.slug}
+                  >
+                    <p className="simple-news-meta">
+                      {article.country.toUpperCase()} •{" "}
+                      <time dateTime={article.publishedAt}>
+                        {formatLocalizedDate(article.publishedAt, "ht")}
+                      </time>
+                    </p>
+                    <h3>{article.title}</h3>
+                    <Link
+                      className="simple-news-link"
+                      href={localizedPath("ht", `news/${article.slug}`)}
+                    >
+                      Li nouvèl la <ArrowRight aria-hidden="true" size={16} />
+                    </Link>
+                  </article>
+                ))}
+            </div>
+          </section>
+
+          <AdSlot placement="home" />
+
+          <section aria-labelledby="simple-step-videos" id="videyo">
+            <h2 id="simple-step-videos">4. Videyo moun k ap pale</h2>
+            <p className="simple-videos-intro">Gade videyo sou Brezil ak migrasyon.</p>
+            {COMMUNITY_VIDEOS.length > 0 ? (
+              <>
+                <div className="simple-video-list">
+                  {COMMUNITY_VIDEOS.slice(0, 4).map((video) => (
+                    <a
+                      className="simple-video-card"
+                      href={video.url}
+                      key={video.url}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <span className="simple-video-kicker">Videyo • {video.country}</span>
+                      <span aria-hidden="true" className="simple-video-play">
+                        <Play size={26} />
+                      </span>
+                      <strong>{video.title}</strong>
+                    </a>
+                  ))}
+                </div>
+                {COMMUNITY_VIDEOS.length > 4 ? (
+                  <p className="simple-videos-more">
+                    Gen {COMMUNITY_VIDEOS.length} videyo an tou. Mande nou lyen yo nan paj èd la.
+                  </p>
+                ) : null}
+              </>
+            ) : (
+              <div className="simple-videos-empty">
+                <span aria-hidden="true" className="simple-video-play">
+                  <Play size={26} />
+                </span>
+                <strong>Videyo yo ap vini</strong>
+                <p>
+                  N ap prepare videyo moun k ap pale sou Brezil, Chili ak migrasyon. Retounen byento
+                  pou w gade yo la a.
+                </p>
+              </div>
+            )}
+          </section>
         </div>
       </section>
     </>

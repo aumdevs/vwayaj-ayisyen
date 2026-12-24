@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Sparkles } from "lucide-react";
 import { notFound } from "next/navigation";
+import { AdSlot } from "@/components/public/ad-slot";
 import { NEWS_ARTICLES } from "@/content/agency";
 import { formatLocalizedDate } from "@/lib/i18n/dates";
 import { localizedPath } from "@/lib/i18n/paths";
@@ -90,6 +91,7 @@ export default async function NewsPage({ params, searchParams }: NewsPageProps) 
             </article>
           ))}
         </div>
+        <AdSlot placement="news" />
       </div>
     </div>
   );

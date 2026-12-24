@@ -31,31 +31,30 @@ test("the agency home presents only Chile and Brazil", async ({ page }, testInfo
       "/images/brand/logo-transparent.png"
     );
     await expect(page.locator(".mobile-app-airplane")).toBeVisible();
-    await expect(page.locator(".mobile-agency-home")).toBeVisible();
-    await expect(page.locator(".mobile-destination-card")).toHaveCount(2);
-    await expect(page.locator(".mobile-home-destinations")).toContainText("Chili");
-    await expect(page.locator(".mobile-home-destinations")).toContainText("Brezil");
-    await expect(page.locator(".mobile-home-destinations")).toContainText("Santiago");
-    await expect(page.locator(".mobile-home-destinations")).toContainText("Brasília");
-    await expect(page.getByRole("link", { name: /Santiago/ })).toHaveAttribute(
+    await expect(page.locator(".simple-home")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Ou vle ale Chili oswa Brezil?" })
+    ).toBeVisible();
+    await expect(page.locator(".simple-country-button")).toHaveCount(2);
+    await expect(page.locator(".simple-home")).toContainText("BREZIL");
+    await expect(page.locator(".simple-home")).toContainText("CHILI");
+    await expect(page.getByRole("link", { name: /BREZIL/ })).toHaveAttribute(
       "href",
-      "/ht/travel/chile"
+      "/ht/travel/brazil"
     );
-    await expect(page.locator(".mobile-home-hero")).toBeVisible();
-    expect(
-      await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1)
-    ).toBe(true);
-    await expect(page.locator('.mobile-bottom-navigation [data-nav-key="chile"]')).toHaveAttribute(
+    await expect(page.locator(".simple-news-card")).toHaveCount(2);
+    await expect(page.locator("#videyo")).toContainText("Videyo moun k ap pale");
+    await expect(page.locator('.mobile-bottom-navigation [data-nav-key="videos"]')).toHaveAttribute(
       "href",
-      "/ht/countries/chile"
+      "/ht#videyo"
     );
-    await page.getByRole("link", { name: /Santiago/ }).click();
+    await page.getByRole("link", { name: /CHILI/ }).click();
     await expect(page).toHaveURL(/\/ht\/travel\/chile$/);
     await expect(page.locator(".mobile-app-title-plane")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Nan ki peyi ou ye kounye a?" })).toBeVisible();
   } else {
     await expect(
-      page.getByRole("heading", { level: 1, name: "Ki kote ou vle ale?" })
+      page.getByRole("heading", { level: 1, name: "Ou vle ale Chili oswa Brezil?" })
     ).toBeVisible();
     await expect(page.locator(".desktop-destination-choice")).toHaveCount(2);
     await expect(page.locator(".desktop-agency-home")).not.toContainText(/Etazini|Meksik/);
@@ -77,31 +76,17 @@ test("travel buttons select an origin before opening a tailored guide", async ({
   await expect(page.locator(".travel-step-list > li")).toHaveCount(5);
 });
 
-test("mobile first visit follows splash, onboarding and guest access", async ({
+test("mobile first visit shows the home directly without onboarding", async ({
   page
 }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "The entry flow exists only in the mobile app.");
   await page.goto("/ht");
-  // The splash is intentionally brief, so assert the stable onboarding destination.
-  const onboardingHeadings = [
-    "Planifye pwojè w ak bon enfòmasyon.",
-    "Prepare chak etap anvan ou pati.",
-    "Jwenn èd lè ou bezwen li.",
-    "Rete ajou san w pa pèdi tan."
-  ];
-  for (const [index, heading] of onboardingHeadings.entries()) {
-    await expect(page.getByRole("heading", { name: heading })).toBeVisible({ timeout: 10_000 });
-    await expect(page.locator(".mobile-onboarding-brand .logo-symbol")).toBeVisible();
-    await expect(page.locator(".onboarding-visual img")).toBeVisible();
-    await page
-      .getByRole("button", {
-        name: index === onboardingHeadings.length - 1 ? "Kòmanse" : "Kontinye"
-      })
-      .click();
-  }
-  await expect(page.getByRole("button", { name: "Kontinye kòm envite" })).toBeVisible();
-  await page.getByRole("button", { name: "Kontinye kòm envite" }).click();
-  await expect(page.locator(".mobile-agency-home")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Ou vle ale Chili oswa Brezil?" })
+  ).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator(".simple-country-button")).toHaveCount(2);
+  await expect(page.locator(".mobile-onboarding")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Kontinye", exact: true })).toHaveCount(0);
 });
 
 test("each destination exposes practical guidance", async ({ page }, testInfo) => {
@@ -191,8 +176,9 @@ test("desktop and mobile navigation are public-only", async ({ page }, testInfo)
     await expect(appBar).toBeVisible();
     await expect(bottomNavigation).toBeVisible();
     await expect(desktopHeader).toBeHidden();
-    await expect(bottomNavigation.getByRole("link")).toHaveCount(5);
-    await expect(bottomNavigation).toContainText("Pwofil");
+    await expect(bottomNavigation.getByRole("link")).toHaveCount(4);
+    await expect(bottomNavigation).toContainText("Videyo");
+    await expect(bottomNavigation).toContainText("Èd");
     await page.getByRole("button", { name: "Plis" }).click();
     const informationDialog = page.getByRole("dialog", { name: "Enfòmasyon itil" });
     await expect(informationDialog).toBeVisible();
