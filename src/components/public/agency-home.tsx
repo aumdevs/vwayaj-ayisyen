@@ -47,6 +47,10 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
   const [residence, setResidence] = useState<ResidenceCountryCode | "">("");
   const result = destination && residence ? getConsularHelp(destination, residence) : null;
   const whatsappUrl = destination ? buildWhatsappUrl(whatsappNumber, destination) : null;
+  const [videoFilter, setVideoFilter] = useState<"Tout" | "Brezil" | "Chili">("Tout");
+  const visibleVideos = COMMUNITY_VIDEOS.filter(
+    (video) => videoFilter === "Tout" || video.country === videoFilter || video.country === "Tou de"
+  );
 
   return (
     <>
@@ -274,44 +278,47 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
 
           <section aria-labelledby="simple-step-videos" id="videyo">
             <h2 id="simple-step-videos">4. Videyo moun k ap pale</h2>
-            <p className="simple-videos-intro">Gade videyo sou Brezil ak migrasyon.</p>
-            {COMMUNITY_VIDEOS.length > 0 ? (
-              <>
-                <div className="simple-video-list">
-                  {COMMUNITY_VIDEOS.slice(0, 4).map((video) => (
-                    <a
-                      className="simple-video-card"
-                      href={video.url}
-                      key={video.url}
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      <span className="simple-video-kicker">Videyo • {video.country}</span>
-                      <span aria-hidden="true" className="simple-video-play">
-                        <Play size={26} />
-                      </span>
-                      <strong>{video.title}</strong>
-                    </a>
-                  ))}
-                </div>
-                {COMMUNITY_VIDEOS.length > 4 ? (
-                  <p className="simple-videos-more">
-                    Gen {COMMUNITY_VIDEOS.length} videyo an tou. Mande nou lyen yo nan paj èd la.
-                  </p>
-                ) : null}
-              </>
-            ) : (
-              <div className="simple-videos-empty">
-                <span aria-hidden="true" className="simple-video-play">
-                  <Play size={26} />
-                </span>
-                <strong>Videyo yo ap vini</strong>
-                <p>
-                  N ap prepare videyo moun k ap pale sou Brezil, Chili ak migrasyon. Retounen byento
-                  pou w gade yo la a.
-                </p>
-              </div>
-            )}
+            <p className="simple-videos-intro">
+              Ayisyen k ap viv Brezil ak Chili ap eksplike lavi a.
+            </p>
+            <div className="simple-video-filters" aria-label="Filtre videyo yo">
+              {(["Tout", "Brezil", "Chili"] as const).map((filter) => (
+                <button
+                  aria-pressed={videoFilter === filter}
+                  className={`simple-video-filter simple-video-filter-${filter.toLowerCase()}`}
+                  key={filter}
+                  onClick={() => setVideoFilter(filter)}
+                  type="button"
+                >
+                  {filter.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <div className="simple-video-list">
+              {visibleVideos.map((video) => (
+                <a
+                  className={`simple-video-card simple-video-${video.country === "Chili" ? "chile" : "brazil"}`}
+                  href={video.url}
+                  key={video.url}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <span className="simple-video-band">
+                    <span className="simple-video-kicker">{video.country.toUpperCase()}</span>
+                    <span aria-hidden="true" className="simple-video-play">
+                      <Play size={26} />
+                    </span>
+                  </span>
+                  <span className="simple-video-copy">
+                    <strong>{video.title}</strong>
+                    <small>{video.language} • YouTube</small>
+                  </span>
+                </a>
+              ))}
+            </div>
+            <p className="simple-videos-note">
+              Videyo yo se oryantasyon. Verifye toujou nan sous ofisyèl yo.
+            </p>
           </section>
         </div>
       </section>

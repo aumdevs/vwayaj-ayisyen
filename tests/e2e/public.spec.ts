@@ -30,7 +30,7 @@ test("the agency home presents only Chile and Brazil", async ({ page }, testInfo
       "src",
       "/images/brand/logo-transparent.png"
     );
-    await expect(page.locator(".mobile-app-airplane")).toBeVisible();
+    await expect(page.locator(".mobile-app-airplane")).toHaveCount(0);
     await expect(page.locator(".simple-home")).toBeVisible();
     await expect(
       page.getByRole("heading", { level: 1, name: "Ou vle ale Chili oswa Brezil?" })
@@ -44,14 +44,15 @@ test("the agency home presents only Chile and Brazil", async ({ page }, testInfo
     );
     await expect(page.locator(".simple-news-card")).toHaveCount(2);
     await expect(page.locator("#videyo")).toContainText("Videyo moun k ap pale");
+    await expect(page.locator(".simple-video-card")).toHaveCount(8);
     await expect(page.locator('.mobile-bottom-navigation [data-nav-key="videos"]')).toHaveAttribute(
       "href",
       "/ht#videyo"
     );
     await page.getByRole("link", { name: /CHILI/ }).click();
     await expect(page).toHaveURL(/\/ht\/travel\/chile$/);
-    await expect(page.locator(".mobile-app-title-plane")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Nan ki peyi ou ye kounye a?" })).toBeVisible();
+    await expect(page.locator(".mobile-app-title-plane")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: /Nan ki peyi ou ye kounye a\?/ })).toBeVisible();
   } else {
     await expect(
       page.getByRole("heading", { level: 1, name: "Ou vle ale Chili oswa Brezil?" })
@@ -66,7 +67,7 @@ test("travel buttons select an origin before opening a tailored guide", async ({
 }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "The guided journey begins in the mobile app.");
   await page.goto("/ht/travel/chile");
-  await expect(page.getByRole("heading", { name: "Nan ki peyi ou ye kounye a?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Nan ki peyi ou ye kounye a\?/ })).toBeVisible();
   await expect(page.locator(".travel-residence-grid a")).toHaveCount(7);
   await page.getByRole("link", { name: /Ayiti/ }).click();
   await expect(page).toHaveURL(/\/ht\/travel\/chile\/from\/haiti$/, { timeout: 15_000 });

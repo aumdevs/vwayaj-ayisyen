@@ -14,7 +14,7 @@ import {
   Landmark,
   MessageCircle,
   Newspaper,
-  Plane,
+  Route,
   ShieldCheck,
   Store,
   UsersRound,
@@ -517,7 +517,7 @@ export function MobileCountryGuide({ country, whatsappNumber }: MobileCountryGui
     },
     {
       id: "immigration",
-      icon: Plane,
+      icon: Route,
       title: "Koze imigrasyon nan Brezil",
       content: <CountryTopic {...brazilTopics.immigration} />
     },
@@ -573,7 +573,7 @@ export function MobileCountryGuide({ country, whatsappNumber }: MobileCountryGui
     },
     {
       id: "immigration",
-      icon: Plane,
+      icon: Route,
       title: "Koze imigrasyon nan Chili",
       content: <CountryTopic {...chileTopics.immigration} />
     },
@@ -626,7 +626,7 @@ export function MobileCountryGuide({ country, whatsappNumber }: MobileCountryGui
         aria-label={`Enfòmasyon sou ${destination.name}`}
       >
         {displayedSections.map(({ id, icon: Icon, title, content }) => (
-          <details key={id}>
+          <details id={id} key={id}>
             <summary>
               <span aria-hidden="true">
                 <Icon size={20} />

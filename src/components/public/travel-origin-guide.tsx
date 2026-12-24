@@ -1,5 +1,17 @@
 import Image from "next/image";
-import { Check, ExternalLink, MessageCircle, ShieldAlert } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Briefcase,
+  Check,
+  ExternalLink,
+  FileText,
+  HeartPulse,
+  House,
+  MessageCircle,
+  ShieldAlert
+} from "lucide-react";
+import { localizedPath } from "@/lib/i18n/paths";
 import { DESTINATION_COPY, RESIDENCE_COUNTRIES } from "@/content/agency";
 import type { TravelGuide } from "@/content/travel-guides";
 
@@ -52,6 +64,9 @@ export function TravelOriginGuide({
             </div>
             <h1>{guide.title}</h1>
             <p>{guide.introduction}</p>
+            <p className="travel-origin-simple-intro">
+              Men etap yo, youn apre lòt. Pa depanse lajan anvan w konprann.
+            </p>
           </div>
         </div>
       </header>
@@ -105,6 +120,41 @@ export function TravelOriginGuide({
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="travel-topics" aria-labelledby="travel-topics-title">
+          <h2 id="travel-topics-title">Sa w bezwen konnen</h2>
+          <div className="simple-topic-grid">
+            {[
+              { icon: FileText, label: "Dokiman", anchor: "documents" },
+              { icon: Briefcase, label: "Travay", anchor: "work" },
+              { icon: House, label: "Kay", anchor: "housing" },
+              { icon: HeartPulse, label: "Sante", anchor: "documents" }
+            ].map(({ icon: Icon, label, anchor }) => (
+              <Link
+                className="simple-topic"
+                href={`${localizedPath("ht", `countries/${guide.destination}`)}#${anchor}`}
+                key={label}
+              >
+                <span aria-hidden="true">
+                  <Icon size={22} />
+                </span>
+                <strong>{label}</strong>
+              </Link>
+            ))}
+          </div>
+          <Link
+            className="travel-official-big"
+            href={localizedPath("ht", `countries/${guide.destination}`)}
+          >
+            <span>
+              <strong>Sous ofisyèl yo</strong>
+              <small>Tout lyen ofisyèl pou {destination.name}, nan yon sèl paj</small>
+            </span>
+            <span aria-hidden="true" className="travel-residence-arrow">
+              <ArrowRight size={22} />
+            </span>
+          </Link>
         </section>
 
         <section className="travel-official-panel">

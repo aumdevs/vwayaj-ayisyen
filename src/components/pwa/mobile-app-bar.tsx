@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   AlertTriangle,
@@ -10,7 +9,6 @@ import {
   FileText,
   Grid2X2,
   LockKeyhole,
-  Plane,
   ShieldCheck,
   X
 } from "lucide-react";
@@ -167,27 +165,18 @@ export function MobileAppBar({ locale }: { locale: Locale }) {
     <>
       <header className="mobile-app-bar">
         <div className="mobile-app-bar-primary">
-          {isHome ? (
-            <Link aria-label="Akèy Vwayaj Ayisyen" className="mobile-app-brand" href={home}>
-              <BrandLogo className="mobile-app-logo" transparent priority />
-              <Image
-                alt=""
-                aria-hidden="true"
-                className="mobile-app-airplane"
-                src="/images/editorial/header-airplane.png"
-                width={118}
-                height={59}
-                priority
-              />
-            </Link>
-          ) : (
-            <strong className="mobile-app-title">
-              <span>{title}</span>
-              <Plane aria-hidden="true" className="mobile-app-title-plane" size={15} />
-            </strong>
-          )}
+          <Link aria-label="Akèy Vwayaj Ayisyen" className="mobile-app-brand" href={home}>
+            <BrandLogo className="mobile-app-logo" transparent priority />
+            <span className="mobile-app-brand-text">
+              <strong>{isHome ? "VWAYAJ AYISYEN" : title}</strong>
+              <small>Gid pou Ayisyen • an kreyòl</small>
+            </span>
+          </Link>
         </div>
         <div className="mobile-app-actions">
+          <Link className="mobile-app-help" href={localizedPath(locale, "contact")}>
+            ÈD
+          </Link>
           <button
             aria-expanded={moreOpen}
             aria-haspopup="dialog"

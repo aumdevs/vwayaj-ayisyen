@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
-import { Globe2 } from "lucide-react";
+import { ArrowRight, BadgeCheck, Globe2 } from "lucide-react";
+import Link from "next/link";
+import { localizedPath } from "@/lib/i18n/paths";
 import { CountryCard } from "@/components/ui/country-card";
 import { publicCopy } from "@/content/public-copy";
 import { countries } from "@/lib/content/catalog";
@@ -11,6 +13,52 @@ export default async function CountriesPage({ params }: CountriesPageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const copy = publicCopy[locale];
+
+  if (locale === "ht") {
+    return (
+      <main className="simple-page simple-countries">
+        <h1>Chwazi peyi a</h1>
+        <p className="simple-page-intro">
+          Klike sou Brezil oswa Chili pou w wè dokiman, travay, kay, sante ak sous ofisyèl yo.
+        </p>
+        <div className="simple-country-buttons">
+          <Link
+            className="simple-country-button simple-country-brazil"
+            href={localizedPath("ht", "countries/brazil")}
+          >
+            <span aria-hidden="true" className="simple-country-flag">
+              🇧🇷
+            </span>
+            <span>
+              <strong>BREZIL</strong>
+              <small>Dokiman, travay, kay, sante</small>
+            </span>
+            <span aria-hidden="true" className="simple-country-arrow">
+              <ArrowRight size={22} />
+            </span>
+          </Link>
+          <Link
+            className="simple-country-button simple-country-chile"
+            href={localizedPath("ht", "countries/chile")}
+          >
+            <span aria-hidden="true" className="simple-country-flag">
+              🇨🇱
+            </span>
+            <span>
+              <strong>CHILI</strong>
+              <small>Dokiman, travay, kay, sante</small>
+            </span>
+            <span aria-hidden="true" className="simple-country-arrow">
+              <ArrowRight size={22} />
+            </span>
+          </Link>
+        </div>
+        <p className="simple-home-seal">
+          <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • san pwomès viza
+        </p>
+      </main>
+    );
+  }
 
   return (
     <>
