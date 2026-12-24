@@ -9,8 +9,8 @@ function youtubeThumbnail(url: string): string | null {
   const match = url.match(
     /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
   );
-  // Real YouTube thumbnail, saved with the site so it always loads fast.
-  return match ? `/images/videos/${match[1]}.jpg` : null;
+  // Real YouTube thumbnail, shown before the click.
+  return match ? `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg` : null;
 }
 
 export function CommunityVideos() {
