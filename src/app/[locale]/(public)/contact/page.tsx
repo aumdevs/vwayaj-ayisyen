@@ -21,7 +21,10 @@ const helpCopy = {
       email: "Imèl ou",
       message: "Mesaj ou",
       send: "Voye mesaj la",
-      hint: "Bouton an ap louvri aplikasyon imèl ou ak mesaj la tou pare. Ou ap jis klike voye."
+      sending: "N ap voye mesaj la…",
+      sent: "Mesaj ou a ale! N ap reponn ou sou imèl ou a.",
+      error: "Mesaj la pa ale. Eseye ankò, oswa ekri nou sou WhatsApp.",
+      hint: "Klike bouton an, mesaj la ap ale dirèk ba nou."
     }
   },
   fr: {
@@ -38,7 +41,10 @@ const helpCopy = {
       email: "Votre e-mail",
       message: "Votre message",
       send: "Envoyer le message",
-      hint: "Le bouton ouvre votre application e-mail avec le message prêt. Il ne reste qu’à l’envoyer."
+      sending: "Envoi du message…",
+      sent: "Message envoyé ! Nous répondrons à votre e-mail.",
+      error: "Le message n’est pas parti. Réessayez, ou écrivez-nous sur WhatsApp.",
+      hint: "Cliquez sur le bouton, le message nous arrive directement."
     }
   },
   es: {
@@ -55,7 +61,10 @@ const helpCopy = {
       email: "Tu correo",
       message: "Tu mensaje",
       send: "Enviar el mensaje",
-      hint: "El botón abre tu aplicación de correo con el mensaje listo. Solo tienes que enviarlo."
+      sending: "Enviando el mensaje…",
+      sent: "¡Mensaje enviado! Te responderemos a tu correo.",
+      error: "El mensaje no salió. Inténtalo otra vez o escríbenos por WhatsApp.",
+      hint: "Toca el botón y el mensaje nos llega directo."
     }
   },
   pt: {
@@ -72,7 +81,10 @@ const helpCopy = {
       email: "Seu e-mail",
       message: "Sua mensagem",
       send: "Enviar a mensagem",
-      hint: "O botão abre seu aplicativo de e-mail com a mensagem pronta. É só enviar."
+      sending: "Enviando a mensagem…",
+      sent: "Mensagem enviada! Responderemos no seu e-mail.",
+      error: "A mensagem não saiu. Tente de novo ou fale no WhatsApp.",
+      hint: "Toque no botão e a mensagem chega direto para nós."
     }
   },
   en: {
@@ -89,7 +101,10 @@ const helpCopy = {
       email: "Your email",
       message: "Your message",
       send: "Send the message",
-      hint: "The button opens your email app with the message ready. You just tap send."
+      sending: "Sending your message…",
+      sent: "Message sent! We will reply to your email.",
+      error: "The message did not go through. Try again, or message us on WhatsApp.",
+      hint: "Tap the button and your message comes straight to us."
     }
   }
 } satisfies Record<Locale, Record<string, unknown>>;
@@ -149,7 +164,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
         </a>
       </div>
 
-      <HelpMessageForm labels={help.form} supportEmail={SUPPORT_EMAIL} />
+      <HelpMessageForm labels={help.form} />
 
       <aside className="simple-warning-card">
         <strong>
