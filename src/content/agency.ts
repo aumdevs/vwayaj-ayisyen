@@ -36,40 +36,107 @@ export const DESTINATION_COPY = {
   }
 } as const;
 
-const genericConsularDirectory = {
-  chile: "https://www.chile.gob.cl/consulados/",
-  brazil: "https://www.gov.br/mre/pt-br/assuntos/portal-consular/reparticoes-consulares-do-brasil"
+export const SUPPORT_EMAIL = "support@vwayajayisyen.com";
+
+/** WhatsApp de ayuda según el país de destino (números dados por Wood). */
+export const WHATSAPP_BY_DESTINATION = {
+  brazil: "5512997329737",
+  chile: "56995089849"
 } as const;
 
-const haitiConsularOffice = {
-  chile: {
-    title: "Reprezantasyon Chili ann Ayiti",
-    body: "Kòmanse sou paj Anbasad Chili ann Ayiti pou wè sèvis konsilè, avi aktyèl ak fason pou kontakte biwo a. Rele oswa ekri sèlman nan nimewo ak adrès ki parèt sou paj ofisyèl la; pa peye yon moun pou jwenn randevou.",
-    url: "https://www.chile.gob.cl/haiti/"
-  },
+export function whatsappUrl(destination: AgencyDestination): string {
+  const message =
+    destination === "brazil"
+      ? "Bonjou, mwen vle ale Brezil. Mwen bezwen èd Vwayaj Ayisyen."
+      : "Bonjou, mwen vle ale Chili. Mwen bezwen èd Vwayaj Ayisyen.";
+  return `https://wa.me/${WHATSAPP_BY_DESTINATION[destination]}?text=${encodeURIComponent(message)}`;
+}
+
+export function whatsappLabel(destination: AgencyDestination): string {
+  return destination === "brazil"
+    ? "Si ou vle ale Brezil, ekri nou la a"
+    : "Si ou vle ale Chili, ekri nou la a";
+}
+
+type ConsularOffice = { title: string; body: string; url: string };
+
+const CONSULAR_OFFICES: Record<
+  AgencyDestination,
+  Partial<Record<ResidenceCountryCode, ConsularOffice>>
+> = {
   brazil: {
-    title: "Anbasad Brezil nan Pòtoprens",
-    body: "Kòmanse sou paj Anbasad Brezil nan Pòtoprens, epi sèvi ak e-consular lè sèvis la mande sa. Paj anbasad la bay avi, sèvis konsilè ak kontak aktyèl. Pa voye paspò oswa dokiman prive sou WhatsApp.",
-    url: "https://www.gov.br/mre/pt-br/embaixada-porto-principe"
+    haiti: {
+      title: "Anbasad Brezil nan Pòtoprens (Pétion-Ville)",
+      body: "Immeuble Hexagone, kwen rue Clerveaux ak rue Darguin, Pétion-Ville. Seksyon konsilè a nan rez-de-chaussée. Yo resevwa sèlman ak randevou: pa ale san randevou, pa peye moun devan pòt la. Telefòn konsilè: +509 2256-9662. Imèl: consular.principe@itamaraty.gov.br.",
+      url: "https://www.gov.br/mre/pt-br/embaixada-porto-principe"
+    },
+    "dominican-republic": {
+      title: "Anbasad Brezil nan Santo Domingo",
+      body: "Downtown Center Business Tower, etaj 8A, Av. Núñez de Cáceres kwen Rómulo Betancourt, Bella Vista, Santo Domingo. Telefòn: +1 (809) 532-4200. Imèl viza: visa.sdomingos@itamaraty.gov.br. Ou dwe pwouve ou rete legalman nan Repiblik Dominikèn epi ou ka retounen la.",
+      url: "https://www.gov.br/mre/pt-br/embaixada-sao-domingos/servicos-consulares/visto-visa/visa-de-turismo-vivis"
+    },
+    mexico: {
+      title: "Konsila Jeneral Brezil nan Vil Meksik",
+      body: "Av. Paseo de las Palmas 405, biwo 903/904, Lomas de Chapultepec, Miguel Hidalgo, CP 11000, Vil Meksik. Telefòn: +52 (55) 4160-3961. Imèl: consular.mexico@itamaraty.gov.br. Ekri yo anvan ak estati ou nan Meksik pou yo ba w lis dokiman ki ajou a.",
+      url: "https://www.gov.br/mre/pt-br/consulado-geral-do-brasil-mexico"
+    },
+    usa: {
+      title: "Konsila Brezil nan eta kote ou rete Ozetazini",
+      body: "Pa egzanp Miami (pou sid Florid): 3150 SW 38th Avenue, Suite 100, Miami, FL 33146. Telefòn: +1 (305) 285-6200. Imèl viza: visa.miami@itamaraty.gov.br. Si ou rete yon lòt eta, chèche konsila ki responsab eta ou nan anyè ofisyèl la: si w aplike nan move konsila, yo ka retounen dosye a. Atansyon: eVisa Brezil la se sèlman pou sitwayen Etazini, Kanada ak Ostrali; ak paspò ayisyen, se viza konsilè nòmal.",
+      url: "https://www.gov.br/mre/pt-br/assuntos/portal-consular/reparticoes-consulares-do-brasil"
+    },
+    chile: {
+      title: "Konsila Jeneral Brezil nan Santiago",
+      body: "Av. Los Militares 6191, Las Condes, Santiago. Telefòn: +56 2 2820-5800. Imèl viza: visa.santiago@itamaraty.gov.br. Demach la kòmanse sou e-Consular; pote rezidans chilyen ou oswa prèv demach ou an kou.",
+      url: "https://www.gov.br/mre/pt-br/consulado-santiago/o-consulado-geral-do-brasil-em-santiago"
+    },
+    other: {
+      title: "Konsila Brezil nan peyi kote ou rete legalman",
+      body: "Chèche konsila Brezil ki responsab kote ou rete legalman nan anyè ofisyèl la. Konsila yo mande anjeneral prèv ou rete legalman nan peyi sa a epi ou ka retounen la. Si ou pa legal la, yo ka voye w nan konsila peyi rezidans ou oswa Ayiti.",
+      url: "https://www.gov.br/mre/pt-br/assuntos/portal-consular/reparticoes-consulares-do-brasil"
+    }
+  },
+  chile: {
+    haiti: {
+      title: "Seksyon konsilè Chili nan Pòtoprens: sèvis yo sispann",
+      body: "Chili di sèvis konsilè nan Pòtoprens sispann tanporèman. Pa peye okenn moun ki di li ka resevwa w la, epi pa ale san w pa konfime sou consulado.gob.cl yo relouvri. Viza vizit la mande sou entènèt (SAC) epi rezidans la mande sou entènèt nan SERMIG. Kesyon: OIRS Ministè Relasyon Eksteryè Chili a.",
+      url: "https://www.consulado.gob.cl/consulados-en-el-exterior/haiti/puerto-principe/seccion-consular-de-chile-en-puerto-principe"
+    },
+    "dominican-republic": {
+      title: "Seksyon konsilè Chili nan Santo Domingo",
+      body: "Av. Anacaona 11, Parque Mirador Sur, Distrito Nacional, Santo Domingo. Telefòn: +1 809 797 3744. Imèl: santodomingo@consulado.gob.cl. Ou dwe pwouve rezidans oswa estati ou nan Repiblik Dominikèn; si ou pa rete la, rezon sejou ou ak prèv ou te antre legalman.",
+      url: "https://www.consulado.gob.cl/consulados-en-el-exterior/republica-dominicana/santo-domingo/seccion-consular-de-chile-en-santo-domingo"
+    },
+    mexico: {
+      title: "Konsila Jeneral Chili nan Vil Meksik",
+      body: "Depi 30 novanm 2026 yo resevwa tanporèman nan Anbasad Chili a: Andrés Bello N.º 10, etaj 18, Edificio Forum, Colonia Polanco, Miguel Hidalgo, Vil Meksik, sèlman ak randevou. Telefòn: +52 55 5531 0486. Imèl: ciudaddemexico@consulado.gob.cl. Konfime adrès la anvan ou ale.",
+      url: "https://www.consulado.gob.cl/comunidades/actividades/consulado-general-de-chile-en-ciudad-de-mexico-cambia-temporalmente-de"
+    },
+    usa: {
+      title: "Konsila Chili nan eta kote ou rete Ozetazini",
+      body: "Pa egzanp Miami: 800 Brickell Avenue, Suite 1200, Miami, FL 33131, telefòn +1 305 373 8623, imèl miami@consulado.gob.cl. Nouyòk: 600 Third Avenue, Suite 2808, New York, NY 10016, telefòn +1 212 980 3706, imèl nuevayork@consulado.gob.cl. Chwazi konsila ki responsab eta ou nan anyè ofisyèl la.",
+      url: "https://www.consulado.gob.cl/redes/chile-en-el-mundo"
+    },
+    brazil: {
+      title: "Konsila Chili nan eta kote ou rete Brezil",
+      body: "Pa egzanp São Paulo: Avenida Paulista N.º 1009, Conj. 1001, 10yèm etaj, CEP 01311-100, São Paulo-SP. Telefòn: +55 11 3286 7600. Imèl: saopaulo@consulado.gob.cl. Porto Alegre: Rua Padre Chagas 79, Conj. 602, telefòn +55 51 3346 4189, imèl portoalegre@consulado.gob.cl. Chwazi konsila ki responsab eta ou.",
+      url: "https://www.consulado.gob.cl/redes/chile-en-el-mundo"
+    },
+    other: {
+      title: "Konsila Chili ki responsab peyi kote ou ye a",
+      body: "Chèche konsila chilyen ki responsab zòn ou nan anyè ofisyèl la. Si pa gen konsila nan peyi sa a, mande OIRS Ministè Relasyon Eksteryè a ki biwo ki responsab anvan ou peye oswa vwayaje. Ou dwe pwouve estati ou nan peyi sa a oswa prèv ou te antre legalman.",
+      url: "https://www.consulado.gob.cl/redes/chile-en-el-mundo"
+    }
   }
-} as const;
+};
 
 export function getConsularHelp(destination: AgencyDestination, residence: ResidenceCountryCode) {
-  const residenceLabel =
-    RESIDENCE_COUNTRIES.find((country) => country.code === residence)?.label ?? "peyi ou";
-  if (residence === "haiti") return haitiConsularOffice[destination];
-  if (residence === "other") {
-    return {
-      title: `Chèche anbasad oswa konsila ${DESTINATION_COPY[destination].name} nan peyi kote ou ye a`,
-      body: `Nou pa gen ase enfòmasyon sou peyi kote ou ye a pou nou ba w yon oryantasyon presi. Verifye si ${DESTINATION_COPY[destination].name} gen yon anbasad oswa konsila ki responsab zòn ou an, kontakte biwo a epi mande ki pwosedi ki koresponn ak sitiyasyon ou anvan ou peye oswa vwayaje.`,
-      url: genericConsularDirectory[destination]
-    };
-  }
-
+  const office = CONSULAR_OFFICES[destination][residence];
+  if (office) return office;
   return {
-    title: `Jwenn konsila ${DESTINATION_COPY[destination].name} pou ${residenceLabel}`,
-    body: `Chwazi biwo konsilè ki responsab kote ou rete legalman nan ${residenceLabel}. Verifye jiridiksyon biwo a anvan ou pran randevou, paske yon konsila ka pa sèvi tout vil oswa tout kalite demann. Rele oswa ekri sèlman ak kontak ki nan anyè ofisyèl la.`,
-    url: genericConsularDirectory[destination]
+    title: `Otorite migrasyon ${DESTINATION_COPY[destination].name}`,
+    body: "Ou deja nan peyi a: demach ou se ak otorite migrasyon ki anndan peyi a, pa ak yon konsila aletranje.",
+    url: DESTINATION_COPY[destination].sourceUrl
   };
 }
 

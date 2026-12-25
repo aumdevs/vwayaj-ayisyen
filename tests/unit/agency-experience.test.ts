@@ -2,7 +2,15 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-import { NEWS_ARTICLES, RESIDENCE_COUNTRIES, getConsularHelp } from "@/content/agency";
+import {
+  NEWS_ARTICLES,
+  RESIDENCE_COUNTRIES,
+  SUPPORT_EMAIL,
+  WHATSAPP_BY_DESTINATION,
+  getConsularHelp,
+  whatsappUrl
+} from "@/content/agency";
+import { DESTINATION_INFO } from "@/content/destination-info";
 import { PROFILE_FAQ } from "@/content/profile-faq";
 import { isFirebaseAccountsReady } from "@/lib/config/runtime";
 
@@ -24,9 +32,11 @@ describe("agency experience", () => {
   });
 
   it("routes Haiti to the destination embassy and other residences to a consular directory", () => {
-    expect(getConsularHelp("chile", "haiti").url).toBe("https://www.chile.gob.cl/haiti/");
+    expect(getConsularHelp("chile", "haiti").url).toContain("consulado.gob.cl");
+    expect(getConsularHelp("chile", "haiti").body).toContain("sispann");
     expect(getConsularHelp("brazil", "haiti").url).toContain("embaixada-porto-principe");
     expect(getConsularHelp("chile", "mexico").title).toContain("Meksik");
+    expect(getConsularHelp("brazil", "chile").body).toContain("visa.santiago@itamaraty.gov.br");
   });
 
   it("publishes substantial Haitian Creole news articles about Chile and Brazil", () => {
@@ -38,6 +48,46 @@ describe("agency experience", () => {
       expect(article.image).toContain("/images/editorial/news-");
     }
     expect(new Set(NEWS_ARTICLES.map(({ image }) => image)).size).toBe(10);
+  });
+
+  it("uses the WhatsApp number of each destination and only the support email", () => {
+    expect(WHATSAPP_BY_DESTINATION.brazil).toBe("5512997329737");
+    expect(WHATSAPP_BY_DESTINATION.chile).toBe("56995089849");
+    expect(whatsappUrl("brazil")).toContain("https://wa.me/5512997329737");
+    expect(whatsappUrl("chile")).toContain("https://wa.me/56995089849");
+    expect(SUPPORT_EMAIL).toBe("support@vwayajayisyen.com");
+  });
+
+  it("publishes complete destination information with images and sources", () => {
+    for (const country of ["brazil", "chile"] as const) {
+      const topics = DESTINATION_INFO[country];
+      expect(topics.map(({ id }) => id)).toEqual([
+        "documents",
+        "work",
+        "housing",
+        "health",
+        "business",
+        "children",
+        "safety",
+        "community",
+        "study",
+        "bank",
+        "transport"
+      ]);
+      for (const topic of topics) {
+        expect(topic.image).toContain("/images/editorial/");
+        expect(topic.items.length).toBeGreaterThanOrEqual(2);
+        expect(topic.sourceUrl).toMatch(/^https:\/\//);
+      }
+    }
+    const brazilText = JSON.stringify(DESTINATION_INFO.brazil);
+    expect(brazilText).toContain("MEI");
+    expect(brazilText).toContain("QuintoAndar");
+    expect(brazilText).toContain("190");
+    const chileText = JSON.stringify(DESTINATION_INFO.chile);
+    expect(chileText).toContain("Empresa en un Día");
+    expect(chileText).toContain("133");
+    expect(chileText).toContain("CuentaRUT");
   });
 
   it("publishes ten account help questions with answers", () => {
