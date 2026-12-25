@@ -48,7 +48,30 @@ export function HelpMessageForm({ labels }: HelpMessageFormProps) {
         body: JSON.stringify({ name, email, message, website })
       });
       const data = (await response.json().catch(() => null)) as { ok?: boolean } | null;
-      if (response.ok && data?.ok) {
+      let delivered = response.ok && Boolean(data?.ok);
+      if (!delivered && response.status === 502) {
+        // FormSubmit rejects some server-side relays; from the visitor's
+        // browser the request carries the site's real origin, which is
+        // what FormSubmit expects. Validation already ran on our API.
+        const relay = await fetch("https://formsubmit.co/ajax/support@vwayajayisyen.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: "Mesaj depi sit Vwayaj Ayisyen",
+            _replyto: email,
+            _template: "table",
+            _captcha: "false"
+          })
+        });
+        const relayData = (await relay.json().catch(() => null)) as {
+          success?: string | boolean;
+        } | null;
+        delivered = relay.ok && (relayData?.success === true || relayData?.success === "true");
+      }
+      if (delivered) {
         setStatus("sent");
         setName("");
         setEmail("");

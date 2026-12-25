@@ -80,7 +80,9 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
         Accept: "application/json",
         Origin: "https://vwayajayisyen.com",
-        Referer: "https://vwayajayisyen.com/ht/contact"
+        Referer: "https://vwayajayisyen.com/ht/contact",
+        "User-Agent":
+          "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
       },
       body: JSON.stringify({
         name,
