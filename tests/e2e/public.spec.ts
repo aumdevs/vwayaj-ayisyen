@@ -16,20 +16,15 @@ test.beforeEach(async ({ page }, testInfo) => {
 test("the agency home presents only Chile and Brazil", async ({ page }, testInfo) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/ht$/);
-  const logo = page.locator(
-    testInfo.project.name === "mobile" ? ".mobile-app-logo" : ".brand-link .logo-symbol"
-  );
-  await expect(logo).toBeVisible();
-  await expect(logo).toHaveAttribute("src", /\/images\/brand\//);
-  await expect(logo).toHaveJSProperty(
-    "naturalWidth",
-    testInfo.project.name === "mobile" ? 1024 : 640
-  );
+  if (testInfo.project.name !== "mobile") {
+    const logo = page.locator(".brand-link .logo-symbol");
+    await expect(logo).toBeVisible();
+    await expect(logo).toHaveAttribute("src", /\/images\/brand\//);
+    await expect(logo).toHaveJSProperty("naturalWidth", 640);
+  }
   if (testInfo.project.name === "mobile") {
-    await expect(page.locator(".mobile-app-logo")).toHaveAttribute(
-      "src",
-      "/images/brand/logo-transparent.png"
-    );
+    // No top mobile bar (Wood, 2026-12-24): no logo bar covering the name.
+    await expect(page.locator(".mobile-app-logo")).toHaveCount(0);
     await expect(page.locator(".mobile-app-airplane")).toHaveCount(0);
     await expect(page.locator(".simple-home")).toBeVisible();
     await expect(
@@ -68,13 +63,13 @@ test("travel buttons select an origin before opening a tailored guide", async ({
   test.skip(testInfo.project.name !== "mobile", "The guided journey begins in the mobile app.");
   await page.goto("/ht/travel/chile");
   await expect(page.getByRole("heading", { name: /Nan ki peyi ou ye kounye a\?/ })).toBeVisible();
-  await expect(page.locator(".travel-residence-grid a")).toHaveCount(7);
+  await expect(page.locator(".travel-residence-grid a")).toHaveCount(6);
   await page.getByRole("link", { name: /Ayiti/ }).click();
   await expect(page).toHaveURL(/\/ht\/travel\/chile\/from\/haiti$/, { timeout: 15_000 });
   await expect(
     page.getByRole("heading", { level: 1, name: "Ale Chili pandan wap viv Ayiti" })
   ).toBeVisible();
-  await expect(page.locator(".travel-step-list > li")).toHaveCount(5);
+  await expect(page.locator(".travel-step-list > li")).toHaveCount(6);
 });
 
 test("mobile first visit shows the home directly without onboarding", async ({
@@ -95,7 +90,7 @@ test("each destination exposes practical guidance", async ({ page }, testInfo) =
     await page.goto(`/ht/countries/${country}`);
     if (testInfo.project.name === "mobile") {
       await expect(page.locator(".mobile-country-experience")).toBeVisible();
-      await expect(page.locator(".mobile-country-accordions details")).toHaveCount(9);
+      await expect(page.locator(".mobile-country-accordions details")).toHaveCount(11);
       await expect(page.locator(".desktop-country-experience")).toBeHidden();
     } else {
       await expect(page.locator(".guide-verdict")).toBeVisible();

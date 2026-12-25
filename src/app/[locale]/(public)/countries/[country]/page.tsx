@@ -38,12 +38,10 @@ export default async function CountryPage({ params }: CountryPageProps) {
   const guide = COUNTRY_MIGRATION_GUIDES[country.code];
   const reviewedAt = formatLocalizedDate(OFFICIAL_SOURCE_DIRECTORY_REVIEWED_AT, locale, "short");
   const siteUrl = getSiteUrl();
-  const whatsappValue = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";
-  const whatsappNumber = /^\d{8,15}$/.test(whatsappValue) ? whatsappValue : null;
 
   return (
     <>
-      <MobileCountryGuide country={countryParam} whatsappNumber={whatsappNumber} />
+      <MobileCountryGuide country={countryParam} />
       <div className="desktop-country-experience">
         <section className={`country-hero premium-country-hero country-accent-${country.accent}`}>
           <Image alt={country.imageAlt[locale]} fill priority sizes="100vw" src={country.image} />

@@ -9780,3 +9780,441 @@ h3 {
     }
   }
 }
+
+/* ===== Correcciones de Wood (2026-12-25, tanda 3) ===== */
+/* App-like: no stretch/bounce past the end, no white gap at the bottom,
+   instant tab feedback. The bottom space was triple-counted (body +
+   .public-app-content + page), leaving a big white area after the last
+   block that could be pulled up. Now only .public-app-content reserves
+   room for the fixed bar. */
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+  body {
+    padding-bottom: 0;
+  }
+  .public-app-content {
+    padding-bottom: calc(4.55rem + env(safe-area-inset-bottom) + 0.35rem);
+  }
+  .simple-home,
+  .travel-origin-page,
+  .mobile-country-experience,
+  .news-experience,
+  .news-article,
+  .section,
+  .simple-page,
+  .travel-selector-panel,
+  .videos-page {
+    padding-bottom: 0.9rem;
+  }
+  /* Tapped tab lights up immediately (optimistic), same circle as active. */
+  .mobile-bottom-navigation a {
+    touch-action: manipulation;
+  }
+  .mobile-bottom-navigation a[data-pending="true"] {
+    color: #0a2e5c;
+  }
+  .mobile-bottom-navigation a[data-pending="true"] > span {
+    background: linear-gradient(135deg, #0067c8, #00913f);
+    box-shadow:
+      0 0 0 4px rgb(0 156 59 / 22%),
+      0 8px 20px rgb(0 63 145 / 30%);
+    color: #fff;
+    transform: translateY(-0.35rem) scale(1.05);
+  }
+  .mobile-bottom-navigation a[data-pending="true"] small {
+    color: #0a2e5c;
+    font-weight: 900;
+  }
+  .mobile-bottom-navigation a:active > span {
+    transform: scale(0.92);
+  }
+}
+
+/* Faster, lighter page change: no blur, short slide. */
+.route-transition-shell {
+  animation: route-page-enter 180ms ease-out both;
+}
+.route-transition-shell::before {
+  animation-duration: 300ms;
+}
+@keyframes route-page-enter {
+  from {
+    opacity: 0.4;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Instant loading shell while a tab page arrives. */
+.route-loading {
+  display: grid;
+  gap: 1rem;
+  padding: 1.4rem 1.1rem 0.9rem;
+}
+.route-loading-bar {
+  height: 2.2rem;
+  border-radius: 0.8rem;
+  background: #dcebf7;
+}
+.route-loading-card {
+  height: 9rem;
+  border-radius: 1.25rem;
+  background: #e7eff6;
+}
+.route-loading-card-short {
+  height: 5.5rem;
+}
+
+/* ===== Propuesta 6 (2026-12-25): premium comercial, guías exactas =====
+   Portada con foto de viaje, botones país con foto, situación/anti-fraude
+   en guías, temas de destino con imagen. Conserva propuesta5: sin
+   estiramiento/hueco y botones inferiores rápidos. */
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .simple-home-hero-photo {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background: #0a2e5c;
+  }
+  .simple-home-hero-image {
+    object-fit: cover;
+    object-position: center 35%;
+  }
+  .simple-home-hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(7 32 66 / 18%) 0%,
+      rgb(7 32 66 / 42%) 46%,
+      rgb(7 32 66 / 88%) 100%
+    );
+  }
+  .simple-home-hero-copy {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: end;
+    min-height: 21.5rem;
+    padding: 5.5rem 1.1rem 1.25rem;
+  }
+  .simple-home-hero-copy h1 {
+    color: #fff;
+    text-shadow: 0 2px 18px rgb(0 0 0 / 45%);
+  }
+  .simple-home-hero-copy .simple-home-intro {
+    color: rgb(255 255 255 / 94%);
+    font-weight: 650;
+    text-shadow: 0 1px 10px rgb(0 0 0 / 50%);
+  }
+  .simple-home-hero-copy .simple-home-greeting {
+    color: #ffd900;
+  }
+  .simple-home-hero-copy .simple-home-seal {
+    justify-self: start;
+  }
+  .simple-country-button {
+    min-height: 7rem;
+  }
+  .simple-country-photo {
+    position: relative;
+    display: block;
+    width: 4.6rem;
+    height: 4.6rem;
+    overflow: hidden;
+    border: 3px solid #fff;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 6px 16px rgb(7 21 46 / 28%);
+  }
+  .simple-country-photo img {
+    object-fit: cover;
+  }
+  .simple-country-photo i {
+    position: absolute;
+    right: 0.18rem;
+    bottom: 0.1rem;
+    font-size: 1.25rem;
+    font-style: normal;
+    line-height: 1;
+    filter: drop-shadow(0 1px 3px rgb(0 0 0 / 55%));
+  }
+  .travel-topics .simple-topic-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .travel-topics .simple-topic {
+    font-size: 0.86rem;
+  }
+}
+
+.travel-situation {
+  padding: 1.25rem 1.2rem;
+  border: 1px solid #bcd6f2;
+  border-left: 0.55rem solid #0067c8;
+  border-radius: 1.25rem;
+  background: linear-gradient(160deg, #eef6ff, #fff);
+  box-shadow: 0 8px 22px rgb(7 21 46 / 8%);
+}
+.travel-situation h2 {
+  margin: 0 0 0.6rem;
+  color: #0a2e5c;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+.travel-situation p {
+  margin: 0;
+  color: #1c2f47;
+  font-size: 1.06rem;
+  line-height: 1.62;
+}
+.travel-warning {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid #f3d9a4;
+  border-radius: 1.25rem;
+  background: #fff4dd;
+  color: #5b4320;
+}
+.travel-warning > svg {
+  margin-top: 0.2rem;
+  color: #b7791f;
+}
+.travel-warning h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+.travel-warning p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.58;
+}
+.travel-sources-title {
+  margin: 1.4rem 0 0.55rem;
+  color: #0a2e5c;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+.travel-sources {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.travel-sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #0067c8;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.travel-whatsapp {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.05rem 1.15rem;
+  border-radius: 1.25rem;
+  background: #128c4a;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgb(18 140 74 / 32%);
+}
+.travel-whatsapp strong {
+  display: block;
+  font-size: 1.18rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+.travel-whatsapp small {
+  display: block;
+  margin-top: 0.15rem;
+  color: rgb(255 255 255 / 88%);
+  font-weight: 650;
+}
+
+.mobile-country-note {
+  margin-top: 0.7rem;
+  color: #40536b;
+  line-height: 1.55;
+}
+.mobile-country-route {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1.2rem;
+  background: linear-gradient(135deg, #0a2e5c, #0067c8);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgb(7 32 66 / 28%);
+}
+.mobile-country-route strong {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+.mobile-country-route small {
+  display: block;
+  margin-top: 0.15rem;
+  color: rgb(255 255 255 / 88%);
+  line-height: 1.4;
+}
+.mobile-topic-photo {
+  position: relative;
+  height: 9.5rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #0a2e5c;
+}
+.mobile-topic-photo img {
+  object-fit: cover;
+}
+.mobile-topic-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  color: #0067c8;
+  font-weight: 850;
+  line-height: 1.4;
+}
+.mobile-country-whatsapp {
+  margin: 1.1rem 1.1rem 0;
+}
+
+.simple-whatsapp-card {
+  display: grid;
+  gap: 0.8rem;
+}
+.simple-whatsapp-button {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.simple-whatsapp-button .travel-residence-arrow {
+  margin-left: auto;
+}
+.simple-whatsapp-brazil {
+  background: #00913f;
+}
+.simple-whatsapp-chile {
+  background: #0067c8;
+}
+
+/* Propuesta 6: hero de guía con foto real en móvil (sin vacío arriba),
+   emails largos sin overflow y botones WhatsApp alineados. */
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .travel-origin-hero {
+    min-height: 17rem;
+    background: #0a2e5c;
+  }
+  .travel-origin-hero > img {
+    display: block;
+    object-fit: cover;
+  }
+  .travel-origin-hero > span {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: linear-gradient(180deg, rgb(7 32 66 / 8%), rgb(7 32 66 / 72%));
+  }
+  .travel-origin-hero .shell {
+    min-height: 17rem;
+    justify-content: flex-end;
+    padding: 1.1rem 1.1rem 1.1rem;
+  }
+  .travel-origin-hero-card {
+    padding: 1rem 1.05rem;
+    border: 1px solid rgb(255 255 255 / 28%);
+    border-radius: 1.2rem;
+    background: linear-gradient(135deg, rgb(3 31 65 / 82%), rgb(3 68 61 / 66%));
+    box-shadow: 0 16px 36px rgb(1 19 41 / 35%);
+  }
+  .travel-origin-hero h1 {
+    color: #fff;
+    font-size: clamp(1.75rem, 7.6vw, 2.35rem);
+  }
+  .travel-origin-hero p {
+    color: rgb(255 255 255 / 92%);
+    font-size: 1rem;
+  }
+  .travel-origin-simple-intro {
+    margin-top: 0.45rem;
+    font-weight: 800;
+  }
+  .simple-whatsapp-button {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    text-align: left;
+  }
+  .simple-whatsapp-button .travel-residence-arrow {
+    margin-left: 0;
+  }
+}
+.travel-origin-layout p,
+.travel-origin-layout li,
+.travel-origin-layout a,
+.mobile-accordion-content p,
+.mobile-accordion-content li {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .travel-origin-hero,
+  .travel-origin-hero .shell {
+    min-height: 22rem;
+  }
+  .simple-whatsapp-button {
+    font-size: 1.12rem;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .travel-origin-hero {
+    min-height: 0;
+  }
+  .travel-origin-hero .shell {
+    min-height: 0;
+    padding: 9.5rem 1.1rem 1.1rem;
+  }
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .travel-origin-hero p {
+    display: block;
+  }
+}

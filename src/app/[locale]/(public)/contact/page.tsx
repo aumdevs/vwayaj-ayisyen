@@ -1,20 +1,16 @@
 import { notFound } from "next/navigation";
-import { ArrowRight, Mail, MessageCircle, Scale, ShieldCheck } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import { HelpMessageForm } from "@/components/public/help-message-form";
-import { LEGAL_ENTITY } from "@/content/legal";
+import { SUPPORT_EMAIL, whatsappLabel, whatsappUrl } from "@/content/agency";
 import { isLocale } from "@/lib/i18n/config";
 import type { Locale } from "@/types/domain";
 
 const helpCopy = {
   ht: {
     title: "Ou bezwen èd?",
-    intro: "Ekri nou. N ap reponn ou an kreyòl, senp epi klè.",
-    whatsapp: "Ekri sou WhatsApp",
-    whatsappHint: "Klike bouton an, ekri mesaj ou a.",
-    whatsappSoon:
-      "Nimewo WhatsApp la ap parèt isit la byento. Pou kounye a, ekri nou pa imèl oswa ak fòm ki anba a.",
+    intro:
+      "Chwazi peyi ou vle ale a, ekri nou sou WhatsApp. N ap reponn ou an kreyòl, senp epi klè.",
     supportTitle: "Kesyon sou Brezil oswa Chili",
-    legalTitle: "Kesyon legal ak vi prive",
     warning: "Atansyon: nou pa vann viza.",
     warningBody:
       "Si yon moun mande w lajan pou papye garanti, se fwod. Pa voye paspò, pyès idantite oswa enfòmasyon bankè pa imèl.",
@@ -31,12 +27,7 @@ const helpCopy = {
   fr: {
     title: "Besoin d’aide ?",
     intro: "Écrivez-nous. Nous répondons simplement.",
-    whatsapp: "Écrire sur WhatsApp",
-    whatsappHint: "Cliquez sur le bouton et écrivez votre message.",
-    whatsappSoon:
-      "Le numéro WhatsApp apparaîtra ici bientôt. Pour l’instant, écrivez-nous par e-mail ou avec le formulaire ci-dessous.",
     supportTitle: "Question sur le Brésil ou le Chili",
-    legalTitle: "Questions juridiques et confidentialité",
     warning: "Attention : nous ne vendons pas de visas.",
     warningBody:
       "Si quelqu’un demande de l’argent pour des papiers garantis, c’est une fraude. N’envoyez ni passeport, ni pièce d’identité, ni informations bancaires par e-mail.",
@@ -53,12 +44,7 @@ const helpCopy = {
   es: {
     title: "¿Necesitas ayuda?",
     intro: "Escríbenos. Te respondemos simple y claro.",
-    whatsapp: "Escribir por WhatsApp",
-    whatsappHint: "Toca el botón y escribe tu mensaje.",
-    whatsappSoon:
-      "El número de WhatsApp aparecerá aquí pronto. Por ahora, escríbenos por correo o con el formulario de abajo.",
     supportTitle: "Pregunta sobre Brasil o Chile",
-    legalTitle: "Preguntas legales y privacidad",
     warning: "Atención: no vendemos visas.",
     warningBody:
       "Si alguien te pide dinero por papeles garantizados, es fraude. No envíes pasaporte, identificación ni datos bancarios por correo.",
@@ -75,12 +61,7 @@ const helpCopy = {
   pt: {
     title: "Precisa de ajuda?",
     intro: "Escreva para nós. Respondemos de forma simples e clara.",
-    whatsapp: "Escrever no WhatsApp",
-    whatsappHint: "Toque no botão e escreva sua mensagem.",
-    whatsappSoon:
-      "O número de WhatsApp aparecerá aqui em breve. Por enquanto, escreva por e-mail ou pelo formulário abaixo.",
     supportTitle: "Pergunta sobre Brasil ou Chile",
-    legalTitle: "Questões jurídicas e privacidade",
     warning: "Atenção: não vendemos vistos.",
     warningBody:
       "Se alguém pedir dinheiro por papéis garantidos, é fraude. Não envie passaporte, documento de identidade nem dados bancários por e-mail.",
@@ -97,12 +78,7 @@ const helpCopy = {
   en: {
     title: "Need help?",
     intro: "Write to us. We reply in simple, clear words.",
-    whatsapp: "Write on WhatsApp",
-    whatsappHint: "Tap the button and write your message.",
-    whatsappSoon:
-      "The WhatsApp number will appear here soon. For now, email us or use the form below.",
     supportTitle: "Question about Brazil or Chile",
-    legalTitle: "Legal and privacy questions",
     warning: "Warning: we do not sell visas.",
     warningBody:
       "If someone asks for money for guaranteed papers, it is fraud. Do not send a passport, ID or bank details by email.",
@@ -125,11 +101,6 @@ export default async function ContactPage({ params }: ContactPageProps) {
   if (!isLocale(locale)) notFound();
   const help = helpCopy[locale] as (typeof helpCopy)["ht"];
 
-  const whatsappValue = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";
-  const whatsappUrl = /^\d{8,15}$/.test(whatsappValue)
-    ? `https://wa.me/${whatsappValue}?text=${encodeURIComponent("Bonjou, mwen bezwen èd Vwayaj Ayisyen.")}`
-    : null;
-
   return (
     <main className="simple-page simple-contact">
       <h1>{help.title}</h1>
@@ -142,36 +113,43 @@ export default async function ContactPage({ params }: ContactPageProps) {
           </span>
           <span>
             <strong>WhatsApp</strong>
-            <small>{help.whatsappHint}</small>
+            <small>Klike bouton peyi ou a, ekri mesaj ou a.</small>
           </span>
         </div>
-        {whatsappUrl ? (
-          <a className="simple-whatsapp-button" href={whatsappUrl} rel="noreferrer" target="_blank">
-            {help.whatsapp}
-            <span aria-hidden="true" className="travel-residence-arrow">
-              <ArrowRight size={22} />
-            </span>
-          </a>
-        ) : null}
-        {whatsappUrl ? null : <p className="simple-whatsapp-soon">{help.whatsappSoon}</p>}
+        <a
+          className="simple-whatsapp-button simple-whatsapp-brazil"
+          href={whatsappUrl("brazil")}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <span aria-hidden="true">🇧🇷</span> {whatsappLabel("brazil")}
+          <span aria-hidden="true" className="travel-residence-arrow">
+            <ArrowRight size={22} />
+          </span>
+        </a>
+        <a
+          className="simple-whatsapp-button simple-whatsapp-chile"
+          href={whatsappUrl("chile")}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <span aria-hidden="true">🇨🇱</span> {whatsappLabel("chile")}
+          <span aria-hidden="true" className="travel-residence-arrow">
+            <ArrowRight size={22} />
+          </span>
+        </a>
       </section>
 
       <div className="simple-contact-cards">
-        <a href={`mailto:${LEGAL_ENTITY.email.support}`}>
+        <a href={`mailto:${SUPPORT_EMAIL}`}>
           <strong>
             <Mail aria-hidden="true" size={20} /> {help.supportTitle}
           </strong>
-          <span>{LEGAL_ENTITY.email.support}</span>
-        </a>
-        <a href={`mailto:${LEGAL_ENTITY.email.legal}`}>
-          <strong>
-            <Scale aria-hidden="true" size={20} /> {help.legalTitle}
-          </strong>
-          <span>{LEGAL_ENTITY.email.legal}</span>
+          <span>{SUPPORT_EMAIL}</span>
         </a>
       </div>
 
-      <HelpMessageForm labels={help.form} supportEmail={LEGAL_ENTITY.email.support} />
+      <HelpMessageForm labels={help.form} supportEmail={SUPPORT_EMAIL} />
 
       <aside className="simple-warning-card">
         <strong>

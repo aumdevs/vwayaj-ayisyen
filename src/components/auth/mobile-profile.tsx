@@ -25,7 +25,7 @@ import {
 } from "@/app/[locale]/auth/actions";
 import { FirebaseGoogleButton } from "@/components/auth/firebase-google-button";
 import { ACCOUNT_STATE_KEY } from "@/components/pwa/mobile-entry-gate";
-import { RESIDENCE_COUNTRIES } from "@/content/agency";
+import { RESIDENCE_COUNTRIES, whatsappLabel, whatsappUrl } from "@/content/agency";
 import { localizedPath } from "@/lib/i18n/paths";
 import { getFirebaseBrowserAuth } from "@/lib/firebase/client";
 import type { MobileViewer } from "@/types/account";
@@ -57,13 +57,11 @@ async function prepareAvatar(file: File): Promise<Blob> {
 export function MobileProfile({
   accountsReady,
   viewer,
-  avatarUrl,
-  whatsappUrl
+  avatarUrl
 }: {
   accountsReady: boolean;
   viewer: MobileViewer | null;
   avatarUrl: string | null;
-  whatsappUrl: string | null;
 }) {
   const [state, formAction, pending] = useActionState(updateMobileProfileAction, initialState);
   const [preview, setPreview] = useState(avatarUrl);
@@ -158,7 +156,7 @@ export function MobileProfile({
           </Link>
         </nav>
 
-        <ProfileWhatsapp url={whatsappUrl} />
+        <ProfileWhatsapp />
       </section>
     );
   }
@@ -361,7 +359,7 @@ export function MobileProfile({
         </button>
       </form>
 
-      <ProfileWhatsapp url={whatsappUrl} />
+      <ProfileWhatsapp />
 
       <form
         action={mobileSignOutAction}
@@ -381,27 +379,24 @@ export function MobileProfile({
   );
 }
 
-function ProfileWhatsapp({ url }: { url: string | null }) {
-  return url ? (
-    <a className="profile-whatsapp-card" href={url} rel="noreferrer" target="_blank">
-      <MessageCircle aria-hidden="true" size={24} />
-      <span>
-        <strong>Mande èd sou WhatsApp</strong>
-        <small>Louvri WhatsApp</small>
-      </span>
-    </a>
-  ) : (
-    <button
-      aria-disabled="true"
-      className="profile-whatsapp-card profile-whatsapp-disabled"
-      disabled
-      type="button"
-    >
-      <MessageCircle aria-hidden="true" size={24} />
-      <span>
-        <strong>Mande èd sou WhatsApp</strong>
-        <small>Sèvis la ap disponib byento</small>
-      </span>
-    </button>
+function ProfileWhatsapp() {
+  return (
+    <>
+      {(["brazil", "chile"] as const).map((destination) => (
+        <a
+          className="profile-whatsapp-card"
+          href={whatsappUrl(destination)}
+          key={destination}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <MessageCircle aria-hidden="true" size={24} />
+          <span>
+            <strong>{whatsappLabel(destination)}</strong>
+            <small>Louvri WhatsApp</small>
+          </span>
+        </a>
+      ))}
+    </>
   );
 }

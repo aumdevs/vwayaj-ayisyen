@@ -23,10 +23,7 @@ export default async function TravelOriginPage({ params }: TravelOriginPageProps
   const validResidence = RESIDENCE_COUNTRIES.some(({ code }) => code === residence);
   if (locale !== "ht" || !validDestination || !validResidence) notFound();
 
-  const whatsappNumber = /^\d{8,15}$/.test(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "")
-    ? (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? null)
-    : null;
   const guide = getTravelGuide(destination as AgencyDestination, residence as ResidenceCountryCode);
 
-  return <TravelOriginGuide guide={guide} whatsappNumber={whatsappNumber} />;
+  return <TravelOriginGuide guide={guide} />;
 }

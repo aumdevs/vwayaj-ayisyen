@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   reactStrictMode: true,
   typedRoutes: true,
+  experimental: {
+    // Keep visited/prefetched tab pages in the client cache so switching
+    // between Akèy/Nouvèl/Videyo/Èd is instant instead of refetching.
+    staleTimes: { dynamic: 60, static: 180 }
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [{ protocol: "https", hostname: "img.youtube.com", pathname: "/vi/**" }]

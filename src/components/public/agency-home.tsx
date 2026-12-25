@@ -18,6 +18,8 @@ import {
   DESTINATION_COPY,
   getConsularHelp,
   RESIDENCE_COUNTRIES,
+  whatsappLabel,
+  whatsappUrl,
   type AgencyDestination,
   type ResidenceCountryCode
 } from "@/content/agency";
@@ -26,22 +28,13 @@ import { localizedPath } from "@/lib/i18n/paths";
 type AgencyHomeProps = {
   dailyMessage: string;
   displayName: string | null;
-  whatsappNumber: string | null;
 };
 
-function buildWhatsappUrl(number: string | null, destination: AgencyDestination): string | null {
-  if (!number || !/^\d{8,15}$/.test(number)) return null;
-  const message = encodeURIComponent(
-    `Bonjou, mwen ta renmen jwenn èd Vwayaj Ayisyen pou pwojè mwen pou ${DESTINATION_COPY[destination].name}.`
-  );
-  return `https://wa.me/${number}?text=${message}`;
-}
-
-export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: AgencyHomeProps) {
+export function AgencyHome({ dailyMessage, displayName }: AgencyHomeProps) {
   const [destination, setDestination] = useState<AgencyDestination | null>(null);
   const [residence, setResidence] = useState<ResidenceCountryCode | "">("");
   const result = destination && residence ? getConsularHelp(destination, residence) : null;
-  const whatsappUrl = destination ? buildWhatsappUrl(whatsappNumber, destination) : null;
+  const destinationWhatsappUrl = destination ? whatsappUrl(destination) : null;
 
   return (
     <>
@@ -143,20 +136,16 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
                 <a className="button" href={result.url} rel="noreferrer" target="_blank">
                   Fè demach la poukont mwen <ExternalLink aria-hidden="true" size={18} />
                 </a>
-                {whatsappUrl ? (
+                {destinationWhatsappUrl ? (
                   <a
                     className="button button-whatsapp"
-                    href={whatsappUrl}
+                    href={destinationWhatsappUrl}
                     rel="noreferrer"
                     target="_blank"
                   >
-                    Mande nou èd <MessageCircle aria-hidden="true" size={18} />
+                    {whatsappLabel(destination)} <MessageCircle aria-hidden="true" size={18} />
                   </a>
-                ) : (
-                  <span className="agency-whatsapp-unavailable">
-                    <MessageCircle aria-hidden="true" size={18} /> WhatsApp pa disponib pou kounye a
-                  </span>
-                )}
+                ) : null}
               </div>
             </article>
           ) : null}
@@ -164,19 +153,30 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
       </section>
 
       <section className="simple-home" aria-labelledby="mobile-home-title">
-        <div className="simple-home-hero">
-          {displayName ? (
-            <p className="simple-home-greeting">
-              Bonjou, {displayName}. {dailyMessage}
+        <div className="simple-home-hero simple-home-hero-photo">
+          <Image
+            alt="Yon avyon k ap dekole pou yon nouvo vwayaj"
+            className="simple-home-hero-image"
+            fill
+            priority
+            sizes="100vw"
+            src="/images/editorial/header-airplane.png"
+          />
+          <span aria-hidden="true" className="simple-home-hero-shade" />
+          <div className="simple-home-hero-copy">
+            {displayName ? (
+              <p className="simple-home-greeting">
+                Bonjou, {displayName}. {dailyMessage}
+              </p>
+            ) : null}
+            <h1 id="mobile-home-title">Byenvini sou Vwayaj Ayisyen</h1>
+            <p className="simple-home-intro">
+              Isit la w ap jwenn enfòmasyon klè pou w prepare vwayaj ou pou Chili oswa Brezil.
             </p>
-          ) : null}
-          <h1 id="mobile-home-title">Byenvini sou Vwayaj Ayisyen</h1>
-          <p className="simple-home-intro">
-            Isit la w ap jwenn enfòmasyon klè pou w prepare vwayaj ou pou Chili oswa Brezil.
-          </p>
-          <p className="simple-home-seal">
-            <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • san pwomès viza
-          </p>
+            <p className="simple-home-seal">
+              <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • san pwomès viza
+            </p>
+          </div>
         </div>
 
         <div className="simple-home-body">
@@ -187,8 +187,9 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
                 className="simple-country-button simple-country-brazil"
                 href={localizedPath("ht", "travel/brazil")}
               >
-                <span aria-hidden="true" className="simple-country-flag">
-                  🇧🇷
+                <span aria-hidden="true" className="simple-country-photo">
+                  <Image alt="" fill sizes="96px" src="/images/editorial/country-brazil-rio.png" />
+                  <i>🇧🇷</i>
                 </span>
                 <span>
                   <strong>BREZIL</strong>
@@ -202,8 +203,14 @@ export function AgencyHome({ dailyMessage, displayName, whatsappNumber }: Agency
                 className="simple-country-button simple-country-chile"
                 href={localizedPath("ht", "travel/chile")}
               >
-                <span aria-hidden="true" className="simple-country-flag">
-                  🇨🇱
+                <span aria-hidden="true" className="simple-country-photo">
+                  <Image
+                    alt=""
+                    fill
+                    sizes="96px"
+                    src="/images/editorial/country-chile-santiago.png"
+                  />
+                  <i>🇨🇱</i>
                 </span>
                 <span>
                   <strong>CHILI</strong>
