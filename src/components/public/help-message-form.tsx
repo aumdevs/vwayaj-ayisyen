@@ -1,10 +1,9 @@
 "use client";
 
-import { Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
 import { useState } from "react";
 
 type HelpMessageFormProps = {
-  supportEmail: string;
   labels: {
     title: string;
     intro: string;
@@ -12,63 +11,120 @@ type HelpMessageFormProps = {
     email: string;
     message: string;
     send: string;
+    sending: string;
+    sent: string;
+    error: string;
     hint: string;
   };
 };
 
+type Status = "idle" | "sending" | "sent" | "error";
+
 /**
- * No mail server is configured for the public site, so the form opens the
- * visitor's own email app with the message ready to send to support.
- * It never pretends the message was already sent.
+ * Sends directly to support through /api/help-message; the visitor stays
+ * on the page and sees a clear confirmation or error.
  */
-export function HelpMessageForm({ supportEmail, labels }: HelpMessageFormProps) {
+export function HelpMessageForm({ labels }: HelpMessageFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
 
-  const subject = encodeURIComponent("Mesaj depi sit Vwayaj Ayisyen");
-  const body = encodeURIComponent([`Non: ${name}`, `Imèl mwen: ${email}`, "", message].join("\n"));
-  const mailto = `mailto:${supportEmail}?subject=${subject}&body=${body}`;
-  const ready = name.trim().length > 0 && email.includes("@") && message.trim().length > 0;
+  const ready =
+    name.trim().length > 0 &&
+    email.includes("@") &&
+    message.trim().length > 0 &&
+    status !== "sending";
+
+  async function onSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    if (!ready) return;
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/help-message", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message, website })
+      });
+      const data = (await response.json().catch(() => null)) as { ok?: boolean } | null;
+      if (response.ok && data?.ok) {
+        setStatus("sent");
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  }
 
   return (
     <section className="help-form-card" aria-labelledby="help-form-title">
       <h2 id="help-form-title">{labels.title}</h2>
       <p>{labels.intro}</p>
-      <label>
-        <span>{labels.name}</span>
+      <form onSubmit={onSubmit}>
+        <label>
+          <span>{labels.name}</span>
+          <input
+            autoComplete="name"
+            onChange={(event) => setName(event.target.value)}
+            required
+            type="text"
+            value={name}
+          />
+        </label>
+        <label>
+          <span>{labels.email}</span>
+          <input
+            autoComplete="email"
+            inputMode="email"
+            onChange={(event) => setEmail(event.target.value)}
+            required
+            type="email"
+            value={email}
+          />
+        </label>
+        <label>
+          <span>{labels.message}</span>
+          <textarea
+            onChange={(event) => setMessage(event.target.value)}
+            required
+            rows={5}
+            value={message}
+          />
+        </label>
         <input
-          autoComplete="name"
-          onChange={(event) => setName(event.target.value)}
+          aria-hidden="true"
+          autoComplete="off"
+          onChange={(event) => setWebsite(event.target.value)}
+          style={{ display: "none" }}
+          tabIndex={-1}
           type="text"
-          value={name}
+          value={website}
         />
-      </label>
-      <label>
-        <span>{labels.email}</span>
-        <input
-          autoComplete="email"
-          inputMode="email"
-          onChange={(event) => setEmail(event.target.value)}
-          type="email"
-          value={email}
-        />
-      </label>
-      <label>
-        <span>{labels.message}</span>
-        <textarea onChange={(event) => setMessage(event.target.value)} rows={5} value={message} />
-      </label>
-      <a
-        aria-disabled={!ready}
-        className={ready ? "help-form-send" : "help-form-send help-form-send-off"}
-        href={ready ? mailto : undefined}
-        onClick={(event) => {
-          if (!ready) event.preventDefault();
-        }}
-      >
-        <Send aria-hidden="true" size={20} /> {labels.send}
-      </a>
-      <p className="help-form-hint">{labels.hint}</p>
+        <button
+          className={ready ? "help-form-send" : "help-form-send help-form-send-off"}
+          disabled={!ready}
+          type="submit"
+        >
+          <Send aria-hidden="true" size={20} />{" "}
+          {status === "sending" ? labels.sending : labels.send}
+        </button>
+      </form>
+      {status === "sent" ? (
+        <p className="help-form-hint" role="status">
+          <CheckCircle2 aria-hidden="true" size={20} /> {labels.sent}
+        </p>
+      ) : status === "error" ? (
+        <p className="help-form-hint" role="alert">
+          {labels.error}
+        </p>
+      ) : (
+        <p className="help-form-hint">{labels.hint}</p>
+      )}
     </section>
   );
 }
