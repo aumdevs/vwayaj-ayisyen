@@ -6,7 +6,8 @@ const NEXT_IMAGE_FILL_STYLE_SHA256 = "'sha256-ZDrxqUOB4m/L0JWL/+gS52g1CRH0l/qwMh
 
 function buildContentSecurityPolicy(nonce: string): string {
   const isDevelopment = process.env.NODE_ENV === "development";
-  const connectSources = ["'self'"];
+  // formsubmit.co relays the help form to support@ from the visitor's browser.
+  const connectSources = ["'self'", "https://formsubmit.co"];
   const scriptSources = ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'"];
   const frameSources: string[] = [];
   // img.youtube.com serves the real video thumbnails shown before the click.
