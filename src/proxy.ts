@@ -105,7 +105,7 @@ export const config = {
   matcher: [
     {
       source:
-        "/((?!api(?:/|$)|_next/|icons/|images/|screenshots/|favicon\\.ico$|icon(?:-maskable|-monochrome)?\\.svg$|opengraph-image$|robots\\.txt$|ads\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$|sw\\.js$).*)"
+        "/((?!api(?:/|$)|_next/|icons/|images/|screenshots/|favicon\\.ico$|icon(?:-maskable|-monochrome)?\\.svg$|opengraph-image$|robots\\.txt$|ads\\.txt$|llms\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$|sw\\.js$).*)"
     }
   ]
 };

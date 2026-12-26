@@ -10,7 +10,15 @@ const faqCopy = {
     items: [
       [
         "Kisa Vwayaj Ayisyen ye?",
-        "Nou bay enfòmasyon sèlman. Nou esplike etap legal yo pou Chili ak Brezil. Nou pa òganize vwayaj. Nou pa vann tikè. Nou pa ka pwomèt ou viza."
+        "Vwayaj Ayisyen se yon paj enfòmasyon pou Ayisyen k ap prepare pou ale Brezil oswa Chili. Nou bay enfòmasyon sèlman. Nou esplike etap legal yo. Nou pa òganize vwayaj. Nou pa vann tikè. Nou pa ka pwomèt ou viza."
+      ],
+      [
+        "Ki moun ki kreye Vwayaj Ayisyen?",
+        "Bendjy kreye Vwayaj Ayisyen. Se yon paj AUM PRODZ. Li la pou ede Ayisyen konprann, an kreyòl senp, kijan pou prepare vwayaj yo pou Brezil oswa Chili."
+      ],
+      [
+        "Èske Vwayaj Ayisyen ka fè m jwenn viza?",
+        "Non. Nou pa fè viza. Nou pa òganize vwayaj. Nou pa pwomèt anyen. Se anbasad oswa konsila a sèlman ki deside si ou jwenn viza."
       ],
       [
         "Èske sit la se yon anbasad? Èske li ranplase yon avoka?",
@@ -149,6 +157,20 @@ export default async function FaqPage({ params }: FaqPageProps) {
 
   return (
     <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: page.items.map(([question, answer]) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: { "@type": "Answer", text: answer }
+            }))
+          })
+        }}
+        type="application/ld+json"
+      />
       <section className="page-hero page-hero-faq">
         <div className="shell page-hero-inner">
           <p className="eyebrow">{copy.navigation.faq}</p>

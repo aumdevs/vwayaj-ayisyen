@@ -3,18 +3,33 @@ import { PROMOTABLE_CORE_PATHS, PROMOTABLE_LEGAL_PATHS } from "@/config/launch-r
 import { NEWS_ARTICLES } from "@/content/agency";
 import { getSiteUrl } from "@/lib/config/runtime";
 
+const ORIGINS = ["haiti", "dominican-republic", "mexico", "united-states", "brazil", "chile"];
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
+  const guidePaths = (["brazil", "chile"] as const).flatMap((destination) =>
+    ORIGINS.filter((origin) => origin !== destination).map(
+      (origin) => `/ht/travel/${destination}/from/${origin}`
+    )
+  );
   const paths = [
     ...PROMOTABLE_CORE_PATHS.map((path) => `/ht${path ? `/${path}` : ""}`),
-    ...PROMOTABLE_LEGAL_PATHS.map((path) => `/ht/${path}`),
-    ...NEWS_ARTICLES.map(({ slug }) => `/ht/news/${slug}`)
+    ...guidePaths,
+    ...PROMOTABLE_LEGAL_PATHS.map((path) => `/ht/${path}`)
   ];
-
-  return paths.map((path) => ({
-    url: new URL(path, base).toString(),
-    changeFrequency: "weekly",
-    lastModified: new Date("2026-08-25T00:00:00.000Z"),
-    priority: path.split("/").filter(Boolean).length === 1 ? 1 : 0.7
-  }));
+  const now = new Date();
+  return [
+    ...paths.map((path) => ({
+      url: new URL(path, base).toString(),
+      changeFrequency: "weekly" as const,
+      lastModified: now,
+      priority: path === "/ht" ? 1 : path.includes("/travel/") ? 0.9 : 0.8
+    })),
+    ...NEWS_ARTICLES.map((article) => ({
+      url: new URL(`/ht/news/${article.slug}`, base).toString(),
+      changeFrequency: "monthly" as const,
+      lastModified: new Date(article.publishedAt),
+      priority: 0.7
+    }))
+  ];
 }

@@ -69,37 +69,76 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
   const countryRecord =
     countryPathSegment && isCountryCode(countryPathSegment) ? getCountry(countryPathSegment) : null;
   const countryTitle = countryRecord?.name[locale] ?? null;
+  const seoTitles: Record<string, string> = {
+    "": "Vwayaj Ayisyen | Viaje haitiano a Brasil y Chile, enfòmasyon an kreyòl",
+    news: "Nouvèl Ayisyen nan Chili ak Brezil | Noticias de haitianos",
+    videos: "Videyo pou Ayisyen | Videos viaje haitiano Brasil y Chile",
+    "travel/brazil": "Ale Brezil | Viajar a Brasil siendo haitiano, etap pa etap",
+    "travel/chile": "Ale Chili | Viajar a Chile siendo haitiano, etap pa etap",
+    "countries/brazil": "Viv nan Brezil | Haitianos en Brasil: dokiman, travay, kay",
+    "countries/chile": "Viv nan Chili | Haitianos en Chile: dokiman, travay, kay",
+    about: "Ki moun ki kreye Vwayaj Ayisyen | Bendjy, AUM PRODZ",
+    contact: "Èd ak kontak | Ayuda viaje haitiano",
+    faq: "Kesyon moun poze souvan | Preguntas viaje haitiano"
+  };
+  const guideMatch = path.match(/^travel\/(brazil|chile)\/from\/(.+)$/);
   const title =
-    path === ""
-      ? BRAND.name
-      : path === "countries"
-        ? copy.navigation.countries
-        : countryTitle
-          ? countryTitle
-          : path === "about"
-            ? copy.navigation.about
-            : path === "news" || path.startsWith("news/")
-              ? "Nouvèl enpòtan"
-              : path === "profile"
-                ? "Pwofil mwen"
-                : path === "contact"
-                  ? copy.navigation.contact
-                  : path === "faq"
-                    ? "FAQ"
-                    : (legalTitle ?? BRAND.name);
+    seoTitles[path] ??
+    (guideMatch
+      ? `Soti ${guideMatch[2]} ale ${guideMatch[1] === "brazil" ? "Brezil" : "Chili"} | Gid Ayisyen etap pa etap`
+      : path === ""
+        ? BRAND.name
+        : path === "countries"
+          ? copy.navigation.countries
+          : countryTitle
+            ? countryTitle
+            : path === "about"
+              ? copy.navigation.about
+              : path === "news" || path.startsWith("news/")
+                ? "Nouvèl enpòtan"
+                : path === "profile"
+                  ? "Pwofil mwen"
+                  : path === "contact"
+                    ? copy.navigation.contact
+                    : path === "faq"
+                      ? "FAQ"
+                      : (legalTitle ?? BRAND.name));
+  const seoDescriptions: Record<string, string> = {
+    "": "Vwayaj Ayisyen (viaje haitiano) se yon paj Bendjy, AUM PRODZ, kreye pou bay Ayisyen enfòmasyon klè an kreyòl senp pou ale Brezil oswa Chili: dokiman, travay, kay, sante. Enfòmasyon sèlman, nou pa òganize vwayaj, nou pa pwomèt viza.",
+    news: "Nouvèl resan sou Ayisyen nan Chili ak Brezil: imigrasyon, dokiman, travay ak kominote. Noticias de haitianos en Chile y Brasil, an kreyòl senp.",
+    videos:
+      "Videyo an kreyòl k ap ede Ayisyen konprann vwayaj pou Brezil ak Chili pi byen. Videos para haitianos que viajan a Brasil o Chile.",
+    "travel/brazil":
+      "Gid etap pa etap pou Ayisyen ale Brezil legalman: viza, dokiman, anbasad, danje eskwo. Viajar a Brasil siendo haitiano, información clara en criollo.",
+    "travel/chile":
+      "Gid etap pa etap pou Ayisyen ale Chili legalman: viza, dokiman, konsila, danje eskwo. Viajar a Chile siendo haitiano, información clara en criollo.",
+    about:
+      "Vwayaj Ayisyen se yon paj Bendjy kreye, nan AUM PRODZ, pou bay Ayisyen enfòmasyon vwayaj pou Brezil ak Chili sèlman. Nou pa òganize vwayaj, nou pa pwomèt viza."
+  };
   const description =
-    countryPathSegment && isCountryCode(countryPathSegment)
+    seoDescriptions[path] ??
+    (countryPathSegment && isCountryCode(countryPathSegment)
       ? COUNTRY_MIGRATION_GUIDES[countryPathSegment].summary[locale]
-      : path === "about"
+      : path === "about" || path === "contact"
         ? copy.footer.promise
-        : path === "contact"
-          ? copy.footer.promise
-          : BRAND.descriptions[locale];
+        : BRAND.descriptions[locale]);
   const socialImages = countryRecord
     ? [{ url: countryRecord.image, alt: countryRecord.imageAlt[locale] }]
     : [{ url: "/opengraph-image", width: 1200, height: 630, alt: BRAND.name }];
   return {
-    title: title === BRAND.name ? { absolute: BRAND.name } : title,
+    title: { absolute: title.includes(BRAND.name) ? title : `${title} · ${BRAND.name}` },
+    keywords: [
+      "viaje haitiano",
+      "vwayaj ayisyen",
+      "haitianos en Brasil",
+      "haitianos en Chile",
+      "viajar a Brasil haitianos",
+      "viajar a Chile haitianos",
+      "noticias haitianos",
+      "nouvèl ayisyen",
+      "Ayisyen Brezil",
+      "Ayisyen Chili"
+    ],
     description,
     alternates: {
       canonical: localizedPath(canonicalLocale, path),
