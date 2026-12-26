@@ -13,7 +13,7 @@ export default async function OpenGraphImage() {
     <div
       style={{
         alignItems: "center",
-        background: "linear-gradient(135deg, #122660 0%, #3157d9 58%, #f1c94a 100%)",
+        background: "linear-gradient(135deg, #0b1f3a 0%, #122b4d 58%, #1d4479 100%)",
         color: "white",
         display: "flex",
         height: "100%",
@@ -43,7 +43,7 @@ export default async function OpenGraphImage() {
           width: "650px"
         }}
       >
-        <div style={{ color: "#f7d86f", display: "flex", fontSize: 24, letterSpacing: 4 }}>
+        <div style={{ color: "#e3c766", display: "flex", fontSize: 24, letterSpacing: 4 }}>
           VWAYAJAYISYEN.COM
         </div>
         <div style={{ display: "flex", fontSize: 55, fontWeight: 800, lineHeight: 1.02 }}>

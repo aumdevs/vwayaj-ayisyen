@@ -21,11 +21,28 @@ export function CommunityVideos() {
 
   return (
     <section aria-labelledby="videos-title" className="videos-page" id="videyo">
-      <h1 id="videos-title">Videyo moun k ap pale</h1>
-      <p className="simple-videos-intro">
-        Ayisyen k ap viv Brezil ak Chili ap eksplike lavi a. Klike sou yon videyo pou w gade l.
-      </p>
-      <div className="simple-video-filters" aria-label="Filtre videyo yo">
+      <header className="videos-hero">
+        <Image
+          alt=""
+          className="videos-hero-image"
+          fill
+          priority
+          sizes="(max-width: 767px) 100vw, 44rem"
+          src="/images/editorial/hero-community.png"
+        />
+        <span aria-hidden="true" className="videos-hero-shade" />
+        <div className="videos-hero-copy">
+          <p className="videos-hero-kicker">
+            <Play aria-hidden="true" size={17} /> Brezil • Chili
+          </p>
+          <h1 id="videos-title">Videyo</h1>
+          <p className="simple-videos-intro videos-hero-lead">
+            Isit la w ap jwenn videyo k ap ede w konprann pi byen.
+          </p>
+          <p className="videos-hero-help">Klike sou yon videyo. W ap gade l sou YouTube.</p>
+        </div>
+      </header>
+      <div className="simple-video-filters" aria-label="Chwazi peyi a">
         {(["Tout", "Brezil", "Chili"] as const).map((filter) => (
           <button
             aria-pressed={videoFilter === filter}
@@ -68,7 +85,7 @@ export function CommunityVideos() {
         })}
       </div>
       <p className="simple-videos-note">
-        Videyo yo bay oryantasyon. Pou papye ak demach, verifye toujou nan sous ofisyèl yo.
+        Videyo yo ede ou konprann. Men pou papye, toujou verifye sou paj ofisyèl yo anvan ou aji.
       </p>
     </section>
   );

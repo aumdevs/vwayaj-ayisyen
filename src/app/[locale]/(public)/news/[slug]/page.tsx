@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CalendarDays } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
 import { notFound } from "next/navigation";
 import { SaveNewsButton } from "@/components/auth/save-news-button";
 import { AdSlot } from "@/components/public/ad-slot";
@@ -23,6 +23,12 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
   if (locale !== "ht" || !article) notFound();
   const viewer = await getFirebaseViewer();
   const initialSaved = viewer?.savedArticleSlugs?.includes(slug) ?? false;
+  // Other news to keep reading: same country first, then the newest ones.
+  const moreArticles = [...NEWS_ARTICLES]
+    .filter((other) => other.slug !== slug)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .sort((a, b) => Number(b.country === article.country) - Number(a.country === article.country))
+    .slice(0, 4);
 
   return (
     <article className="news-article">
@@ -30,11 +36,18 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
         <Image alt={article.imageAlt} fill priority sizes="100vw" src={article.image} />
         <span aria-hidden="true" />
         <div className="shell">
-          <Link href={localizedPath("ht", "news")}>
-            <ArrowLeft aria-hidden="true" size={18} /> Retounen nan nouvèl yo
+          <Link
+            aria-label="Retounen nan lis nouvèl yo"
+            className="news-article-back"
+            href={localizedPath("ht", "news")}
+          >
+            <ArrowLeft aria-hidden="true" size={24} /> Retounen
           </Link>
           <div className="news-article-meta">
-            <span>{article.country}</span>
+            <span>
+              <span aria-hidden="true">{article.country === "Chili" ? "🇨🇱" : "🇧🇷"}</span>{" "}
+              {article.country}
+            </span>
             <time dateTime={article.publishedAt}>
               <CalendarDays aria-hidden="true" size={15} />
               {formatLocalizedDate(article.publishedAt, "ht")}
@@ -57,7 +70,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
           ))}
           {article.points ? (
             <aside>
-              <h2>Twa bagay pou sonje</h2>
+              <h2>Sonje twa bagay sa yo</h2>
               <ul>
                 {article.points.map((point) => (
                   <li key={point}>{point}</li>
@@ -68,17 +81,57 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
         </div>
         <AdSlot placement="article" />
         <p className="news-article-source">
-          Sous nouvèl la:{" "}
+          Kote nouvèl la soti:{" "}
           <a href={article.sourceUrl} rel="noreferrer" target="_blank">
             {article.sourceName ?? "paj ofisyèl la"}
           </a>
         </p>
-        <nav className="news-article-actions" aria-label="Apre nouvèl la">
+        <nav className="news-article-actions" aria-label="Apre ou fin li">
           <SaveNewsButton initialSaved={initialSaved} signedIn={Boolean(viewer)} slug={slug} />
           <Link className="button button-quiet" href={localizedPath("ht", "news")}>
             <ArrowLeft aria-hidden="true" size={17} /> Tout nouvèl yo
           </Link>
         </nav>
+        {moreArticles.length > 0 ? (
+          <section aria-labelledby="news-more-title" className="news-more">
+            <h2 id="news-more-title">Li lòt nouvèl</h2>
+            <div className="news-more-grid">
+              {moreArticles.map((other) => (
+                <article className="news-more-card" data-country={other.country} key={other.slug}>
+                  <Link
+                    className="news-more-image"
+                    href={localizedPath("ht", `news/${other.slug}`)}
+                    tabIndex={-1}
+                  >
+                    <Image
+                      alt={other.imageAlt}
+                      fill
+                      sizes="(max-width: 767px) 40vw, 20vw"
+                      src={other.image}
+                    />
+                    <span aria-hidden="true" className="news-card-shade" />
+                    <span className="news-card-country">
+                      <span aria-hidden="true">{other.country === "Chili" ? "🇨🇱" : "🇧🇷"}</span>{" "}
+                      {other.country}
+                    </span>
+                  </Link>
+                  <div className="news-more-copy">
+                    <time dateTime={other.publishedAt}>
+                      <CalendarDays aria-hidden="true" size={15} />
+                      {formatLocalizedDate(other.publishedAt, "ht")}
+                    </time>
+                    <h3>
+                      <Link href={localizedPath("ht", `news/${other.slug}`)}>{other.title}</Link>
+                    </h3>
+                    <span className="news-more-read">
+                      Li nouvèl la <ArrowRight aria-hidden="true" size={17} />
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </div>
     </article>
   );

@@ -17,19 +17,19 @@ export type CommunityVideo = {
 
 export const COMMUNITY_VIDEOS: readonly CommunityVideo[] = [
   {
-    title: "Kijan pou pran randevou pou rezidans Brezil",
+    title: "Pran randevou pou rezidans Brezil: kijan pou w fè l",
     country: "Brezil",
     language: "An kreyòl",
     url: "https://www.youtube.com/watch?v=OCBaxe7if3c"
   },
   {
-    title: "Èske fanmi w ka vin jwenn ou Brezil? Kondisyon yo",
+    title: "Fanmi ou ka vin jwenn ou Brezil? Men kondisyon yo",
     country: "Brezil",
     language: "An kreyòl",
     url: "https://www.youtube.com/watch?v=f55reMCD6kQ"
   },
   {
-    title: "Lavi ayisyen nan Brezil: travay ak adaptasyon",
+    title: "Lavi Ayisyen nan Brezil: travay ak nouvo lavi a",
     country: "Brezil",
     language: "An pòtigè",
     url: "https://www.youtube.com/watch?v=Cd9zIqEfDUk"
@@ -47,19 +47,19 @@ export const COMMUNITY_VIDEOS: readonly CommunityVideo[] = [
     url: "https://www.youtube.com/watch?v=3Aah9GUMMiQ"
   },
   {
-    title: "AFP ak FONASA: kisa kotizasyon w yo fè?",
+    title: "AFP ak FONASA: kisa lajan ou peye yo fè pou ou?",
     country: "Chili",
     language: "An kreyòl",
     url: "https://www.youtube.com/watch?v=g4RIH3IcdSg"
   },
   {
-    title: "Didie Mekòp: antreprenè ayisyèn nan Chili",
+    title: "Didie Mekòp: yon Ayisyèn ki gen biznis nan Chili",
     country: "Chili",
     language: "An kreyòl",
     url: "https://www.youtube.com/watch?v=gl92M-NMtT4"
   },
   {
-    title: "Atansyon ak kòb yo mande pou dokiman nan Chili",
+    title: "Atansyon: lajan yo mande pou papye nan Chili",
     country: "Chili",
     language: "An espayòl",
     url: "https://www.youtube.com/watch?v=GOtTf5lsdYE"

@@ -159,20 +159,20 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "brezil-12-mil-viza-reyinifikasyon-fanmi-2026",
     country: "Brezil",
     publishedAt: "2026-12-18",
-    title: "Brezil bay plis pase 12 mil viza pou fanmi ayisyen reyini",
+    title: "Brezil bay plis pase 12 mil viza. Fanmi ayisyen ka reyini.",
     summary:
-      "Ministè Jistis la fè bilan ane a: travay, dokiman ak viza reyinyon fanmi pou Ayisyen.",
+      "Ministè Jistis Brezil pale sou travay, papye ak viza pou fanmi reyini. Men sa li di pou ane a.",
     image: "/images/editorial/news-brazil-community.webp",
     imageAlt: "Yon fanmi ayisyen reyini nan yon katye São Paulo",
     paragraphs: [
-      "Nan okazyon Jounen Entènasyonal Migran an, 18 desanm 2026, Ministè Jistis Brezil prezante bilan travay li pou ane a. Dapre ministè a, plis pase 12 mil 500 viza reyinyon fanmi te bay pou Ayisyen pandan ane 2026 la, apre yo te renouvle règ ki pèmèt pwosedi sa a.",
-      "Ministè a pale tou de 28 mil nouvo plas travay pou migran ki otorize travay, epi prèske 7 mil demann natiralizasyon ki te apwouve. Ayiti parèt pami peyi kote moun ki natiralize an 2026 yo soti plis.",
-      "Si fanmi ou vle reyini nan Brezil, kòmanse ak paj ofisyèl reyinyon fanmi an epi swiv etap yo la. Pa peye yon moun ki pwomèt ou viza a pi vit: desizyon an rete nan men otorite yo."
+      "18 desanm 2026, se Jounen Entènasyonal Migran an. Ministè Jistis Brezil pale sou travay li fè nan ane a. Li di li bay plis pase 12 mil 500 viza. Viza sa yo se pou fanmi ayisyen reyini. Yo te renouvle règ ki pèmèt demach sa a.",
+      "Ministè a pale sou travay tou. Li di gen 28 mil nouvo plas travay pou migran ki gen dwa travay. Li di tou prèske 7 mil moun jwenn natiralizasyon. Ayisyen pami moun ki natiralize plis an 2026.",
+      "Fanmi ou vle reyini Brezil? Kòmanse sou paj ofisyèl la. Swiv etap yo youn apre lòt. Pa peye yon moun ki pwomèt ou viza pi vit. Se otorite yo ki deside."
     ],
     points: [
       "Plis pase 12 mil 500 viza reyinyon fanmi pou Ayisyen an 2026.",
-      "Pwosedi a kòmanse ak moun ki deja ap viv legalman nan Brezil.",
-      "Verifye etap yo sou paj ofisyèl la anvan ou peye anyen."
+      "Demach la kòmanse ak moun ki deja ap viv legalman Brezil.",
+      "Gade etap yo sou paj ofisyèl la. Fè sa anvan ou peye anyen."
     ],
     sourceName: "Ministério da Justiça (gov.br)",
     sourceUrl:
@@ -182,20 +182,20 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "sao-paulo-sant-gratis-dokiman-travay-migran",
     country: "Brezil",
     publishedAt: "2026-12-17",
-    title: "São Paulo: yon sant gratis ede migran ak dokiman ak travay",
+    title: "São Paulo: yon sant gratis ede ou ak papye ak travay",
     summary:
-      "CIC do Imigrante resevwa Ayisyen tou: RNM, oryantasyon travay ak kou pòtigè, san peye.",
+      "Sant CIC do Imigrante resevwa Ayisyen tou. Li ede ak RNM, travay ak kou pòtigè. Ou pa peye.",
     image: "/images/editorial/news-brazil-contributions.webp",
     imageAlt: "Moun ayisyen ak brezilyen k ap bati yon pwojè kominotè ansanm",
     paragraphs: [
-      "Sant Entegrasyon Sitwayènte pou Imigran an (CIC do Imigrante), nan sant São Paulo, te fè plis pase 54 mil sèvis pandan ane 2026 la pou moun ki soti nan 63 peyi. Ayisyen fè pati nasyonalite yo resevwa plis la.",
-      "Nan sant la, yon moun ka fè oswa renouvle Registro Nacional Migratório (RNM), mande oryantasyon pou travay, resevwa èd pou prepare CV li, swiv kou pòtigè epi jwenn enfòmasyon sou plas travay. Sèvis yo gratis.",
-      "Si ou ap viv São Paulo epi ou bezwen regilarize dokiman ou oswa chèche travay, sant sa a se yon bon premye pòt. Ale ak dokiman ou genyen yo epi mande oryantasyon anvan ou peye yon entèmedyè."
+      "Sant CIC do Imigrante la nan sant São Paulo. An 2026, li ede moun plis pase 54 mil fwa. Moun yo soti nan 63 peyi. Ayisyen pami moun li resevwa plis.",
+      "La, ou ka fè Registro Nacional Migratório (RNM) ou. Ou ka renouvle l tou. Yo ka ede ou chèche travay. Yo ka ede ou prepare CV ou. Ou ka swiv kou pòtigè. Tout sèvis yo gratis.",
+      "Ou ap viv São Paulo? Ou bezwen regle papye ou oswa chèche travay? Sant sa a se yon bon kote pou kòmanse. Pote papye ou genyen yo. Mande èd la anvan ou peye yon moun deyò."
     ],
     points: [
       "Sèvis yo gratis nan CIC do Imigrante, São Paulo.",
-      "Yo ede ak RNM, travay, CV ak kou pòtigè.",
-      "Ayisyen fè pati moun yo resevwa plis la."
+      "Yo ede ou ak RNM, travay, CV ak kou pòtigè.",
+      "Ayisyen pami moun yo resevwa plis la."
     ],
     sourceName: "Agência SP",
     sourceUrl: "https://www.agenciasp.sp.gov.br/justica-e-cidadania/migrantes-documentos/"
@@ -204,15 +204,15 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "chili-kou-travay-komite-ayisyen-fodep",
     country: "Chili",
     publishedAt: "2026-11-24",
-    title: "Chili: Ayisyen fini kou pou yo ka jwenn travay pi fasil",
+    title: "Chili: Ayisyen fini kou. Yo ka jwenn travay pi fasil.",
     summary:
-      "Kominote ayisyèn nan fini kou bankè, kwafè ak koud, epi yo resevwa èd legal pou papye yo.",
+      "Kominote ayisyèn nan fini kou bank, kwafè ak koud. Yo resevwa èd legal pou papye yo tou.",
     image: "/images/editorial/news-chile-work-health.webp",
     imageAlt: "Pwofesyonèl ayisyen k ap resevwa konsèy sou travay nan Santiago",
     paragraphs: [
-      "Yon pwojè fòmasyon pou Kominote Ayisyèn nan Chili ap avanse. Nan rapò 24 novanm 2026 la, responsab pwojè a di patisipan yo fini kou sèvis bankè ak dekorasyon, yo fini pati teyori kou kwafè a, epi nan kou koud la yo koupe twal yo deja.",
-      "Pwojè a òganize tou yon premye jounen konsèy legal pou ede patisipan yo konprann difikilte yo genyen nan demach migrasyon yo, epi deside kiyès ki bezwen swivi an pèsòn oswa sou entènèt.",
-      "Fòmasyon pratik ak bon oryantasyon legal ede yon moun antre nan mache travay la ak plis konfyans. Si ou patisipe nan yon pwogram konsa, kenbe sètifika ou yo epi verifye toujou si estati migratwa ou pèmèt ou travay."
+      "Yon pwojè ap fòme Ayisyen nan Chili. Rapò 24 novanm 2026 la di patisipan yo fini kou sèvis bank ak dekorasyon. Yo fini pati teyori kou kwafè a. Nan kou koud la, yo deja koupe twal yo.",
+      "Pwojè a fè yon premye jounen konsèy legal tou. Yo ede patisipan yo konprann pwoblèm papye yo. Yo deside kiyès ki bezwen èd an pèsòn. Yo deside kiyès ki ka jwenn èd sou entènèt.",
+      "Yon bon fòmasyon ede ou jwenn travay. Bon konsèy legal ede ou tou. Ou nan yon pwogram konsa? Kenbe sètifika ou yo. Verifye si papye ou ba ou dwa travay."
     ],
     sourceName: "FODEP",
     sourceUrl: "https://fodep.cl/fdp/2026/11/24/seguimiento-de-proyectos-fodep-13/"
@@ -222,14 +222,13 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     country: "Brezil",
     publishedAt: "2026-11-30",
     title: "Festival Ayiti nan São Paulo rasanble kominote a",
-    summary:
-      "Debat, mizik, literati ak pwodwi ayisyen: kominote a lanse yon rezo solidarite ak Ayiti.",
+    summary: "Te gen debat, mizik ak pwodwi ayisyen. Kominote a lanse yon rezo pou ede Ayiti.",
     image: "/images/editorial/news-brazil-community.webp",
     imageAlt: "Yon fanmi ayisyen reyini nan yon katye São Paulo",
     paragraphs: [
-      "Festival «O Haiti É Aqui» te fèt 5 desanm 2026 nan FESPSP, São Paulo. Te gen debat, literati, mizik ak yon fwa pwodwi tipik ayisyen. Kominote ayisyèn nan Brezil te pwofite moman an pou lanse yon rezo solidarite ak Ayiti.",
-      "Òganizasyon ayisyèn tankou MAPA ak USIH te patisipe nan òganizasyon an ansanm ak òganizasyon brezilyen. Dapre yon pwofesè yo site, plis pase 200 mil migran ayisyen ap viv nan Brezil, sitou nan Sidès ak nan Sid peyi a.",
-      "Aktivite kominotè konsa ede nouvo moun jwenn kontak, enfòmasyon ak sipò. Men pou papye ak demach ofisyèl, toujou verifye enfòmasyon an nan sous ofisyèl yo."
+      "Festival «O Haiti É Aqui» te fèt 5 desanm 2026. Li te fèt nan FESPSP, São Paulo. Te gen debat, liv, mizik ak pwodwi ayisyen. Kominote ayisyèn nan Brezil lanse yon rezo solidarite ak Ayiti.",
+      "Gwoup ayisyen tankou MAPA ak USIH ede òganize festival la. Gwoup brezilyen ede tou. Yon pwofesè di plis pase 200 mil Ayisyen ap viv Brezil. Pifò ap viv nan Sidès ak nan Sid peyi a.",
+      "Aktivite konsa ede nouvo moun. Ou ka jwenn kontak ak enfòmasyon. Ou ka jwenn sipò tou. Men pou papye, toujou verifye sou paj ofisyèl yo."
     ],
     sourceName: "FESPSP",
     sourceUrl:
@@ -239,15 +238,15 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "brezil-tribinal-fanmi-ayisyen-antre-san-viza",
     country: "Brezil",
     publishedAt: "2026-11-26",
-    title: "Tribinal otorize madanm ak pitit yon Ayisyen antre Brezil san viza anvan",
+    title: "Tribinal di: madanm ak pitit yon Ayisyen ka antre Brezil san viza anvan",
     summary:
-      "Jij yo konsidere pwoteksyon fanmi an ak difikilte pou jwenn viza nan konsila Brezil ann Ayiti.",
+      "Jij yo panse ak pwoteksyon fanmi an. Yo panse tou li difisil pou jwenn viza nan konsila Brezil ann Ayiti.",
     image: "/images/editorial/news-brazil-humanitarian.webp",
     imageAlt: "Moun ayisyen k ap resevwa oryantasyon nan yon sant akèy Brezil",
     paragraphs: [
-      "Tribinal Rejyonal Federal 6yèm Rejyon an (TRF-6) konfime yon desizyon ki otorize konpayon ak pitit minè yon Ayisyen antre nan Brezil san viza konsilè anvan. Nonm lan ap viv legalman nan Brezil depi 2014, ak dokiman migratwa valab epi yon travay.",
-      "Tribinal la konsidere diyite moun, pwoteksyon fanmi an ak timoun nan, epi difikilte reyèl pou jwenn viza nan konsila Brezil ann Ayiti. Desizyon an pa retire kontwòl otorite migrasyon yo sou antre a ni regilarizasyon dokiman apre a.",
-      "Se yon desizyon pou yon ka presi, se pa yon règ otomatik pou tout fanmi. Si sitiyasyon ou sanble ak sa, chèche asistans legal serye epi prepare prèv lyen fanmi an ak lavi ou nan Brezil."
+      "Tribinal TRF-6 konfime yon desizyon. Madanm yon Ayisyen ka antre Brezil san viza anvan. Pitit minè li a ka antre tou. Nonm lan ap viv legalman Brezil depi 2014. Li gen papye valab. Li gen travay tou.",
+      "Tribinal la panse ak diyite moun. Li panse ak pwoteksyon fanmi an ak timoun nan. Li wè li difisil vre pou jwenn viza ann Ayiti. Men otorite migrasyon yo toujou kontwole antre a. Apre, fanmi an dwe regle papye yo.",
+      "Desizyon sa a se pou yon sèl fanmi. Se pa yon règ pou tout fanmi. Sitiyasyon ou sanble ak sa? Chèche yon avoka serye. Prepare prèv lyen fanmi an. Prepare prèv lavi ou nan Brezil tou."
     ],
     sourceName: "Consultor Jurídico (Conjur)",
     sourceUrl:
@@ -258,13 +257,14 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     country: "Chili",
     publishedAt: "2026-12-16",
     title: "Chili: tribinal rejte demann yon Ayisyen kont ekspilsyon li",
-    summary: "Menm ak rezidans definitif, yon arestasyon pou zam te mennen yon lòd ekspilsyon.",
+    summary:
+      "Nonm lan te gen rezidans definitif. Men yo te arete l pou zam. Sa mennen yon lòd ekspilsyon.",
     image: "/images/editorial/news-chile-documents.webp",
     imageAlt: "Yon fanm ayisyèn k ap resevwa konsèy sou rezidans nan Santiago",
     paragraphs: [
-      "Kou Apèl Valparaíso rejte 14 desanm 2026 demann pwoteksyon yon sitwayen ayisyen kont lòd ekspilsyon Soussekretè Enteryè a te bay kont li. Tribinal la di yon lòt tribinal te deja egzamine ka a 11 desanm, san nouvo eleman.",
-      "Nonm lan te di li gen madanm ak yon pitit chilyen, epi li te gen rezidans definitif. Dapre otorite yo, rezon ekspilsyon an se arestasyon li 18 oktòb 2026 nan Melipilla pou pote yon zam koupe oswa pwenti.",
-      "Ka sa a montre rezidans definitif pa pwoteje yon moun kont tout konsekans legal. Si ou resevwa yon lòd ekspilsyon, chèche asistans legal touswit epi respekte delè tribinal yo."
+      "Kou Apèl Valparaíso rejte demann yon Ayisyen 14 desanm 2026. Li te mande pwoteksyon kont lòd ekspilsyon an. Se Soussekretè Enteryè a ki te bay lòd la. Tribinal la di yon lòt tribinal te deja gade ka a 11 desanm. Pa t gen nouvo eleman.",
+      "Nonm lan di li gen madanm ak yon pitit chilyen. Li di li te gen rezidans definitif tou. Otorite yo di rezon an se arestasyon li. Yo te arete l 18 oktòb 2026 nan Melipilla. Yo di li te pote yon zam koupe oswa pwenti.",
+      "Rezidans definitif pa pwoteje ou kont tout pwoblèm legal. Ou resevwa yon lòd ekspilsyon? Chèche yon avoka touswit. Respekte dat tribinal yo ba ou."
     ],
     sourceName: "Veredictum",
     sourceUrl: "https://veredictum.cl/?p=92815"
@@ -273,20 +273,20 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "chili-rapò-kontwolè-timoun-ayisyen-reyinifikasyon",
     country: "Chili",
     publishedAt: "2026-06-24",
-    title: "Timoun ayisyen nan Chili: rapò final montre gwo dezòd nan pwogram nan",
+    title: "Timoun ayisyen nan Chili: rapò final la montre gwo dezòd",
     summary:
-      "Kontwolè Jeneral la jwenn sètifika ekspire, dokiman ki manke, epi li mande ankèt administratif.",
+      "Kontwolè Jeneral la jwenn sètifika ki ekspire. Li jwenn papye ki manke tou. Li mande ankèt.",
     image: "/images/editorial/news-chile-temporary-residence.webp",
     imageAlt: "Yon fanm ayisyèn k ap prepare dokiman rezidans tanporè anvan vwayaj",
     paragraphs: [
-      "Kontwolè Jeneral Repiblik Chili a pibliye 24 jen 2026 rapò final li sou pwogram reyinyon fanmi ki te fè timoun ayisyen antre nan peyi a. Yon jou anvan, PDI te lokalize 64 timoun òganis la pa t ka jwenn tras yo.",
-      "Rapò a jwenn pèmi ki te bay ak sètifika ekspire oswa ki pa legalize, dokiman obligatwa ki te manke, epi pwoblèm nan kontwòl vòl charter yo. Kontwolè a mande ankèt administratif nan Sèvis Nasyonal Migrasyon, PDI ak Soussekretarya Timoun nan, epi swivi aktif pou timoun yo.",
-      "Pou fanmi ki vle reyini, leson an klè: prepare dokiman timoun yo kòrèkteman, ak sètifika valab ak legalizasyon ki mande yo, epi fè demach la sèlman nan chanèl ofisyèl yo."
+      "Kontwolè Jeneral Chili pibliye rapò final li 24 jen 2026. Rapò a pale sou pwogram ki te fè timoun ayisyen antre Chili. Yon jou anvan, PDI jwenn 64 timoun. Yo pa t ka jwenn tras timoun sa yo anvan.",
+      "Rapò a jwenn pèmi ak sètifika ki ekspire. Gen sètifika ki pa t legalize. Gen papye enpòtan ki te manke. Te gen pwoblèm ak kontwòl vòl charter yo tou. Kontwolè a mande ankèt nan Sèvis Nasyonal Migrasyon, PDI ak Soussekretarya Timoun nan. Li mande yo suiv timoun yo byen.",
+      "Fanmi ou vle reyini? Prepare papye timoun yo byen. Sètifika yo dwe valab. Fè legalizasyon yo mande yo. Fè demach la sèlman nan kote ofisyèl yo."
     ],
     points: [
-      "64 timoun yo te lokalize anvan rapò a soti.",
-      "Gen ankèt administratif ki louvri nan twa enstitisyon.",
-      "Dokiman timoun yo dwe valab epi konplè depi nan kòmansman."
+      "Yo jwenn 64 timoun anvan rapò a soti.",
+      "Gen ankèt ki louvri nan twa enstitisyon.",
+      "Papye timoun yo dwe valab epi konplè depi nan kòmansman."
     ],
     sourceName: "Diario y Radio Universidad Chile",
     sourceUrl:
@@ -296,19 +296,19 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "brezil-plan-nasyonal-migrasyon-2026",
     country: "Brezil",
     publishedAt: "2026-07-03",
-    title: "Brezil fini premye plan nasyonal li pou migrasyon ak refij",
-    summary: "Plan an rasanble direksyon pou politik migrasyon, refij ak apatrid nan peyi a.",
+    title: "Brezil fini premye plan nasyonal li pou migrasyon",
+    summary: "Plan an bay direksyon pou migrasyon, refij ak apatrid nan peyi a.",
     image: "/images/editorial/news-brazil-policy.webp",
     imageAlt: "Moun migran k ap resevwa eksplikasyon sou dokiman nan yon biwo Brezil",
     paragraphs: [
-      "Ministè Jistis ak Sekirite Piblik Brezil anonse li fini fòmilasyon premye Plan Nasyonal Migrasyon, Refij ak Apatrid la nan mwa jiyè 2026. Dokiman an soti nan pwopozisyon konferans, atelye teknik ak yon konsiltasyon piblik.",
-      "Pou yon moun k ap prepare lavi li nan Brezil, nouvèl sa a enpòtan paske plan an bay direksyon jeneral pou fason plizyè sèvis piblik dwe travay ansanm. Li pa kreye yon viza otomatik epi li pa ranplase kondisyon yon pwosedi espesifik.",
-      "Si ou gen yon demach k ap fèt, kontinye suiv biwo ki responsab dosye ou: konsila pou viza, Ministério da Justiça pou kèk otorizasyon, oswa Polícia Federal pou enskripsyon ak dokiman migratwa anndan Brezil."
+      "Ministè Jistis ak Sekirite Piblik Brezil anonse yon nouvèl an jiyè 2026. Li fini premye Plan Nasyonal Migrasyon, Refij ak Apatrid la. Plan an soti nan konferans ak atelye. Li soti nan yon konsiltasyon piblik tou.",
+      "Ou ap prepare lavi ou Brezil? Nouvèl sa a enpòtan pou ou. Plan an di kijan sèvis piblik yo dwe travay ansanm. Men plan an pa bay viza otomatik. Li pa ranplase règ yon demach presi.",
+      "Ou gen yon demach k ap fèt? Kontinye suiv biwo ki responsab dosye ou a. Pou viza, se konsila a. Pou kèk otorizasyon, se Ministério da Justiça. Pou enskripsyon ak papye anndan Brezil, se Polícia Federal."
     ],
     points: [
-      "Plan an konsène migrasyon, refij ak apatrid.",
-      "Li pa garanti yon rezilta pou yon dosye endividyèl.",
-      "Chak moun dwe kontinye swiv pwosedi ki koresponn ak sitiyasyon li."
+      "Plan an pale sou migrasyon, refij ak apatrid.",
+      "Li pa garanti rezilta pou dosye ou.",
+      "Ou dwe suiv demach ki bon pou sitiyasyon ou."
     ],
     sourceUrl:
       "https://www.gov.br/mj/pt-br/assuntos/noticias-1/i-planamigra-reune-diretrizes-acoes-e-indicadores-da-politica-migratoria"
@@ -317,14 +317,14 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "brezil-kontribisyon-migran-ak-refijye",
     country: "Brezil",
     publishedAt: "2026-07-17",
-    title: "Nouvo piblikasyon mete aksan sou kontribisyon moun migran nan Brezil",
-    summary: "Ministè Jistis la prezante travay li sou dokiman, akèy ak entegrasyon lokal.",
+    title: "Yon nouvo piblikasyon montre valè moun migran nan Brezil",
+    summary: "Ministè Jistis la pale sou papye, akèy ak lavi nan kominote a.",
     image: "/images/editorial/news-brazil-contributions.webp",
     imageAlt: "Moun ayisyen ak brezilyen k ap bati yon pwojè kominotè ansanm",
     paragraphs: [
-      "Nan yon piblikasyon 17 jiyè 2026, Ministè Jistis ak Sekirite Piblik la raple travay Depatman Migrasyon an sou regilarizasyon dokiman, akèy, refij ak entegrasyon sosyal ak ekonomik.",
-      "Mesaj prensipal la se ke migrasyon pa limite ak kontwòl fwontyè. Dokiman, aksè a dwa, travay ak entegrasyon nan kominote a fè pati menm chemen an.",
-      "Pou evite konfizyon, separe enfòmasyon sou refij ak enfòmasyon sou rezidans. Se pa tout moun ayisyen ki ranpli kondisyon legal refij; Brezil genyen lòt baz rezidans ki ka koresponn ak yon sitiyasyon espesifik."
+      "Ministè Jistis ak Sekirite Piblik la pibliye yon tèks 17 jiyè 2026. Li raple travay Depatman Migrasyon an. Travay sa a se regle papye, resevwa moun, refij ak ede moun viv nan kominote a.",
+      "Mesaj la klè. Migrasyon se pa sèlman kontwòl fwontyè. Papye enpòtan. Dwa enpòtan. Travay enpòtan. Lavi nan kominote a enpòtan tou. Tout fè pati menm chemen an.",
+      "Pa melanje refij ak rezidans. Se pa tout Ayisyen ki ranpli kondisyon refij yo. Brezil gen lòt kalite rezidans. Youn ladan yo ka bon pou sitiyasyon ou."
     ],
     sourceUrl:
       "https://www.gov.br/mj/pt-br/assuntos/noticias-1/populacao-migrante-e-refugiada-contribui-para-as-sociedades-que-a-acolhem-apontam-estudos"
@@ -333,14 +333,14 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "brezil-rezidans-sa-pou-verifye",
     country: "Brezil",
     publishedAt: "2026-07-23",
-    title: "Pòtal Brezil la mete enfòmasyon sou otorizasyon rezidans ajou",
-    summary: "Paj la esplike plizyè baz legal ak ki administrasyon ki resevwa demann lan.",
+    title: "Paj Brezil la mete enfòmasyon sou rezidans ajou",
+    summary: "Paj la esplike kalite rezidans yo. Li di ki biwo ki resevwa demann lan tou.",
     image: "/images/editorial/news-brazil-residency-online.webp",
     imageAlt: "Yon pwofesyonèl ayisyen k ap prepare demann rezidans sou entènèt",
     paragraphs: [
-      "Pòtal Ministè Jistis la montre diferan kategori otorizasyon rezidans epi li endike si demann lan pase nan MigranteWeb oswa nan Polícia Federal. Paj la te mete ajou nan mwa jiyè 2026.",
-      "Pa kòmanse ak yon lis dokiman ou jwenn sou rezo sosyal. Premye desizyon an se chwazi baz legal ki koresponn ak objektif ou: fanmi, travay, etid, rezon imanitè oswa yon lòt kategori ki egziste nan lwa a.",
-      "Lè ou fin idantifye kategori a, tcheke lis dokiman aktyèl la, frè ki aplikab ak kote pou depoze demann lan. Yon dokiman ki manke oswa yon move kategori ka fè pwosedi a pran plis tan."
+      "Paj Ministè Jistis la montre kalite otorizasyon rezidans yo. Li di si demann lan pase nan MigranteWeb. Li di si li pase nan Polícia Federal tou. Yo mete paj la ajou an jiyè 2026.",
+      "Pa kòmanse ak yon lis papye ou wè sou rezo sosyal. Premye, chwazi kalite rezidans ki bon pou ou. Èske se pou fanmi? Èske se pou travay? Èske se pou etid? Èske se pou rezon imanitè? Oswa yon lòt kalite lalwa pèmèt?",
+      "Ou fin chwazi kalite a? Gade lis papye aktyèl la. Gade frè ou dwe peye yo. Gade ki kote pou depoze demann lan. Yon papye ki manke ka fè ou tann plis. Yon move kalite ka fè ou tann plis tou."
     ],
     sourceUrl:
       "https://www.gov.br/mj/pt-br/assuntos/seus-direitos/migracoes/autorizacao-de-residencia"
@@ -349,14 +349,14 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "brezil-akey-imanite-nouvo-kad",
     country: "Brezil",
     publishedAt: "2025-12-31",
-    title: "Brezil pibliye yon nouvo kad pou akèy imanitè",
-    summary: "Nouvo dispozisyon an ranplase ansyen règ ki te konsantre espesyalman sou Ayiti.",
+    title: "Brezil pibliye nouvo règ pou akèy imanitè",
+    summary: "Nouvo règ la ranplase ansyen règ la. Ansyen règ la te pale espesyalman sou Ayiti.",
     image: "/images/editorial/news-brazil-humanitarian.webp",
     imageAlt: "Moun ayisyen k ap resevwa oryantasyon nan yon sant akèy Brezil",
     paragraphs: [
-      "Nan fen 2025, Brezil pibliye Portaria Interministerial MJSP/MRE nimewo 60 sou akèy imanitè. Se tèks aktyèl la ki dwe li anvan yon moun baze yon pwojè sou enfòmasyon ki te sikile anba ansyen règ yo.",
-      "Egzistans yon kad imanitè pa vle di tout demann apwouve. Otorite a verifye nasyonalite, sikonstans, dokiman ak kondisyon pwosedi a.",
-      "Si ou deyò Brezil, verifye sèvis konsilè ki responsab kote ou rete a. Si ou deja anndan Brezil, verifye si Polícia Federal oswa yon lòt administrasyon se pòt antre pou sitiyasyon ou."
+      "Nan fen 2025, Brezil pibliye Portaria Interministerial MJSP/MRE nimewo 60. Li pale sou akèy imanitè. Li tèks aktyèl la anvan ou fè plan ou. Pa baze plan ou sou ansyen règ yo.",
+      "Gen yon règ imanitè pa vle di yo apwouve tout demann. Otorite a verifye nasyonalite ou. Li verifye sitiyasyon ou. Li verifye papye ou ak kondisyon demach la.",
+      "Ou deyò Brezil? Verifye ki konsila ki responsab kote ou rete a. Ou deja anndan Brezil? Verifye si se Polícia Federal ki responsab. Oswa verifye si se yon lòt biwo."
     ],
     sourceUrl:
       "https://www.gov.br/mj/pt-br/assuntos/seus-direitos/migracoes/portal-de-imigracao-laboral/normas-migratorias-1/portarias/portarias-interministeriais/portaria-interministerial-mjsp-mre-no-60-de-30-de-dezembro-de-2025.pdf/view"
@@ -365,14 +365,15 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "brezil-reyinifikasyon-fanmi-ayisyen",
     country: "Brezil",
     publishedAt: "2026-08-03",
-    title: "Ki kote pou suiv reyinyon fanmi pou moun ayisyen nan Brezil",
-    summary: "Yon paj dedye rasanble pwosedi ak kontak pou kèk fanmi ayisyen ak apatrid.",
+    title: "Reyinyon fanmi Brezil: ki kote pou w suiv demach la",
+    summary:
+      "Yon paj espesyal rasanble etap yo ak kontak yo. Li konsène kèk fanmi ayisyen ak apatrid.",
     image: "/images/editorial/news-brazil-community.webp",
     imageAlt: "Yon fanmi ayisyen reyini nan yon katye São Paulo",
     paragraphs: [
-      "Ministè Jistis Brezil kenbe yon paj espesyal pou otorizasyon rezidans ak viza reyinyon fanmi ki konsène kèk moun ayisyen oswa apatrid ki gen lyen fanmi nan Brezil.",
-      "Pwosedi a kòmanse ak moun ki deja nan Brezil nan kategori ki admèt la. Apre analiz administrasyon an, sèvis konsilè a ka kontakte manm fanmi ki ann Ayiti pou etap viza a.",
-      "Pa konfonn yon demann ki resevwa ak yon apwobasyon. Kenbe nimewo dosye ou, itilize kontak ofisyèl la epi pa voye dokiman bay entèmedyè ki pa idantifye."
+      "Ministè Jistis Brezil gen yon paj espesyal. Paj la pale sou otorizasyon rezidans ak viza reyinyon fanmi. Li konsène kèk Ayisyen oswa apatrid. Moun sa yo gen fanmi nan Brezil.",
+      "Demach la kòmanse ak moun ki deja Brezil la. Moun sa a dwe nan yon kategori yo aksepte. Apre biwo a fin analize dosye a, konsila a ka kontakte fanmi ann Ayiti. Konsila a ap pale sou etap viza a.",
+      "Yo resevwa demann ou pa vle di yo apwouve l. Kenbe nimewo dosye ou. Sèvi ak kontak ofisyèl la sèlman. Pa voye papye bay yon moun ou pa konnen."
     ],
     sourceUrl:
       "https://www.gov.br/mj/pt-br/assuntos/seus-direitos/refugio/servicos/visto-para-reuniao-familiar"
@@ -381,14 +382,15 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "chili-rezidans-definitif-2026",
     country: "Chili",
     publishedAt: "2026-01-07",
-    title: "Chili mete fich rezidans definitif la ajou pou 2026",
-    summary: "Fich sèvis la esplike kondisyon jeneral, dokiman ak fason pou depoze demann lan.",
+    title: "Chili mete enfòmasyon rezidans definitif ajou pou 2026",
+    summary:
+      "Paj sèvis la esplike kondisyon yo ak papye yo. Li esplike kijan pou depoze demann lan tou.",
     image: "/images/editorial/news-chile-documents.webp",
     imageAlt: "Yon fanm ayisyèn k ap resevwa konsèy sou rezidans nan Santiago",
     paragraphs: [
-      "ChileAtiende mete fich sou rezidans definitif la ajou nan kòmansman 2026. Fich la ede moun konprann kiyès ki ka mande, ki dokiman ki ka nesesè ak fason pwosedi a fèt sou entènèt.",
-      "Rezidans definitif pa premye etap pou tout moun. An jeneral, moun nan dwe gen yon estati tanporè ki pèmèt li aplike epi respekte kondisyon ki asosye ak kategori li.",
-      "Anvan ou soumèt, verifye validite dokiman etranje yo, bezwen apostiy oswa legalizasyon, ak nenpòt tradiksyon ki mande. Kenbe kopi resi ak kominikasyon ki soti nan sistèm ofisyèl la."
+      "ChileAtiende mete paj rezidans definitif la ajou nan kòmansman 2026. Paj la ede ou konprann kiyès ki ka mande. Li di ki papye ou ka bezwen. Li di kijan demach la fèt sou entènèt.",
+      "Rezidans definitif se pa premye etap pou tout moun. An jeneral, ou dwe gen yon estati tanporè anvan. Estati sa a dwe pèmèt ou aplike. Ou dwe respekte kondisyon kategori ou a tou.",
+      "Anvan ou voye demann lan, verifye papye etranje ou yo. Gade si yo toujou valab. Gade si ou bezwen apostiy oswa legalizasyon. Gade si ou bezwen tradiksyon tou. Kenbe kopi resi yo. Kenbe mesaj sistèm ofisyèl la voye ba ou yo."
     ],
     sourceUrl: "https://www.chileatiende.gob.cl/fichas/104688-solicitud-de-residencia-definitiva"
   },
@@ -396,15 +398,14 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "chili-rezidans-tanpore-deyo-peyi",
     country: "Chili",
     publishedAt: "2026-05-15",
-    title: "Rezidans tanporè Chili: verifye si demann lan dwe kòmanse deyò peyi a",
-    summary:
-      "Plizyè kategori mande pou moun nan aplike sou platfòm migrasyon an pandan li aletranje.",
+    title: "Rezidans tanporè Chili: èske ou dwe kòmanse deyò peyi a?",
+    summary: "Plizyè kategori mande pou ou aplike sou entènèt. Ou dwe aletranje lè ou aplike.",
     image: "/images/editorial/news-chile-temporary-residence.webp",
     imageAlt: "Yon fanm ayisyèn k ap prepare dokiman rezidans tanporè anvan vwayaj",
     paragraphs: [
-      "Sèvis Nasyonal Migrasyon Chili a se sous prensipal pou kategori rezidans tanporè. Paj kategori a endike kiyès ki ka aplike ak si yon demann dwe kòmanse pandan moun nan deyò Chili.",
-      "Pa antre kòm vizitè ak lide pou chanje estati otomatikman apre sa. Posiblite pou aplike anndan peyi a limite ak sitiyasyon lalwa defini.",
-      "Prepare paspò, prèv objektif vwayaj la ak dokiman sivil yo anvan ou kòmanse. Yon demann sou entènèt pa ranplase kondisyon pou antre legalman oswa pou reponn demann dokiman siplemantè."
+      "Sèvis Nasyonal Migrasyon Chili se pi bon kote pou enfòmasyon. Paj kategori a di kiyès ki ka aplike. Li di si ou dwe kòmanse demach la deyò Chili tou.",
+      "Pa antre kòm vizitè ak lide pou chanje estati ou apre. Sa pa otomatik. Ou ka aplike anndan peyi a sèlman nan kèk sitiyasyon. Se lalwa ki di ki sitiyasyon.",
+      "Prepare paspò ou anvan ou kòmanse. Prepare prèv rezon vwayaj la. Prepare papye sivil yo tou. Yon demann sou entènèt pa ranplase antre legal. Li pa ranplase papye anplis yo ka mande ou tou."
     ],
     sourceUrl: "https://serviciomigraciones.cl/residencia-temporal/"
   },
@@ -412,14 +413,14 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "chili-kat-idantite-pou-etranje",
     country: "Chili",
     publishedAt: "2026-08-18",
-    title: "Kat idantite pou etranje nan Chili: dokiman an vini apre pèmisyon an",
-    summary: "Cédula de identidad la sèvi pou idantifikasyon, men li pa kreye yon estati migratwa.",
+    title: "Kat idantite Chili: kat la vini apre pèmisyon an",
+    summary: "Cédula de identidad la sèvi pou idantifye ou. Men li pa bay estati migratwa.",
     image: "/images/editorial/news-chile-identity-card.webp",
     imageAlt: "Yon pwofesyonèl ayisyen nan yon sèvis kat idantite nan Santiago",
     paragraphs: [
-      "Nan Chili, Registro Civil okipe cédula de identidad pou etranje ki gen pèmisyon ki apwopriye a. Kat la fasilite anpil demach chak jou, men se pa li ki bay rezidans lan.",
-      "Tcheke si pèmisyon ou deja antre an vigè ak ki dokiman Registro Civil mande anvan ou deplase. Non, dat nesans ak lòt done yo dwe koresponn ak dokiman migratwa ou.",
-      "Si gen yon erè nan idantite ou, chèche korije l nan administrasyon ki responsab la. Pa sèvi ak yon twazyèm moun ki mande foto dokiman ou nan yon chat prive."
+      "Nan Chili, Registro Civil bay cédula de identidad la. Li bay li bay etranje ki gen bon pèmisyon an. Kat la ede ou nan anpil demach chak jou. Men se pa kat la ki bay rezidans.",
+      "Anvan ou deplase, verifye pèmisyon ou. Gade si li deja an vigè. Gade ki papye Registro Civil mande. Non ou dwe menm sou tout papye yo. Dat nesans ou dwe menm tou.",
+      "Gen yon erè nan idantite ou? Mande biwo responsab la korije l. Pa voye foto papye ou bay yon moun nan chat prive."
     ],
     sourceUrl:
       "https://www.chileatiende.gob.cl/fichas/3337-cedula-de-identidad-para-personas-extranjeras"
@@ -428,14 +429,15 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "chili-travay-ak-kontra",
     country: "Chili",
     publishedAt: "2026-08-25",
-    title: "Travay nan Chili: kontra a dwe mache ak estati migratwa a",
-    summary: "Yon òf travay pa ranplase pèmisyon ki nesesè pou travay legalman.",
+    title: "Travay Chili: kontra a dwe mache ak papye ou",
+    summary:
+      "Yon òf travay pa ranplase pèmisyon travay la. Ou bezwen pèmisyon pou travay legalman.",
     image: "/images/editorial/news-chile-work-health.webp",
     imageAlt: "Pwofesyonèl ayisyen k ap resevwa konsèy sou travay nan Santiago",
     paragraphs: [
-      "Pou travay fòmèlman nan Chili, yon moun bezwen yon estati oswa otorizasyon ki pèmèt aktivite a. Yon kontra kapab fè pati yon dosye, men li pa anile lòt kondisyon migrasyon yo.",
-      "Li kontra a anvan ou siyen: idantite patwon an, travay la, salè a, lè travay ak kote travay la dwe klè. Pa bay lajan pou yon pwomès travay ki pa ka verifye.",
-      "Dirección del Trabajo bay enfòmasyon sou dwa ak obligasyon nan relasyon travay. Pou kestyon sou estati migratwa, sèvi ak Sèvis Nasyonal Migrasyon an."
+      "Ou vle travay fòmèlman nan Chili? Ou bezwen yon estati oswa yon otorizasyon. Li dwe pèmèt ou travay. Yon kontra ka fè pati dosye ou. Men kontra a pa retire lòt kondisyon migrasyon yo.",
+      "Li kontra a anvan ou siyen. Non patwon an dwe klè. Travay la dwe klè. Salè a dwe klè. Lè travay yo ak kote travay la dwe klè tou. Pa bay lajan pou yon pwomès travay ou pa ka verifye.",
+      "Dirección del Trabajo bay enfòmasyon sou dwa travay. Li bay enfòmasyon sou obligasyon tou. Pou kesyon sou estati migratwa, ale nan Sèvis Nasyonal Migrasyon an."
     ],
     sourceUrl: "https://www.dt.gob.cl/portal/1626/w3-channel.html"
   },
@@ -443,14 +445,14 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     slug: "chili-sante-piblik-pou-migran",
     country: "Chili",
     publishedAt: "2026-08-25",
-    title: "Aksè nan sante piblik Chili depann de enskripsyon ak sitiyasyon moun nan",
-    summary: "FONASA ak rezo sante a bay chemen diferan selon estati ak kondisyon moun nan.",
+    title: "Sante piblik Chili: sa depann de enskripsyon ou",
+    summary: "FONASA ak rezo sante a gen chemen diferan. Sa depann de estati ou ak sitiyasyon ou.",
     image: "/images/editorial/news-chile-public-health.webp",
     imageAlt: "Yon fanm ayisyèn k ap resevwa oryantasyon nan yon sant sante Santiago",
     paragraphs: [
-      "Sistèm sante piblik Chili a gen règ enskripsyon ak nivo pwoteksyon. Yon moun dwe verifye ki dokiman li genyen ak ki sant sante ki koresponn ak adrès li.",
-      "Nan yon ijans, chèche asistans san tann yon demach administratif fini. Pou swen regilye, mande sant sante lokal la ki etap ki nesesè epi konsève prèv demann ou yo.",
-      "Pa pataje dyagnostik, foto rezilta oswa nimewo idantite nan gwoup piblik pou mande èd. Itilize chanèl sante oswa sipò prive ki apwopriye."
+      "Sistèm sante piblik Chili a gen règ enskripsyon. Li gen nivo pwoteksyon diferan tou. Verifye ki papye ou genyen. Verifye ki sant sante ki bon pou adrès ou.",
+      "Gen yon ijans? Chèche èd touswit. Pa tann yon demach fini. Pou swen regilye, mande sant sante bò lakay ou. Mande ki etap ou dwe fè. Kenbe prèv demann ou yo.",
+      "Pa pataje dyagnostik ou nan gwoup piblik. Pa pataje foto rezilta ou. Pa pataje nimewo idantite ou. Sèvi ak chanèl sante yo. Oswa sèvi ak yon sipò prive ki bon."
     ],
     sourceUrl: "https://www.fonasa.cl/sites/fonasa/beneficiarios"
   }

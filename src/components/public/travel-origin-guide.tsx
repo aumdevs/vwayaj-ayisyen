@@ -57,7 +57,7 @@ export function TravelOriginGuide({ guide }: { guide: TravelGuide }) {
             <h1>{guide.title}</h1>
             <p>{guide.introduction}</p>
             <p className="travel-origin-simple-intro">
-              Men etap yo, youn apre lòt. Pa depanse lajan anvan w konprann.
+              Men etap yo, youn apre lòt. Li yo dousman. Pa depanse lajan anvan ou konprann.
             </p>
           </div>
         </div>
@@ -72,7 +72,7 @@ export function TravelOriginGuide({ guide }: { guide: TravelGuide }) {
         <section className="travel-warning" aria-labelledby="travel-warning-title">
           <ShieldAlert aria-hidden="true" size={26} />
           <div>
-            <h2 id="travel-warning-title">Atansyon fwod</h2>
+            <h2 id="travel-warning-title">Atansyon: fwod</h2>
             <p>{guide.warning}</p>
           </div>
         </section>
@@ -81,7 +81,7 @@ export function TravelOriginGuide({ guide }: { guide: TravelGuide }) {
           <div className="travel-section-heading">
             <p className="eyebrow">Ann fè l ansanm</p>
             <h2 id="travel-steps-title">Etap pa etap</h2>
-            <p>Fini yon etap, tcheke li, epi pase nan pwochen an.</p>
+            <p>Fini yon etap. Tcheke li. Apre, pase nan pwochen an.</p>
           </div>
           <ol className="travel-step-list">
             {guide.steps.map((step, index) => (
@@ -99,8 +99,8 @@ export function TravelOriginGuide({ guide }: { guide: TravelGuide }) {
 
         <section className="travel-checklist" aria-labelledby="travel-checklist-title">
           <div>
-            <p className="eyebrow">Dokiman yo</p>
-            <h2 id="travel-checklist-title">Ti lis pou kenbe bò kote w</h2>
+            <p className="eyebrow">Papye yo</p>
+            <h2 id="travel-checklist-title">Ti lis pou kenbe bò kote ou</h2>
           </div>
           <ul>
             {guide.checklist.map((item) => (
@@ -115,12 +115,12 @@ export function TravelOriginGuide({ guide }: { guide: TravelGuide }) {
         </section>
 
         <section className="travel-official-panel">
-          <p className="eyebrow">Pòt ki kòrèk la</p>
+          <p className="eyebrow">Kote ki bon an</p>
           <h2>{guide.consularTitle}</h2>
           <p>{guide.consularBody}</p>
           <div>
             <a className="button" href={guide.consularUrl} rel="noreferrer" target="_blank">
-              Kontakte biwo responsab la <ExternalLink aria-hidden="true" size={17} />
+              Klike la pou kontakte biwo responsab la <ExternalLink aria-hidden="true" size={17} />
             </a>
             <a
               className="button button-quiet"
@@ -131,7 +131,7 @@ export function TravelOriginGuide({ guide }: { guide: TravelGuide }) {
               {guide.processLabel} <ExternalLink aria-hidden="true" size={17} />
             </a>
           </div>
-          <h3 className="travel-sources-title">Sous ofisyèl yo</h3>
+          <h3 className="travel-sources-title">Paj ofisyèl yo</h3>
           <ul className="travel-sources">
             {guide.sources.map((source) => (
               <li key={source.url}>
@@ -144,10 +144,10 @@ export function TravelOriginGuide({ guide }: { guide: TravelGuide }) {
         </section>
 
         <section className="travel-topics" aria-labelledby="travel-topics-title">
-          <h2 id="travel-topics-title">Lè ou rive {destination.name}: sa w bezwen konnen</h2>
+          <h2 id="travel-topics-title">Lè ou rive {destination.name}: sa ou bezwen konnen</h2>
           <div className="simple-topic-grid">
             {[
-              { icon: FileText, label: "Dokiman", anchor: "documents" },
+              { icon: FileText, label: "Papye", anchor: "documents" },
               { icon: Briefcase, label: "Travay", anchor: "work" },
               { icon: House, label: "Kay", anchor: "housing" },
               { icon: HeartPulse, label: "Sante", anchor: "health" },
@@ -176,7 +176,7 @@ export function TravelOriginGuide({ guide }: { guide: TravelGuide }) {
           <MessageCircle aria-hidden="true" size={22} />
           <span>
             <strong>{whatsappLabel(guide.destination)}</strong>
-            <small>Louvri WhatsApp</small>
+            <small>Klike la pou louvri WhatsApp</small>
           </span>
           <span aria-hidden="true" className="travel-residence-arrow">
             <ArrowRight size={22} />
@@ -184,8 +184,8 @@ export function TravelOriginGuide({ guide }: { guide: TravelGuide }) {
         </a>
 
         <p className="travel-agency-notice">
-          Vwayaj Ayisyen pataje enfòmasyon sèlman. Nou pa òganize vwayaj, nou pa vann tikè, epi nou
-          pa ka pwomèt ou yon viza oswa rezidans. Règ yo chanje: konfime toujou nan sous ofisyèl la
+          Vwayaj Ayisyen bay enfòmasyon sèlman. Nou pa òganize vwayaj. Nou pa vann tikè. Nou pa ka
+          pwomèt ou viza oswa rezidans. Règ yo ka chanje. Toujou verifye sou paj ofisyèl la. Fè sa
           anvan ou peye oswa vwayaje.
         </p>
       </div>

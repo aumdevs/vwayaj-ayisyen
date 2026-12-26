@@ -5,28 +5,28 @@ import type { Locale } from "@/types/domain";
 
 const faqCopy = {
   ht: {
-    title: "Kesyon ou ka genyen",
-    body: "Repons kout pou konprann gid yo epi pran desizyon ak plis prekosyon.",
+    title: "Kesyon moun poze souvan",
+    body: "Men repons kout yo. Yo ede ou konprann gid yo. Yo ede ou deside ak prekosyon.",
     items: [
       [
         "Kisa Vwayaj Ayisyen ye?",
-        "Se yon ajans dijital ki ede kominote ayisyèn nan prepare yon pwojè pou Chili oswa Brezil, jwenn etap ofisyèl yo epi mande sipò lè sèvis la aktive."
+        "Nou bay enfòmasyon sèlman. Nou esplike etap legal yo pou Chili ak Brezil. Nou pa òganize vwayaj. Nou pa vann tikè. Nou pa ka pwomèt ou viza."
       ],
       [
-        "Èske sit la ranplase yon anbasad oswa yon konseye legal?",
-        "Non. Sit la mennen w nan otorite ki responsab la. Pou yon ka pèsonèl, pale ak yon pwofesyonèl otorize nan kote ki konsène a."
+        "Èske sit la se yon anbasad? Èske li ranplase yon avoka?",
+        "Non. Sit la montre ou ki otorite ki responsab. Klike sou lyen ofisyèl yo pou ale kote ki bon an. Ka ou a pèsonèl? Pale ak yon pwofesyonèl otorize nan peyi ki konsène a."
       ],
       [
-        "Èske enfòmasyon yo toujou aktyèl?",
-        "Nou montre dat dènye verifikasyon lyen yo. Règ ak sèvis ka chanje, se poutèt sa ou dwe tcheke paj ofisyèl la anvan ou aji."
+        "Èske enfòmasyon yo toujou nouvo?",
+        "Nou montre dat nou te verifye lyen yo. Men règ yo ka chanje. Anvan ou aji, gade paj ofisyèl la ankò."
       ],
       [
-        "Poukisa nou pa bay detay pou travèse ilegalman?",
-        "Nou esplike koridò yo konnen ak danje yo pou w konprann reyalite a, men nou pa bay kontak, transpò, pwen travèse oswa fason pou evite kontwòl. Detay sa yo ka mete lavi w an danje."
+        "Poukisa nou pa esplike wout ilegal yo?",
+        "Nou esplike danje wout sa yo. Men nou pa bay kontak. Nou pa bay transpò. Nou pa bay kote pou travèse. Nou pa esplike kijan pou evite kontwòl. Detay sa yo ka mete lavi ou an danje."
       ],
       [
         "Èske Vwayaj Ayisyen vann randevou oswa viza?",
-        "Non. Nou pa vann viza, randevou gouvènman oswa garanti. Ajans lan ka ede w konprann epi prepare demach la, men se otorite a sèlman ki pran desizyon an."
+        "Non. Nou pa vann viza. Nou pa vann randevou gouvènman. Nou pa bay garanti. Nou ka ede ou konprann etap yo. Men se otorite a sèlman ki deside."
       ]
     ]
   },

@@ -10,21 +10,27 @@ import type { Locale } from "@/types/domain";
 
 const aboutCopy = {
   ht: {
-    title: "Yon ajans ki ede w prepare pwojè ou ak plis klète.",
-    body: "Vwayaj Ayisyen ede kominote ayisyèn nan konprann chemen pou Chili ak Brezil: sa pou prepare, ki otorite pou kontakte ak kijan pou mande sipò lè yon etap pa klè.",
+    title: "Nou esplike chemen an klè, an kreyòl senp.",
+    body: "Vwayaj Ayisyen ede Ayisyen konprann chemen pou Chili ak Brezil. Sa pou prepare. Ki otorite pou kontakte. Kijan pou mande èd lè yon etap pa klè. Nou bay enfòmasyon sèlman. Nou pa òganize vwayaj. Nou pa ka pwomèt ou viza.",
     principles: [
       [
-        "Sous an premye",
-        "Nou mennen w nan anbasad, sèvis imigrasyon ak lòt otorite ki responsab yo."
+        "Paj ofisyèl an premye",
+        "Nou mennen ou nan anbasad, sèvis imigrasyon ak lòt otorite ki responsab yo. Klike sou lyen yo pou ale la."
       ],
-      ["Reyalite 2026", "Nou di klèman lè yon chemen ouvè, limite oswa fèmen pou Ayisyen."],
-      ["Kreyòl sèlman", "Tout eksplikasyon piblik yo disponib an kreyòl ayisyen sèlman."]
+      [
+        "Sa ki vre an 2026",
+        "Nou di ou klè si yon chemen ouvè. Nou di ou si li limite. Nou di ou si li fèmen pou Ayisyen tou."
+      ],
+      [
+        "An kreyòl senp",
+        "Tout eksplikasyon yo an kreyòl ayisyen. Fraz yo kout. Yon granmoun ka konprann yo fasil."
+      ]
     ],
-    processTitle: "Kijan nou òganize chak gid",
+    processTitle: "Kijan nou prepare chak gid",
     process: [
-      "Nou verifye règ aktyèl yo ak otorite ki responsab la.",
-      "Nou esplike opsyon legal yo ak risk yo nan mo ki senp.",
-      "Nou mete preparasyon, arive ak lavi chak jou nan yon lòd ki fasil pou suiv."
+      "Nou verifye règ aktyèl yo. Nou gade yo sou paj otorite ki responsab la.",
+      "Nou esplike chemen legal yo ak danje yo. Nou pale ak mo senp.",
+      "Nou mete etap yo nan bon lòd: prepare, rive, viv chak jou. Konsa, li fasil pou suiv."
     ]
   },
   fr: {

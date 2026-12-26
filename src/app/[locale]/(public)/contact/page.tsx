@@ -9,22 +9,22 @@ const helpCopy = {
   ht: {
     title: "Ou bezwen èd?",
     intro:
-      "Chwazi peyi ou vle ale a, ekri nou sou WhatsApp. N ap reponn ou an kreyòl, senp epi klè.",
-    supportTitle: "Kesyon sou Brezil oswa Chili",
+      "Klike sou bouton peyi ou vle ale a. Ekri nou sou WhatsApp. N ap reponn ou an kreyòl. N ap pale senp epi klè.",
+    supportTitle: "Oswa ekri nou yon imèl",
     warning: "Atansyon: nou pa vann viza.",
     warningBody:
-      "Si yon moun mande w lajan pou papye garanti, se fwod. Pa voye paspò, pyès idantite oswa enfòmasyon bankè pa imèl.",
+      "Yon moun mande ou lajan pou papye garanti? Se fwod. Pa voye paspò ou pa imèl. Pa voye pyès idantite ou. Pa voye enfòmasyon bank ou tou. Nou bay enfòmasyon sèlman. Nou pa òganize vwayaj. Nou pa ka pwomèt ou viza.",
     form: {
-      title: "Ekri mesaj ou a",
-      intro: "Ranpli twa kaz yo, epi klike bouton an.",
-      name: "Non ou",
-      email: "Imèl ou",
-      message: "Mesaj ou",
-      send: "Voye mesaj la",
-      sending: "N ap voye mesaj la…",
-      sent: "Mesaj ou a ale! N ap reponn ou sou imèl ou a.",
-      error: "Mesaj la pa ale. Eseye ankò, oswa ekri nou sou WhatsApp.",
-      hint: "Klike bouton an, mesaj la ap ale dirèk ba nou."
+      title: "Ekri mesaj ou la, n ap reponn ou",
+      intro: "Ekri non ou. Ekri imèl ou. Ekri mesaj ou. Apre, klike la pou voye.",
+      name: "1. Non ou",
+      email: "2. Imèl ou",
+      message: "3. Mesaj ou",
+      send: "Klike la pou voye",
+      sending: "Tann yon ti moman. Mesaj la ap ale…",
+      sent: "Mesaj ou a ale! Mèsi. N ap reponn ou sou imèl ou a.",
+      error: "Mesaj la pa ale. Eseye ankò. Oswa klike sou WhatsApp anwo a pou ekri nou.",
+      hint: "Klike la pou voye. Mesaj la ap ale dirèk ba nou."
     }
   },
   fr: {
@@ -128,7 +128,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
           </span>
           <span>
             <strong>WhatsApp</strong>
-            <small>Klike bouton peyi ou a, ekri mesaj ou a.</small>
+            <small>Klike sou bouton peyi ou a. Apre, ekri mesaj ou a.</small>
           </span>
         </div>
         <a
