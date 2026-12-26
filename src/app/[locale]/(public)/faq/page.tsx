@@ -14,7 +14,7 @@ const faqCopy = {
       ],
       [
         "Ki moun ki kreye Vwayaj Ayisyen?",
-        "Bendjy kreye Vwayaj Ayisyen. Se yon paj AUM PRODZ. Li la pou ede Ayisyen konprann, an kreyòl senp, kijan pou prepare vwayaj yo pou Brezil oswa Chili."
+        "Bendjy kreye Vwayaj Ayisyen. Li la pou ede Ayisyen konprann, an kreyòl senp, kijan pou prepare vwayaj yo pou Brezil oswa Chili."
       ],
       [
         "Èske Vwayaj Ayisyen ka fè m jwenn viza?",
