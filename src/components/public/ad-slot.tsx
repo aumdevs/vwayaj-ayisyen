@@ -27,7 +27,7 @@ declare global {
 }
 
 export function AdSlot({ placement }: { placement: AdPlacement }) {
-  const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
+  const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || "ca-pub-4293162932553582";
   const slot = SLOT_BY_PLACEMENT[placement]?.trim();
   const enabled = Boolean(client && /^ca-pub-\d+$/.test(client) && slot && /^\d+$/.test(slot));
 

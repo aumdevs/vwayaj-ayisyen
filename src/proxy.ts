@@ -7,11 +7,33 @@ const NEXT_IMAGE_FILL_STYLE_SHA256 = "'sha256-ZDrxqUOB4m/L0JWL/+gS52g1CRH0l/qwMh
 function buildContentSecurityPolicy(nonce: string): string {
   const isDevelopment = process.env.NODE_ENV === "development";
   // formsubmit.co relays the help form to support@ from the visitor's browser.
-  const connectSources = ["'self'", "https://formsubmit.co"];
-  const scriptSources = ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'"];
-  const frameSources: string[] = [];
+  const connectSources = [
+    "'self'",
+    "https://formsubmit.co",
+    "https://pagead2.googlesyndication.com",
+    "https://googleads.g.doubleclick.net"
+  ];
+  const scriptSources = [
+    "'self'",
+    `'nonce-${nonce}'`,
+    "'strict-dynamic'",
+    "https://pagead2.googlesyndication.com"
+  ];
+  const frameSources: string[] = [
+    "https://googleads.g.doubleclick.net",
+    "https://tpc.googlesyndication.com",
+    "https://www.google.com"
+  ];
   // img.youtube.com serves the real video thumbnails shown before the click.
-  const imageSources = ["'self'", "blob:", "data:", "https://img.youtube.com"];
+  const imageSources = [
+    "'self'",
+    "blob:",
+    "data:",
+    "https://img.youtube.com",
+    "https://pagead2.googlesyndication.com",
+    "https://googleads.g.doubleclick.net",
+    "https://tpc.googlesyndication.com"
+  ];
   const firebase = getFirebasePublicConfig();
   if (firebase) {
     connectSources.push(
@@ -83,7 +105,7 @@ export const config = {
   matcher: [
     {
       source:
-        "/((?!api(?:/|$)|_next/|icons/|images/|screenshots/|favicon\\.ico$|icon(?:-maskable|-monochrome)?\\.svg$|opengraph-image$|robots\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$|sw\\.js$).*)"
+        "/((?!api(?:/|$)|_next/|icons/|images/|screenshots/|favicon\\.ico$|icon(?:-maskable|-monochrome)?\\.svg$|opengraph-image$|robots\\.txt$|ads\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$|sw\\.js$).*)"
     }
   ]
 };
