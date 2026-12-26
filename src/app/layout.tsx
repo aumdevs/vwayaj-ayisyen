@@ -31,6 +31,9 @@ export const metadata: Metadata = {
   description: "Gid 2026 pou Ayisyen prepare pou viv, travay oswa etidye aletranje.",
   applicationName: BRAND.name,
   category: "education",
+  other: {
+    "google-adsense-account": "ca-pub-4293162932553582"
+  },
   icons: {
     icon: [
       { url: "/icons/icon-32.png?v=globe", sizes: "32x32", type: "image/png" },
@@ -73,7 +76,9 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const locale = normalizeLocale((await headers()).get("x-locale"));
+  const requestHeaders = await headers();
+  const locale = normalizeLocale(requestHeaders.get("x-locale"));
+  const nonce = requestHeaders.get("x-nonce") ?? undefined;
   return (
     <html
       className={`${bodyFont.variable} ${editorialFont.variable}`}
@@ -81,6 +86,14 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       id="page-top"
       lang={locale}
     >
+      <head>
+        <script
+          async
+          crossOrigin="anonymous"
+          nonce={nonce}
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4293162932553582"
+        />
+      </head>
       <body>
         <a className="skip-link" href="#main-content">
           Ale dirèk nan kontni an
