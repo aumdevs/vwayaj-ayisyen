@@ -6,13 +6,13 @@ import { localizedPath } from "@/lib/i18n/paths";
 const ORDER = ["haiti", "dominican-republic", "mexico", "usa", "chile", "brazil", "other"] as const;
 
 const SUBTITLES: Record<string, string> = {
-  haiti: "M ap viv Ayiti",
-  "dominican-republic": "M ap viv Sendomeng",
-  mexico: "M ap viv Meksik",
-  usa: "M ap viv Etazini",
-  chile: "Mwen deja Chili",
-  brazil: "Mwen deja Brezil",
-  other: "Yon lòt kote"
+  haiti: "Mwen ap viv Ayiti",
+  "dominican-republic": "Mwen ap viv Sendomeng",
+  mexico: "Mwen ap viv Meksik",
+  usa: "Mwen ap viv Etazini",
+  chile: "Mwen deja ap viv Chili",
+  brazil: "Mwen deja ap viv Brezil",
+  other: "Mwen ap viv yon lòt kote"
 };
 
 export function TravelResidenceSelector({ destination }: { destination: AgencyDestination }) {
@@ -27,10 +27,10 @@ export function TravelResidenceSelector({ destination }: { destination: AgencyDe
     <main className={`travel-selector-page travel-selector-${destination}`}>
       <section className="travel-selector-panel" aria-labelledby="residence-selector-title">
         <h1 id="residence-selector-title">
-          Ou vle ale {destinationCopy.name.toUpperCase()}. Nan ki peyi ou ye kounye a?
+          Ou vle ale {destinationCopy.name.toUpperCase()}. Nan ki peyi ou ap viv kounye a?
         </h1>
         <p className="travel-selector-intro">
-          Klike sou peyi kote w ap viv la. N ap montre w etap yo pou peyi sa a.
+          Klike sou peyi kote ou ap viv la. N ap montre ou etap yo pou peyi sa a.
         </p>
 
         <div className="travel-residence-grid">
@@ -52,7 +52,7 @@ export function TravelResidenceSelector({ destination }: { destination: AgencyDe
         </div>
 
         <p className="simple-home-seal travel-selector-seal">
-          <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • san pwomès viza
+          <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • nou pa pwomèt viza
         </p>
       </section>
     </main>

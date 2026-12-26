@@ -11,6 +11,7 @@ import {
   FileText,
   HeartPulse,
   House,
+  Info,
   MessageCircle
 } from "lucide-react";
 import { useState } from "react";
@@ -44,15 +45,15 @@ export function AgencyHome({ dailyMessage, displayName }: AgencyHomeProps) {
             <p className="eyebrow">Vwayaj Ayisyen</p>
             <h1 id="desktop-agency-title">Byenvini sou Vwayaj Ayisyen</h1>
             <p>
-              Isit la w ap jwenn enfòmasyon klè pou w prepare vwayaj ou pou Chili oswa Brezil:
-              dokiman, travay, kay ak sante, etap pa etap, an kreyòl senp.
+              Ou vle ale Brezil oswa Chili? Isit la, nou esplike ou tout bagay dousman. Nou pale de
+              papye, travay, kay ak sante. Nou pale an kreyòl senp.
             </p>
             <p className="simple-home-note">
-              Sonje byen: nou pataje enfòmasyon sèlman. Nou pa òganize vwayaj, epi nou pa ka pwomèt
-              ou yon viza.
+              Sonje byen: nou bay enfòmasyon sèlman. Nou pa òganize vwayaj. Nou pa pwomèt viza. Se
+              konsila a ki deside viza a.
             </p>
             <p className="simple-home-seal">
-              <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • san pwomès viza
+              <BadgeCheck aria-hidden="true" size={20} /> Gid serye an kreyòl • San pwomès viza
             </p>
           </div>
 
@@ -82,15 +83,15 @@ export function AgencyHome({ dailyMessage, displayName }: AgencyHomeProps) {
           {destination ? (
             <section className="desktop-residence-panel" aria-labelledby="residence-title">
               <div>
-                <p className="eyebrow">Dezyèm etap</p>
-                <h2 id="residence-title">Nan ki peyi ou rete kounye a?</h2>
+                <p className="eyebrow">Etap 2</p>
+                <h2 id="residence-title">Ki kote ou rete kounye a?</h2>
                 <p>
-                  Nou gen gid presi pou sis peyi yo. Si ou rete yon lòt kote, chwazi “Lòt peyi” pou
-                  wè kijan pou kontakte biwo ki responsab la.
+                  Chwazi peyi kote ou rete a. N ap montre ou bon gid la. Si peyi ou a pa la, chwazi
+                  « Lòt peyi ».
                 </p>
               </div>
               <label className="agency-country-select">
-                <span>Chwazi peyi kote ou rete a</span>
+                <span>Peyi kote ou rete a</span>
                 <span>
                   <select
                     onChange={(event) =>
@@ -98,7 +99,7 @@ export function AgencyHome({ dailyMessage, displayName }: AgencyHomeProps) {
                     }
                     value={residence}
                   >
-                    <option value="">Chwazi yon peyi</option>
+                    <option value="">Klike la. Chwazi yon peyi.</option>
                     {RESIDENCE_COUNTRIES.filter((country) => country.code !== destination).map(
                       (country) => (
                         <option key={country.code} value={country.code}>
@@ -118,15 +119,15 @@ export function AgencyHome({ dailyMessage, displayName }: AgencyHomeProps) {
               <div className="desktop-result-copy">
                 <span className="desktop-result-number">2026</span>
                 <div>
-                  <p className="eyebrow">Chemen pa w la</p>
+                  <p className="eyebrow">Gid ou a</p>
                   <h2>
                     Ou rete {RESIDENCE_COUNTRIES.find(({ code }) => code === residence)?.label} epi
                     ou vle ale {DESTINATION_COPY[destination].name}
                   </h2>
                   <p>
-                    Kòmanse pa idantifye rezon vwayaj la: vizit, fanmi, etid, travay oswa yon baz
-                    rezidans. Apre sa, verifye si konsila ki responsab kote ou rete a resevwa
-                    kategori sa a epi prepare dokiman yo anvan ou pran randevou.
+                    Premye, di poukisa ou vle vwayaje. Egzanp: vizit, fanmi, lekòl oswa travay.
+                    Apre, gade si konsila a resevwa demann sa a. Prepare papye ou yo. Apre sa, pran
+                    randevou a.
                   </p>
                   <h3>{result.title}</h3>
                   <p>{result.body}</p>
@@ -134,7 +135,7 @@ export function AgencyHome({ dailyMessage, displayName }: AgencyHomeProps) {
               </div>
               <div className="desktop-result-actions">
                 <a className="button" href={result.url} rel="noreferrer" target="_blank">
-                  Fè demach la poukont mwen <ExternalLink aria-hidden="true" size={18} />
+                  Fè demach la pou kont mwen <ExternalLink aria-hidden="true" size={18} />
                 </a>
                 {destinationWhatsappUrl ? (
                   <a
@@ -155,15 +156,16 @@ export function AgencyHome({ dailyMessage, displayName }: AgencyHomeProps) {
       <section className="simple-home" aria-labelledby="mobile-home-title">
         <div className="simple-home-hero simple-home-hero-photo">
           <Image
-            alt="Yon avyon k ap dekole pou yon nouvo vwayaj"
+            alt="Yon fanmi ayisyèn k ap prepare vwayaj li ansanm"
             className="simple-home-hero-image"
             fill
             priority
             sizes="100vw"
-            src="/images/editorial/header-airplane.png"
+            src="/images/editorial/mobile-agency-hero.png"
           />
           <span aria-hidden="true" className="simple-home-hero-shade" />
           <div className="simple-home-hero-copy">
+            <p className="simple-home-kicker">Pou Ayisyen • An kreyòl senp</p>
             {displayName ? (
               <p className="simple-home-greeting">
                 Bonjou, {displayName}. {dailyMessage}
@@ -171,80 +173,109 @@ export function AgencyHome({ dailyMessage, displayName }: AgencyHomeProps) {
             ) : null}
             <h1 id="mobile-home-title">Byenvini sou Vwayaj Ayisyen</h1>
             <p className="simple-home-intro">
-              Isit la w ap jwenn enfòmasyon klè pou w prepare vwayaj ou pou Chili oswa Brezil.
+              Ou vle ale Brezil oswa Chili? Isit la, nou esplike ou tout bagay dousman. Nou pale an
+              kreyòl senp.
             </p>
             <p className="simple-home-seal">
-              <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • san pwomès viza
+              <BadgeCheck aria-hidden="true" size={20} /> Gid serye an kreyòl • San pwomès viza
             </p>
           </div>
         </div>
 
         <div className="simple-home-body">
           <section aria-labelledby="simple-step-country">
-            <h2 id="simple-step-country">1. Chwazi peyi a</h2>
+            <div className="simple-step-head">
+              <span aria-hidden="true" className="simple-step-number">
+                1
+              </span>
+              <div>
+                <h2 id="simple-step-country">Ki peyi ou vle ale?</h2>
+                <p>Klike sou peyi a.</p>
+              </div>
+            </div>
             <div className="simple-country-buttons">
               <Link
                 className="simple-country-button simple-country-brazil"
                 href={localizedPath("ht", "travel/brazil")}
               >
-                <span aria-hidden="true" className="simple-country-photo">
-                  <Image alt="" fill sizes="96px" src="/images/editorial/country-brazil-rio.png" />
-                  <i>🇧🇷</i>
-                </span>
-                <span>
+                <Image
+                  alt=""
+                  className="simple-country-bg"
+                  fill
+                  sizes="(max-width: 767px) 100vw, 480px"
+                  src="/images/editorial/country-brazil-rio.png"
+                />
+                <span aria-hidden="true" className="simple-country-shade" />
+                <span className="simple-country-copy">
+                  <i aria-hidden="true">🇧🇷</i>
                   <strong>BREZIL</strong>
-                  <small>Klike la a: gid Brezil la</small>
+                  <small>Klike la. Gade gid Brezil la.</small>
                 </span>
                 <span aria-hidden="true" className="simple-country-arrow">
-                  <ArrowRight size={22} />
+                  <ArrowRight size={24} />
                 </span>
               </Link>
               <Link
                 className="simple-country-button simple-country-chile"
                 href={localizedPath("ht", "travel/chile")}
               >
-                <span aria-hidden="true" className="simple-country-photo">
-                  <Image
-                    alt=""
-                    fill
-                    sizes="96px"
-                    src="/images/editorial/country-chile-santiago.png"
-                  />
-                  <i>🇨🇱</i>
-                </span>
-                <span>
+                <Image
+                  alt=""
+                  className="simple-country-bg"
+                  fill
+                  sizes="(max-width: 767px) 100vw, 480px"
+                  src="/images/editorial/country-chile-santiago.png"
+                />
+                <span aria-hidden="true" className="simple-country-shade" />
+                <span className="simple-country-copy">
+                  <i aria-hidden="true">🇨🇱</i>
                   <strong>CHILI</strong>
-                  <small>Klike la a pou w wè gid Chili a</small>
+                  <small>Klike la. Gade gid Chili a.</small>
                 </span>
                 <span aria-hidden="true" className="simple-country-arrow">
-                  <ArrowRight size={22} />
+                  <ArrowRight size={24} />
                 </span>
               </Link>
             </div>
           </section>
 
           <section aria-labelledby="simple-step-topics">
-            <h2 id="simple-step-topics">2. Sa w bezwen konnen</h2>
+            <div className="simple-step-head">
+              <span aria-hidden="true" className="simple-step-number">
+                2
+              </span>
+              <div>
+                <h2 id="simple-step-topics">Sa ou bezwen konnen</h2>
+                <p>Klike sou sa ou bezwen an.</p>
+              </div>
+            </div>
             <div className="simple-topic-grid">
               {[
-                { icon: FileText, label: "Dokiman" },
-                { icon: Briefcase, label: "Travay" },
-                { icon: House, label: "Kay" },
-                { icon: HeartPulse, label: "Sante" }
-              ].map(({ icon: Icon, label }) => (
+                { icon: FileText, label: "Dokiman", hint: "Papye ou bezwen yo" },
+                { icon: Briefcase, label: "Travay", hint: "Kijan pou chèche travay" },
+                { icon: House, label: "Kay", hint: "Kijan pou lwe yon kay" },
+                { icon: HeartPulse, label: "Sante", hint: "Kote pou w ale" }
+              ].map(({ icon: Icon, label, hint }) => (
                 <Link className="simple-topic" href={localizedPath("ht", "countries")} key={label}>
                   <span aria-hidden="true">
-                    <Icon size={22} />
+                    <Icon size={24} />
                   </span>
                   <strong>{label}</strong>
+                  <small>{hint}</small>
                 </Link>
               ))}
             </div>
           </section>
 
           <p className="simple-home-note">
-            <strong>Sonje byen:</strong> nou pataje enfòmasyon sèlman. Nou pa òganize vwayaj, epi
-            nou pa ka pwomèt ou yon viza.
+            <Info aria-hidden="true" size={26} />
+            <span className="simple-home-note-copy">
+              <strong>Sonje byen.</strong>
+              <span>Nou bay enfòmasyon sèlman.</span>
+              <span>Nou pa òganize vwayaj.</span>
+              <span>Nou pa pwomèt viza.</span>
+              <span>Se konsila a ki deside viza a.</span>
+            </span>
           </p>
         </div>
       </section>

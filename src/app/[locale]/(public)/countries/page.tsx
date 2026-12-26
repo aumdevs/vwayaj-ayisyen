@@ -17,9 +17,10 @@ export default async function CountriesPage({ params }: CountriesPageProps) {
   if (locale === "ht") {
     return (
       <main className="simple-page simple-countries">
-        <h1>Chwazi peyi a</h1>
+        <h1>Ki peyi ou vle ale?</h1>
         <p className="simple-page-intro">
-          Klike sou Brezil oswa Chili pou w wè dokiman, travay, kay, sante ak sous ofisyèl yo.
+          Klike sou Brezil oswa Chili. W ap wè papye, travay, kay ak sante. W ap wè paj ofisyèl yo
+          tou.
         </p>
         <div className="simple-country-buttons">
           <Link
@@ -31,7 +32,7 @@ export default async function CountriesPage({ params }: CountriesPageProps) {
             </span>
             <span>
               <strong>BREZIL</strong>
-              <small>Dokiman, travay, kay, sante</small>
+              <small>Papye, travay, kay, sante</small>
             </span>
             <span aria-hidden="true" className="simple-country-arrow">
               <ArrowRight size={22} />
@@ -46,7 +47,7 @@ export default async function CountriesPage({ params }: CountriesPageProps) {
             </span>
             <span>
               <strong>CHILI</strong>
-              <small>Dokiman, travay, kay, sante</small>
+              <small>Papye, travay, kay, sante</small>
             </span>
             <span aria-hidden="true" className="simple-country-arrow">
               <ArrowRight size={22} />
@@ -54,7 +55,7 @@ export default async function CountriesPage({ params }: CountriesPageProps) {
           </Link>
         </div>
         <p className="simple-home-seal">
-          <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • san pwomès viza
+          <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • nou pa pwomèt viza
         </p>
       </main>
     );

@@ -1,31 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --ink-950: #062458;
-  --ink-900: #0b326f;
-  --ink-800: #173f78;
-  --ink-700: #405979;
-  --ink-600: #5c6d84;
-  --ink-500: #607086;
-  --brand-700: #003f91;
-  --brand-600: #0758b8;
-  --brand-500: #1972d2;
-  --brand-100: #e8f1ff;
-  --aqua-600: #008f3c;
-  --aqua-100: #e6f6ec;
-  --gold-500: #f4c928;
-  --canvas: #f7f9fc;
+  /* Premium palette: deep navy, sober gold (details/borders/active
+     only), white and blue-greys. Flag colours below are kept only for
+     the BREZIL/CHILI flag strips and small country chips. */
+  --ink-950: #0b1f3a;
+  --ink-900: #122b4d;
+  --ink-800: #243a56;
+  --ink-700: #3d5573;
+  --ink-600: #5a6e85;
+  --ink-500: #6b7e94;
+  --brand-700: #0b1f3a;
+  --brand-600: #1d4479;
+  --brand-500: #2f5d99;
+  --brand-100: #e6edf5;
+  --aqua-600: #1d4479;
+  --aqua-100: #e6edf5;
+  --gold-600: #8a6d14;
+  --gold-500: #c9a227;
+  --gold-100: #f3ead0;
+  --canvas: #f4f6f9;
   --surface: #ffffff;
-  --surface-soft: #eef4f8;
-  --warm-canvas: #fff9df;
-  --border: #dce4ed;
-  --border-strong: #bdcad8;
+  --surface-soft: #eef2f7;
+  --warm-canvas: #eef2f7;
+  --border: #d8e0ea;
+  --border-strong: #b9c6d6;
   --danger: #d52b1e;
   --chile-red: #d52b1e;
   --chile-blue: #0039a6;
   --brazil-green: #009c3b;
   --brazil-yellow: #ffdf00;
-  --travel-blue: #0047ab;
+  --travel-blue: #1d4479;
   --shell: 1240px;
   --reading: 760px;
   --gutter: clamp(1.15rem, 3vw, 2.5rem);
@@ -197,9 +202,9 @@ h3 {
   justify-content: center;
   gap: 0.6rem;
   padding: 0.72rem 1.15rem;
-  border: 1px solid var(--brand-600);
+  border: 1px solid var(--ink-950);
   border-radius: var(--radius-control);
-  background: var(--brand-600);
+  background: var(--ink-950);
   color: #fff;
   font-size: 0.92rem;
   font-weight: 750;
@@ -209,9 +214,9 @@ h3 {
 }
 
 .button:hover {
-  border-color: var(--brand-500);
-  background: var(--brand-500);
-  box-shadow: 0 10px 24px rgb(31 95 209 / 28%);
+  border-color: var(--gold-500);
+  background: var(--ink-900);
+  box-shadow: 0 10px 24px rgb(11 31 58 / 28%);
   transform: translateY(-2px);
 }
 
@@ -260,7 +265,7 @@ h3 {
 
 .button-light:hover {
   border-color: var(--gold-500);
-  background: var(--gold-500);
+  background: var(--gold-100);
   color: var(--ink-950);
 }
 
@@ -281,7 +286,7 @@ h3 {
   z-index: 100;
   top: 0;
   border-bottom: 1px solid rgb(255 255 255 / 10%);
-  background: linear-gradient(110deg, rgb(0 63 145 / 97%), rgb(0 132 61 / 96%));
+  background: linear-gradient(110deg, rgb(11 31 58 / 97%), rgb(11 31 58 / 96%));
   color: #fff;
   backdrop-filter: blur(22px);
 }
@@ -455,13 +460,13 @@ h3 {
 .header-guide-action {
   min-height: 2.75rem;
   border-color: var(--gold-500);
-  background: var(--gold-500);
+  background: #fff;
   color: var(--ink-950);
 }
 
 .header-guide-action:hover {
-  border-color: #f0c86f;
-  background: #f0c86f;
+  border-color: var(--gold-500);
+  background: var(--gold-100);
 }
 
 .language-menu {
@@ -601,8 +606,8 @@ h3 {
   overflow: hidden;
   min-height: min(850px, calc(100dvh - var(--header-height)));
   background:
-    radial-gradient(circle at 78% 18%, rgb(43 112 229 / 35%), transparent 32rem),
-    radial-gradient(circle at 10% 84%, rgb(14 138 126 / 17%), transparent 26rem), var(--ink-950);
+    radial-gradient(circle at 78% 18%, rgb(47 93 153 / 35%), transparent 32rem),
+    radial-gradient(circle at 10% 84%, rgb(201 162 39 / 17%), transparent 26rem), var(--ink-950);
   color: #fff;
 }
 
@@ -778,7 +783,7 @@ h3 {
 
 .mosaic-verification-card > svg {
   flex-shrink: 0;
-  color: #77decf;
+  color: #c9a227;
 }
 
 .mosaic-verification-card span,
@@ -880,7 +885,7 @@ h3 {
 
 .premium-destinations {
   background:
-    radial-gradient(circle at 100% 0, rgb(31 95 209 / 8%), transparent 32rem), var(--canvas);
+    radial-gradient(circle at 100% 0, rgb(11 31 58 / 8%), transparent 32rem), var(--canvas);
 }
 
 .country-grid {
@@ -908,19 +913,19 @@ h3 {
 }
 
 .country-accent-cobalt {
-  --country-accent: #4d84ef;
+  --country-accent: #2f5d99;
 }
 
 .country-accent-wine {
-  --country-accent: #d6536a;
+  --country-accent: #3d5573;
 }
 
 .country-accent-emerald {
-  --country-accent: #29a78c;
+  --country-accent: #1d4479;
 }
 
 .country-accent-ochre {
-  --country-accent: #dca53b;
+  --country-accent: #8a6d14;
 }
 
 .country-card:hover {
@@ -1012,7 +1017,7 @@ h3 {
 .country-card-action {
   padding-top: 1rem;
   border-top: 1px solid rgb(255 255 255 / 18%);
-  color: var(--country-accent);
+  color: var(--gold-500);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -1058,7 +1063,7 @@ h3 {
   margin-bottom: 2.2rem;
   border: 1px solid rgb(255 255 255 / 16%);
   border-radius: 50%;
-  color: #71d7ca;
+  color: #c9a227;
   box-shadow:
     0 0 0 1rem rgb(255 255 255 / 3%),
     0 0 0 2rem rgb(255 255 255 / 2%);
@@ -1101,13 +1106,13 @@ h3 {
 }
 
 .premium-method-steps svg {
-  color: #71d7ca;
+  color: #c9a227;
 }
 
 .premium-final-cta {
   background:
     radial-gradient(circle at 15% 50%, rgb(255 255 255 / 14%), transparent 20rem),
-    linear-gradient(115deg, #16449d, #1f5fd1 55%, #0c8179);
+    linear-gradient(115deg, #0b1f3a, #122b4d 55%, #1d4479);
   color: #fff;
 }
 
@@ -1119,7 +1124,7 @@ h3 {
 }
 
 .premium-final-cta .eyebrow {
-  color: #b9fff5;
+  color: #e3c766;
 }
 
 .premium-final-cta h2 {
@@ -1140,7 +1145,7 @@ h3 {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 80% 20%, rgb(54 120 232 / 30%), transparent 30rem), var(--ink-950);
+    radial-gradient(circle at 80% 20%, rgb(47 93 153 / 30%), transparent 30rem), var(--ink-950);
   color: #fff;
 }
 
@@ -1199,7 +1204,7 @@ h3 {
 }
 
 .country-index-badge svg {
-  color: #7be1d4;
+  color: #c9a227;
 }
 
 .country-index-badge strong {
@@ -1300,7 +1305,7 @@ h3 {
 }
 
 .country-hero-copy .eyebrow {
-  color: var(--country-accent);
+  color: var(--gold-500);
 }
 
 .country-hero-copy h1 {
@@ -1335,7 +1340,7 @@ h3 {
 }
 
 .country-quick-facts svg {
-  color: var(--country-accent);
+  color: var(--gold-500);
 }
 
 .country-hero-action {
@@ -1346,7 +1351,7 @@ h3 {
 
 .country-hero-action:hover {
   border-color: var(--gold-500);
-  background: var(--gold-500);
+  background: var(--gold-100);
   color: var(--ink-950);
 }
 
@@ -1361,7 +1366,7 @@ h3 {
 }
 
 .country-hero-route svg {
-  color: var(--country-accent);
+  color: var(--gold-500);
 }
 
 .country-hero-route span {
@@ -1550,7 +1555,7 @@ h3 {
 }
 
 .guide-verdict .eyebrow {
-  color: #75dbce;
+  color: #c9a227;
 }
 
 .guide-verdict h2 {
@@ -1589,7 +1594,7 @@ h3 {
 
 .guide-verdict li svg {
   margin-top: 0.18rem;
-  color: #75dbce;
+  color: #c9a227;
 }
 
 .guide-status {
@@ -1606,13 +1611,13 @@ h3 {
 }
 
 .guide-status-possible {
-  color: #08796f;
-  background: #e3f7f3;
+  color: #1d4479;
+  background: #e6edf5;
 }
 
 .guide-status-conditional {
-  color: #99610c;
-  background: #fff5d9;
+  color: #7a5e0e;
+  background: #f7f3e6;
 }
 
 .guide-status-caution {
@@ -1705,7 +1710,7 @@ h3 {
   height: 4rem;
   margin-bottom: 2.2rem;
   background: rgb(255 255 255 / 10%);
-  color: #75dbce;
+  color: #c9a227;
 }
 
 .guide-pathway-grid h3 {
@@ -1751,7 +1756,7 @@ h3 {
   font-size: 0.8rem;
   font-weight: 850;
   text-decoration: underline;
-  text-decoration-color: rgb(31 95 209 / 30%);
+  text-decoration-color: rgb(11 31 58 / 30%);
   text-underline-offset: 0.3rem;
 }
 
@@ -1764,7 +1769,7 @@ h3 {
 .guide-preparation-section {
   overflow: hidden;
   background:
-    radial-gradient(circle at 90% 25%, rgb(54 120 232 / 18%), transparent 28rem), var(--ink-950);
+    radial-gradient(circle at 90% 25%, rgb(47 93 153 / 18%), transparent 28rem), var(--ink-950);
   color: rgb(255 255 255 / 70%);
 }
 
@@ -1779,7 +1784,7 @@ h3 {
 }
 
 .guide-preparation-intro .eyebrow {
-  color: #75dbce;
+  color: #c9a227;
 }
 
 .guide-preparation-intro h2 {
@@ -1801,7 +1806,7 @@ h3 {
 }
 
 .guide-passport-link:hover {
-  border-color: #75dbce;
+  border-color: #c9a227;
 }
 
 .guide-passport-link svg:last-child {
@@ -1896,7 +1901,7 @@ h3 {
 .guide-irregular-panel {
   overflow: hidden;
   border-radius: var(--radius-editorial);
-  background: radial-gradient(circle at 100% 0, rgb(229 177 79 / 14%), transparent 28rem), #351719;
+  background: radial-gradient(circle at 100% 0, rgb(201 162 39 / 14%), transparent 28rem), #0b1f3a;
   box-shadow: var(--shadow-lg);
   color: rgb(255 255 255 / 72%);
 }
@@ -1916,11 +1921,11 @@ h3 {
   place-items: center;
   border-radius: 1rem;
   background: rgb(255 255 255 / 9%);
-  color: #ffb6ac;
+  color: #e3c766;
 }
 
 .guide-irregular-panel .eyebrow {
-  color: #e7bf73;
+  color: #e3c766;
 }
 
 .guide-irregular-panel h2,
@@ -1983,7 +1988,7 @@ h3 {
 
 .guide-risk-list svg {
   flex-shrink: 0;
-  color: #ffb6ac;
+  color: #e3c766;
 }
 
 .guide-irregular-closing {
@@ -1998,7 +2003,7 @@ h3 {
 
 .guide-updates-section {
   background:
-    radial-gradient(circle at 5% 100%, rgb(11 130 121 / 7%), transparent 24rem), var(--canvas);
+    radial-gradient(circle at 5% 100%, rgb(29 68 121 / 7%), transparent 24rem), var(--canvas);
 }
 
 .guide-update-grid {
@@ -2051,13 +2056,13 @@ h3 {
 
 .guide-source-note svg {
   flex-shrink: 0;
-  color: var(--gold-500);
+  color: var(--gold-600);
 }
 
 /* Official source directory */
 .official-source-directory {
   background:
-    radial-gradient(circle at 0 0, rgb(31 95 209 / 7%), transparent 32rem), var(--surface);
+    radial-gradient(circle at 0 0, rgb(11 31 58 / 7%), transparent 32rem), var(--surface);
 }
 
 .official-source-directory-heading {
@@ -2182,7 +2187,7 @@ h3 {
 
 .source-path-panel aside > svg {
   flex-shrink: 0;
-  color: #75dbce;
+  color: #c9a227;
 }
 
 .source-path-panel aside h3 {
@@ -2282,7 +2287,7 @@ h3 {
   font-size: 0.82rem;
   font-weight: 850;
   text-decoration: underline;
-  text-decoration-color: rgb(31 95 209 / 35%);
+  text-decoration-color: rgb(11 31 58 / 35%);
   text-underline-offset: 0.28rem;
 }
 
@@ -2334,7 +2339,7 @@ h3 {
 .about-hero {
   overflow: hidden;
   background:
-    radial-gradient(circle at 12% 10%, rgb(31 95 209 / 10%), transparent 26rem), var(--canvas);
+    radial-gradient(circle at 12% 10%, rgb(11 31 58 / 10%), transparent 26rem), var(--canvas);
 }
 
 .about-hero-grid {
@@ -2740,7 +2745,7 @@ h3 {
 /* Footer */
 .site-footer {
   padding-top: clamp(4rem, 8vw, 7rem);
-  background: #050f22;
+  background: #0b1f3a;
   color: rgb(255 255 255 / 62%);
 }
 
@@ -2826,7 +2831,7 @@ h3 {
   place-items: center;
   padding: var(--gutter);
   background:
-    radial-gradient(circle at 80% 20%, rgb(31 95 209 / 24%), transparent 28rem), var(--ink-950);
+    radial-gradient(circle at 80% 20%, rgb(11 31 58 / 24%), transparent 28rem), var(--ink-950);
 }
 
 .system-state-card {
@@ -2859,7 +2864,7 @@ h3 {
   margin-bottom: 1.5rem;
   border-radius: 50%;
   background: rgb(255 255 255 / 8%);
-  color: #78dbcf;
+  color: #c9a227;
 }
 
 .system-state-card h1 {
@@ -3134,8 +3139,8 @@ h3 {
     overflow: hidden;
     border-bottom: 1px solid rgb(255 255 255 / 12%);
     background:
-      radial-gradient(circle at 82% -60%, rgb(20 153 105 / 35%), transparent 55%),
-      linear-gradient(115deg, #071f45 0%, #0a3654 58%, #075c4c 100%);
+      radial-gradient(circle at 82% -60%, rgb(201 162 39 / 35%), transparent 55%),
+      linear-gradient(115deg, #0b1f3a 0%, #122b4d 58%, #122b4d 100%);
     color: #fff;
     box-shadow: 0 8px 24px rgb(3 26 52 / 15%);
     backdrop-filter: blur(22px);
@@ -3147,7 +3152,7 @@ h3 {
     bottom: 0;
     left: 0;
     height: 2px;
-    background: linear-gradient(90deg, #1f6fd1, #13a365);
+    background: linear-gradient(90deg, #2f5d99, #c9a227);
     content: "";
     opacity: 0.82;
   }
@@ -3236,7 +3241,7 @@ h3 {
     width: 0.95rem;
     height: 0.95rem;
     flex-shrink: 0;
-    color: #f6cf42;
+    color: #c9a227;
     filter: drop-shadow(0 2px 4px rgb(2 24 48 / 35%));
     animation: mobile-title-plane 2.8s ease-in-out infinite;
   }
@@ -3319,19 +3324,19 @@ h3 {
   }
 
   .mobile-bottom-navigation a[data-nav-key="chile"][aria-current="page"] {
-    color: var(--chile-red);
+    color: var(--ink-950);
   }
 
   .mobile-bottom-navigation a[data-nav-key="chile"][aria-current="page"]::before {
-    background: var(--chile-red);
+    background: var(--gold-500);
   }
 
   .mobile-bottom-navigation a[data-nav-key="brazil"][aria-current="page"] {
-    color: #087533;
+    color: #1d4479;
   }
 
   .mobile-bottom-navigation a[data-nav-key="brazil"][aria-current="page"]::before {
-    background: var(--brazil-green);
+    background: var(--gold-500);
   }
 
   .mobile-bottom-navigation a[data-nav-key="news"] {
@@ -3348,15 +3353,15 @@ h3 {
     height: 3.15rem;
     border: 3px solid #fff;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--travel-blue), var(--brazil-green));
-    box-shadow: 0 7px 18px rgb(0 63 145 / 26%);
+    background: linear-gradient(135deg, var(--brand-600), var(--ink-950));
+    box-shadow: 0 7px 18px rgb(11 31 58 / 26%);
     color: #fff;
   }
 
   .mobile-bottom-navigation a[data-nav-key="news"][aria-current="page"] > span {
     box-shadow:
-      0 0 0 3px rgb(0 156 59 / 22%),
-      0 8px 20px rgb(0 63 145 / 30%);
+      0 0 0 3px rgb(201 162 39 / 22%),
+      0 8px 20px rgb(11 31 58 / 30%);
   }
 
   .mobile-bottom-navigation a[data-nav-key="news"] small {
@@ -3437,7 +3442,7 @@ h3 {
     padding: 0.75rem 0.85rem;
     border: 1px solid var(--border);
     border-radius: 1rem;
-    background: linear-gradient(110deg, #f7faff, #f2faf5);
+    background: linear-gradient(110deg, #f7faff, #f4f6f9);
     color: var(--ink-950);
   }
 
@@ -3447,7 +3452,7 @@ h3 {
     height: 2.6rem;
     place-items: center;
     border-radius: 0.8rem;
-    background: linear-gradient(135deg, var(--travel-blue), var(--brazil-green));
+    background: linear-gradient(135deg, var(--brand-600), var(--ink-950));
     color: #fff;
   }
 
@@ -3997,9 +4002,9 @@ h3 {
   min-height: calc(100dvh - var(--header-height));
   padding: clamp(4rem, 8vw, 7.5rem) 0;
   background:
-    radial-gradient(circle at 84% 12%, rgb(0 156 59 / 14%), transparent 28rem),
+    radial-gradient(circle at 84% 12%, rgb(201 162 39 / 14%), transparent 28rem),
     radial-gradient(circle at 8% 72%, rgb(213 43 30 / 9%), transparent 24rem),
-    linear-gradient(145deg, #fff 0%, #fff9df 50%, #e8f1ff 100%);
+    linear-gradient(145deg, #fff 0%, #eef2f7 50%, #e8f1ff 100%);
 }
 
 .desktop-agency-grid {
@@ -4093,11 +4098,11 @@ h3 {
 }
 
 .desktop-destination-chile[aria-pressed="true"] {
-  outline-color: var(--chile-red);
+  outline-color: var(--gold-500);
 }
 
 .desktop-destination-brazil[aria-pressed="true"] {
-  outline-color: var(--brazil-yellow);
+  outline-color: var(--gold-500);
 }
 
 .desktop-residence-panel {
@@ -4170,7 +4175,7 @@ h3 {
   gap: 2rem;
   padding: clamp(2rem, 4vw, 3.5rem);
   border-radius: 1.6rem;
-  background: linear-gradient(120deg, #003f91, #00843d);
+  background: linear-gradient(120deg, #0b1f3a, #122b4d);
   color: rgb(255 255 255 / 82%);
 }
 
@@ -4208,8 +4213,8 @@ h3 {
 }
 
 .button-whatsapp {
-  border-color: #168c52;
-  background: #168c52;
+  border-color: #0b1f3a;
+  background: #0b1f3a;
   color: #fff;
 }
 
@@ -4234,11 +4239,11 @@ h3 {
   overflow: hidden;
   padding: 4.5rem 0 3.5rem;
   border-bottom: 5px solid transparent;
-  border-image: linear-gradient(90deg, #d52b1e 0 33%, #fff 33% 66%, #ffdf00 66%) 1;
+  border-image: linear-gradient(90deg, var(--ink-950) 0 55%, var(--gold-500) 55% 100%) 1;
   background:
-    radial-gradient(circle at 82% 15%, rgb(255 223 0 / 20%), transparent 19rem),
-    radial-gradient(circle at 9% 80%, rgb(213 43 30 / 22%), transparent 17rem),
-    linear-gradient(125deg, #06285b 0%, #075678 50%, #04753f 100%);
+    radial-gradient(circle at 82% 15%, rgb(201 162 39 / 20%), transparent 19rem),
+    radial-gradient(circle at 9% 80%, rgb(201 162 39 / 14%), transparent 17rem),
+    linear-gradient(125deg, #06285b 0%, #122b4d 50%, #0b1f3a 100%);
   color: rgb(255 255 255 / 82%);
 }
 
@@ -4315,19 +4320,14 @@ h3 {
 
 .news-country-filters a[aria-current="page"] {
   border-color: var(--gold-500);
-  background: var(--gold-500);
-  color: var(--ink-950);
-}
-
-.news-country-filters a:nth-child(2)[aria-current="page"] {
-  border-color: #fff;
-  background: var(--chile-red);
+  background: var(--ink-950);
   color: #fff;
 }
 
+.news-country-filters a:nth-child(2)[aria-current="page"],
 .news-country-filters a:nth-child(3)[aria-current="page"] {
-  border-color: var(--brazil-yellow);
-  background: var(--brazil-green);
+  border-color: var(--gold-500);
+  background: var(--ink-950);
   color: #fff;
 }
 
@@ -4345,7 +4345,7 @@ h3 {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 1.2rem;
-  background: color-mix(in srgb, var(--surface) 96%, #eaf5f0);
+  background: color-mix(in srgb, var(--surface) 96%, #eef2f7);
   box-shadow: 0 14px 38px rgb(13 42 76 / 8%);
   transition:
     transform 180ms ease,
@@ -4409,8 +4409,8 @@ h3 {
 }
 
 .news-card[data-country="Brezil"] .news-card-copy > div > span {
-  background: #e5f6eb;
-  color: #087533;
+  background: #e6edf5;
+  color: #1d4479;
 }
 
 .news-card-copy time,
@@ -4549,7 +4549,7 @@ h3 {
   min-height: 100dvh;
   padding: 1rem;
   background:
-    radial-gradient(circle at 80% 0, rgb(54 120 232 / 18%), transparent 18rem), var(--canvas);
+    radial-gradient(circle at 80% 0, rgb(47 93 153 / 18%), transparent 18rem), var(--canvas);
 }
 
 .mobile-auth-page > header {
@@ -4638,7 +4638,7 @@ h3 {
 }
 
 .mobile-password-rules .valid {
-  color: #176b4d;
+  color: #1d4479;
 }
 
 .mobile-auth-consent {
@@ -4727,7 +4727,7 @@ h3 {
   (display-mode: standalone),
   (display-mode: fullscreen) {
   body {
-    background: linear-gradient(180deg, rgb(255 223 0 / 7%), transparent 14rem), #f5f8fb;
+    background: linear-gradient(180deg, rgb(201 162 39 / 7%), transparent 14rem), #f5f8fb;
   }
 
   .site-footer,
@@ -4828,10 +4828,8 @@ h3 {
     border-radius: 999px;
     background: linear-gradient(
       90deg,
-      var(--travel-blue) 0 35%,
-      var(--brazil-yellow) 35% 52%,
-      var(--brazil-green) 52% 78%,
-      var(--chile-red) 78% 100%
+      var(--ink-950) 0 62%,
+      var(--gold-500) 62% 100%
     );
     content: "";
   }
@@ -4841,7 +4839,7 @@ h3 {
   }
 
   .mobile-home-welcome > span:last-of-type {
-    background: linear-gradient(100deg, var(--brazil-green), #087d66 58%, var(--chile-red));
+    background: linear-gradient(100deg, var(--ink-950), var(--gold-600) 100%);
     background-clip: text;
     color: transparent;
     -webkit-background-clip: text;
@@ -4888,8 +4886,8 @@ h3 {
   }
 
   .mobile-home-guidance svg {
-    color: var(--brazil-green);
-    filter: drop-shadow(0 3px 5px rgb(0 156 59 / 24%));
+    color: var(--gold-600);
+    filter: drop-shadow(0 3px 5px rgb(201 162 39 / 24%));
     animation: mobile-guidance-arrow 1.4s ease-in-out infinite;
   }
 
@@ -4982,7 +4980,7 @@ h3 {
   .mobile-home-action-brazil::before {
     right: 12%;
     bottom: -6.5rem;
-    background: radial-gradient(circle, rgb(0 156 59 / 18%), transparent 68%);
+    background: radial-gradient(circle, rgb(201 162 39 / 18%), transparent 68%);
     animation-delay: -2.1s;
   }
 
@@ -4995,7 +4993,7 @@ h3 {
 
   .mobile-home-action-news {
     border-color: transparent;
-    background: linear-gradient(105deg, var(--travel-blue), var(--brazil-green));
+    background: linear-gradient(105deg, var(--brand-600), var(--ink-950));
   }
 
   .mobile-home-action-news::before {
@@ -5010,8 +5008,8 @@ h3 {
   }
 
   .mobile-home-action-news > span {
-    background: var(--brazil-yellow);
-    color: var(--travel-blue);
+    background: #fff;
+    color: var(--ink-950);
   }
 
   .mobile-home-action strong {
@@ -5161,9 +5159,9 @@ h3 {
   }
 
   .mobile-country-experience-brazil .mobile-country-accordions details {
-    border-color: #dce8e2;
+    border-color: #d8e0ea;
     border-radius: 0.9rem;
-    box-shadow: 0 4px 12px rgb(7 35 27 / 4%);
+    box-shadow: 0 4px 12px rgb(11 31 58 / 4%);
   }
 
   .mobile-country-experience-brazil .mobile-country-accordions summary {
@@ -5177,8 +5175,8 @@ h3 {
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 0.7rem;
-    background: #eaf6f0;
-    color: #087a43;
+    background: #eef2f7;
+    color: #1d4479;
   }
 
   .mobile-country-experience-brazil .mobile-country-accordions summary strong {
@@ -5214,7 +5212,7 @@ h3 {
     gap: 0.65rem;
     padding: 0.8rem;
     border-radius: 0.85rem;
-    background: #f3f8f5;
+    background: #f4f6f9;
   }
 
   .mobile-guide-topic-list article > span {
@@ -5223,7 +5221,7 @@ h3 {
     height: 1.8rem;
     place-items: center;
     border-radius: 50%;
-    background: linear-gradient(145deg, var(--travel-blue), var(--brazil-green));
+    background: linear-gradient(145deg, var(--brand-600), var(--ink-950));
     color: #fff;
     font-size: 0.72rem;
     font-weight: 850;
@@ -5407,7 +5405,7 @@ h3 {
     justify-content: center;
     padding: 2rem;
     background:
-      radial-gradient(circle at 50% 35%, rgb(54 120 232 / 32%), transparent 15rem), var(--ink-950);
+      radial-gradient(circle at 50% 35%, rgb(47 93 153 / 32%), transparent 15rem), var(--ink-950);
     color: #fff;
   }
 
@@ -5740,7 +5738,7 @@ h3 {
     padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
     background:
       radial-gradient(circle at 15% 10%, rgb(33 117 211 / 22%), transparent 18rem),
-      radial-gradient(circle at 95% 90%, rgb(0 156 59 / 15%), transparent 20rem), #eef4f9;
+      radial-gradient(circle at 95% 90%, rgb(201 162 39 / 15%), transparent 20rem), #eef4f9;
   }
 
   .mobile-entry-auth::before {
@@ -5844,7 +5842,7 @@ h3 {
     gap: 0.75rem;
     padding: 0.7rem;
     border-radius: 1.25rem;
-    background: linear-gradient(120deg, #082d64, #087451);
+    background: linear-gradient(120deg, #0b1f3a, #122b4d);
     color: #fff;
     text-align: left;
   }
@@ -5911,10 +5909,10 @@ h3 {
 
   .mobile-entry-auth-benefits span {
     padding: 0.35rem 0.6rem;
-    border: 1px solid #d6e5df;
+    border: 1px solid #d8e0ea;
     border-radius: 999px;
-    background: #f0f8f4;
-    color: #146341;
+    background: #f4f6f9;
+    color: #1d4479;
     font-size: 0.67rem;
     font-weight: 800;
   }
@@ -6190,10 +6188,10 @@ h3 {
     padding: 0.65rem 0.75rem;
     border: 1px solid rgb(209 222 232 / 85%);
     border-radius: 1rem;
-    background: linear-gradient(110deg, #fff 0%, #fbfefd 72%, #f1faf6 100%);
+    background: linear-gradient(110deg, #fff 0%, #fbfefd 72%, #f4f6f9 100%);
     color: var(--ink-950);
     box-shadow:
-      0 7px 20px rgb(7 35 27 / 5%),
+      0 7px 20px rgb(11 31 58 / 5%),
       inset 0 1px 0 #fff;
     transition:
       border-color 180ms ease,
@@ -6212,10 +6210,10 @@ h3 {
     width: 2.65rem;
     height: 2.65rem;
     place-items: center;
-    border: 1px solid rgb(13 135 79 / 10%);
+    border: 1px solid rgb(29 68 121 / 10%);
     border-radius: 0.85rem;
-    background: linear-gradient(145deg, #edf8f3, #e1f2e9);
-    color: #087b47;
+    background: linear-gradient(145deg, #eef2f7, #e6edf5);
+    color: #1d4479;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 78%);
   }
 
@@ -6343,15 +6341,15 @@ h3 {
     gap: 0.35rem;
     padding: 0.35rem 0.6rem;
     border-radius: 999px;
-    background: #e8f6ef;
-    color: #176b4d;
+    background: #e6edf5;
+    color: #1d4479;
     font-size: 0.72rem;
     font-weight: 800;
   }
 
   .profile-email-pending {
-    background: #fff4dd;
-    color: #84520b;
+    background: #f7f3e6;
+    color: #7a5e0e;
   }
 
   .mobile-profile-form {
@@ -6366,7 +6364,7 @@ h3 {
 
   .profile-save-message {
     margin: 0;
-    color: #176b4d;
+    color: #1d4479;
     font-size: 0.85rem;
     font-weight: 750;
   }
@@ -6379,7 +6377,7 @@ h3 {
     padding: 1rem;
     border: 0;
     border-radius: 1rem;
-    background: #168c52;
+    background: #0b1f3a;
     color: #fff;
     font: inherit;
     text-align: left;
@@ -6594,7 +6592,7 @@ h3 {
 }
 
 .mobile-profile-form .mobile-profile-notification-toggle input:checked {
-  background: #079b56;
+  background: #0b1f3a;
 }
 
 .mobile-profile-form .mobile-profile-notification-toggle input:checked::before {
@@ -6659,8 +6657,8 @@ h3 {
   height: 2rem;
   place-items: center;
   border-radius: 50%;
-  background: #e7f6ee;
-  color: #087b47;
+  background: #e6edf5;
+  color: #1d4479;
   font-size: 0.78rem;
   font-weight: 850;
 }
@@ -6751,7 +6749,7 @@ h3 {
 
 .profile-contact-success {
   margin: 0;
-  color: #087b47;
+  color: #1d4479;
   font-weight: 800;
 }
 
@@ -6916,7 +6914,7 @@ h3 {
   }
 
   .mobile-home-brandline span {
-    color: #45ce8f;
+    color: #c9a227;
   }
 
   .mobile-home-heading h1,
@@ -6979,8 +6977,8 @@ h3 {
     width: fit-content;
     padding: 0.3rem 0.62rem;
     border-radius: 999px;
-    background: #91edbf;
-    color: #075a3a;
+    background: #ffffff;
+    color: #0b1f3a;
     font-size: 0.62rem;
     font-weight: 900;
     letter-spacing: 0.08em;
@@ -7048,7 +7046,7 @@ h3 {
   }
 
   .mobile-destination-card-brazil .mobile-destination-shade {
-    background: linear-gradient(to top, rgb(0 74 52 / 94%), rgb(0 74 52 / 5%) 72%);
+    background: linear-gradient(to top, rgb(11 31 58 / 94%), rgb(11 31 58 / 5%) 72%);
   }
 
   .mobile-destination-copy {
@@ -7123,20 +7121,20 @@ h3 {
     place-items: center;
     border-radius: 0.85rem;
     background: #e5f0ff;
-    color: #075dc4;
+    color: #1d4479;
   }
 
   .mobile-home-shortcuts a:nth-child(2) > span {
-    background: #e6f7ee;
-    color: #09864e;
+    background: #e6edf5;
+    color: #1d4479;
   }
   .mobile-home-shortcuts a:nth-child(3) > span {
-    background: #fff4d8;
-    color: #c17a00;
+    background: #e6edf5;
+    color: #1d4479;
   }
   .mobile-home-shortcuts a:nth-child(4) > span {
-    background: #eee9ff;
-    color: #6243db;
+    background: #e6edf5;
+    color: #1d4479;
   }
   .mobile-home-shortcuts strong {
     font-size: 0.72rem;
@@ -7194,7 +7192,7 @@ h3 {
     padding: 2rem 0 2.2rem;
     border-bottom: 0;
     background:
-      linear-gradient(105deg, rgb(4 30 69 / 96%), rgb(4 82 89 / 60%)),
+      linear-gradient(105deg, rgb(4 30 69 / 96%), rgb(11 31 58 / 60%)),
       url("/images/editorial/country-brazil-rio.png") center / cover;
   }
 
@@ -7303,7 +7301,7 @@ h3 {
     position: relative;
     padding: 8.5rem 0.85rem 1.4rem;
     background:
-      linear-gradient(to bottom, rgb(3 31 73 / 88%), rgb(3 74 84 / 60%) 13rem, #f4f8fc 23rem),
+      linear-gradient(to bottom, rgb(3 31 73 / 88%), rgb(11 31 58 / 60%) 13rem, #f4f8fc 23rem),
       url("/images/editorial/country-brazil-rio.png") top center / 100% 20rem no-repeat;
   }
 
@@ -7359,27 +7357,27 @@ h3 {
 
   .mobile-profile-options :is(a, button):nth-child(2) > span {
     background: #e7f4ff;
-    color: #086aca;
+    color: #1d4479;
   }
   .mobile-profile-options :is(a, button):nth-child(3) > span {
-    background: #fff4d9;
-    color: #d68b00;
+    background: #e6edf5;
+    color: #1d4479;
   }
   .mobile-profile-options :is(a, button):nth-child(4) > span {
-    background: #e6f7ee;
-    color: #087c47;
+    background: #e6edf5;
+    color: #1d4479;
   }
   .mobile-profile-options :is(a, button):nth-child(5) > span {
-    background: #eee9ff;
-    color: #6243db;
+    background: #e6edf5;
+    color: #1d4479;
   }
 
   .profile-whatsapp-card {
     min-height: 4.9rem;
     background:
-      linear-gradient(100deg, rgb(2 62 85 / 96%), rgb(2 94 89 / 88%)),
+      linear-gradient(100deg, rgb(11 31 58 / 96%), rgb(18 43 77 / 88%)),
       url("/images/editorial/country-brazil-rio.png") center / cover;
-    box-shadow: 0 12px 28px rgb(5 57 68 / 18%);
+    box-shadow: 0 12px 28px rgb(11 31 58 / 18%);
   }
 }
 
@@ -7416,8 +7414,8 @@ h3 {
   min-height: calc(100dvh - var(--header-height));
   padding: clamp(1rem, 4vw, 3rem);
   background:
-    radial-gradient(circle at 10% 20%, rgb(0 156 59 / 10%), transparent 20rem),
-    linear-gradient(145deg, #f8fbff 0%, #eef8f3 100%);
+    radial-gradient(circle at 10% 20%, rgb(201 162 39 / 10%), transparent 20rem),
+    linear-gradient(145deg, #f8fbff 0%, #eef2f7 100%);
 }
 
 .travel-selector-hero,
@@ -7442,7 +7440,7 @@ h3 {
 .travel-origin-hero > span {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(3 33 67 / 94%), rgb(0 132 61 / 10%) 70%);
+  background: linear-gradient(to top, rgb(3 33 67 / 94%), rgb(11 31 58 / 10%) 70%);
 }
 
 .travel-selector-panel {
@@ -7453,7 +7451,7 @@ h3 {
   border: 1px solid rgb(207 221 213 / 80%);
   border-radius: 1.5rem;
   background: rgb(255 255 255 / 96%);
-  box-shadow: 0 20px 55px rgb(7 35 27 / 12%);
+  box-shadow: 0 20px 55px rgb(11 31 58 / 12%);
   backdrop-filter: blur(14px);
 }
 
@@ -7479,11 +7477,11 @@ h3 {
   align-items: center;
   gap: 0.75rem;
   padding: 0.9rem 1rem;
-  border: 1px solid #dbe7e1;
+  border: 1px solid #d8e0ea;
   border-radius: 1rem;
   background: #fff;
   color: var(--ink-950);
-  box-shadow: 0 7px 20px rgb(7 35 27 / 5%);
+  box-shadow: 0 7px 20px rgb(11 31 58 / 5%);
   transition:
     border-color 180ms ease,
     box-shadow 180ms ease,
@@ -7491,8 +7489,8 @@ h3 {
 }
 
 .travel-residence-grid a:hover {
-  border-color: var(--brazil-green);
-  box-shadow: 0 11px 26px rgb(0 87 45 / 11%);
+  border-color: var(--gold-500);
+  box-shadow: 0 11px 26px rgb(11 31 58 / 11%);
   transform: translateY(-2px);
 }
 
@@ -7502,7 +7500,7 @@ h3 {
   height: 2.75rem;
   place-items: center;
   border-radius: 0.85rem;
-  background: #f2f7f4;
+  background: #f4f6f9;
   font-size: 1.75rem;
   line-height: 1;
 }
@@ -7521,7 +7519,7 @@ h3 {
 }
 
 .travel-origin-page {
-  background: linear-gradient(180deg, #eef8f2 0, #fff 32rem);
+  background: linear-gradient(180deg, #eef2f7 0, #fff 32rem);
 }
 
 .travel-origin-hero {
@@ -7551,7 +7549,7 @@ h3 {
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid rgb(255 255 255 / 26%);
   border-radius: 1.5rem;
-  background: linear-gradient(135deg, rgb(3 31 65 / 78%), rgb(3 68 61 / 56%));
+  background: linear-gradient(135deg, rgb(3 31 65 / 78%), rgb(11 31 58 / 56%));
   box-shadow: 0 22px 60px rgb(1 19 41 / 30%);
   backdrop-filter: blur(14px) saturate(125%);
 }
@@ -7605,9 +7603,9 @@ h3 {
   grid-template-columns: auto 1fr;
   gap: 0.8rem;
   padding: 1rem;
-  border: 1px solid #f1d39a;
+  border: 1px solid #d9c58a;
   border-radius: 1rem;
-  background: #fff9e9;
+  background: #f7f3e6;
   color: var(--ink-900);
 }
 
@@ -7652,7 +7650,7 @@ h3 {
   gap: 1rem;
   padding: 1rem;
   border-radius: 1rem;
-  background: #f5f9f7;
+  background: #f4f6f9;
 }
 
 .travel-step-list > li > span {
@@ -7661,7 +7659,7 @@ h3 {
   height: 2.6rem;
   place-items: center;
   border-radius: 0.8rem;
-  background: linear-gradient(135deg, var(--travel-blue), var(--brazil-green));
+  background: linear-gradient(135deg, var(--brand-600), var(--ink-950));
   color: #fff;
   font-size: 0.75rem;
   font-weight: 850;
@@ -7682,7 +7680,7 @@ h3 {
   margin-top: 0.7rem;
   padding: 0.65rem 0.75rem;
   border-left: 3px solid var(--gold-500);
-  background: #fffbed;
+  background: #f7f3e6;
   color: var(--ink-700);
 }
 
@@ -7714,17 +7712,17 @@ h3 {
   place-items: center;
   border-radius: 50%;
   background: var(--aqua-100);
-  color: var(--brazil-green);
+  color: var(--brand-600);
 }
 
 .travel-official-panel {
   border-color: transparent;
-  background: linear-gradient(125deg, #073f88, #087642);
+  background: linear-gradient(125deg, #122b4d, #122b4d);
   color: rgb(255 255 255 / 82%);
 }
 
 .travel-official-panel .eyebrow {
-  color: #dff8e9;
+  color: #e6edf5;
 }
 
 .travel-official-panel h2 {
@@ -7750,7 +7748,7 @@ h3 {
   gap: 0.8rem;
   padding: 1rem 1.2rem;
   border-radius: 1rem;
-  background: #148653;
+  background: #0b1f3a;
   color: #fff;
 }
 
@@ -7809,7 +7807,7 @@ h3 {
         rgb(3 25 52 / 48%) 42%,
         rgb(3 25 52 / 82%) 100%
       ),
-      linear-gradient(135deg, rgb(4 91 68 / 18%), transparent 55%);
+      linear-gradient(135deg, rgb(18 43 77 / 18%), transparent 55%);
     content: "";
   }
 
@@ -7896,7 +7894,7 @@ h3 {
   .travel-origin-hero-card {
     padding: 1rem;
     border-radius: 1.25rem;
-    background: linear-gradient(135deg, rgb(3 31 65 / 84%), rgb(3 68 61 / 68%));
+    background: linear-gradient(135deg, rgb(3 31 65 / 84%), rgb(11 31 58 / 68%));
   }
 
   .travel-origin-hero h1 {
@@ -7990,7 +7988,7 @@ h3 {
   right: 0;
   left: 0;
   height: 3px;
-  background: linear-gradient(90deg, #1568c9 0 32%, #f2ca2b 32% 53%, #16a05c 53% 78%, #d73535 78%);
+  background: linear-gradient(90deg, #0b1f3a 0 62%, #c9a227 62% 100%);
   content: "";
   pointer-events: none;
   transform-origin: left;
@@ -8041,7 +8039,7 @@ h3 {
     height: calc(100dvh - 8.55rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     min-height: 0;
     overflow: hidden;
-    background: #062458;
+    background: #0b1f3a;
   }
 
   .mobile-home-shell {
@@ -8060,7 +8058,7 @@ h3 {
     border: 1px solid rgb(255 255 255 / 34%);
     border-radius: 1.35rem;
     background:
-      linear-gradient(110deg, rgb(3 33 75 / 84%), rgb(0 104 104 / 52%)),
+      linear-gradient(110deg, rgb(3 33 75 / 84%), rgb(18 43 77 / 52%)),
       url("/images/editorial/country-brazil-rio.png") center / cover;
     box-shadow: none;
   }
@@ -8144,14 +8142,14 @@ h3 {
     padding: 0.7rem;
     border: 1px solid rgb(255 255 255 / 32%);
     border-radius: 1rem;
-    background: #062458;
+    background: #0b1f3a;
     color: #fff;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%);
     backdrop-filter: blur(16px) saturate(125%);
   }
 
   .mobile-destination-card-brazil {
-    background: #075e46;
+    background: #0b1f3a;
   }
 
   .mobile-destination-card > img {
@@ -8166,7 +8164,7 @@ h3 {
   }
 
   .mobile-destination-card-brazil .mobile-destination-shade {
-    background: linear-gradient(90deg, rgb(0 79 56 / 94%), rgb(0 79 56 / 20%));
+    background: linear-gradient(90deg, rgb(11 31 58 / 94%), rgb(11 31 58 / 20%));
   }
 
   .mobile-destination-copy {
@@ -8319,7 +8317,7 @@ h3 {
   padding: 0.55rem 0.9rem;
   border-radius: 999px;
   background: #fff;
-  color: #0b3d2e;
+  color: #0b1f3a;
   font-weight: 800;
   box-shadow: 0 2px 10px rgb(7 21 46 / 10%);
 }
@@ -8341,13 +8339,13 @@ h3 {
 
   .simple-home-greeting {
     margin: 0 0 0.6rem;
-    color: #14509e;
+    color: #1d4479;
     font-weight: 750;
   }
 
   .simple-home-hero h1 {
     margin: 0;
-    color: #0a2e5c;
+    color: #0b1f3a;
     font-size: clamp(2rem, 9.5vw, 2.9rem);
     font-weight: 900;
     line-height: 1.08;
@@ -8369,7 +8367,7 @@ h3 {
 
   .simple-home-body h2 {
     margin: 0 0 0.9rem;
-    color: #10233c;
+    color: #122b4d;
     font-size: 1.45rem;
     font-weight: 900;
   }
@@ -8393,11 +8391,11 @@ h3 {
   }
 
   .simple-country-brazil {
-    background: #00913f;
+    background: #0b1f3a;
   }
 
   .simple-country-chile {
-    background: #0067c8;
+    background: #1d4479;
   }
 
   .simple-country-flag {
@@ -8431,14 +8429,15 @@ h3 {
     place-items: center;
     width: 3rem;
     height: 3rem;
+    border: 2px solid var(--gold-500);
     border-radius: 50%;
-    background: #ffd900;
-    color: #10233c;
+    background: #fff;
+    color: #0b1f3a;
   }
 
   .simple-country-chile .simple-country-arrow {
-    background: #d52b1e;
-    color: #fff;
+    background: #fff;
+    color: #0b1f3a;
   }
 
   .simple-topic-grid {
@@ -8455,7 +8454,7 @@ h3 {
     border: 1px solid #d7e4f0;
     border-radius: 1rem;
     background: #fff;
-    color: #0a2e5c;
+    color: #0b1f3a;
     text-decoration: none;
     font-size: 0.98rem;
   }
@@ -8467,7 +8466,7 @@ h3 {
     height: 2.6rem;
     border-radius: 50%;
     background: #e3f0fb;
-    color: #0067c8;
+    color: #1d4479;
   }
 
   .simple-section-head {
@@ -8481,7 +8480,7 @@ h3 {
     flex: none;
     padding: 0.45rem 0.85rem;
     border-radius: 999px;
-    background: #d52b1e;
+    background: #0b1f3a;
     color: #fff;
     font-weight: 850;
     text-decoration: none;
@@ -8497,30 +8496,30 @@ h3 {
   .simple-news-card {
     padding: 1.1rem 1.1rem 1.1rem 1.3rem;
     border: 1px solid #d7e4f0;
-    border-left: 0.55rem solid #0067c8;
+    border-left: 0.55rem solid #1d4479;
     border-radius: 1rem;
     background: #fff;
   }
 
   .simple-news-brazil {
-    border-left-color: #00913f;
+    border-left-color: #0b1f3a;
   }
 
   .simple-news-meta {
     margin: 0;
-    color: #0067c8;
+    color: #1d4479;
     font-weight: 850;
     font-size: 0.92rem;
     text-transform: uppercase;
   }
 
   .simple-news-brazil .simple-news-meta {
-    color: #007a34;
+    color: #1d4479;
   }
 
   .simple-news-card h3 {
     margin: 0.55rem 0 0.9rem;
-    color: #10233c;
+    color: #122b4d;
     font-size: 1.3rem;
     font-weight: 850;
     line-height: 1.3;
@@ -8533,7 +8532,7 @@ h3 {
     padding: 0.55rem 1rem;
     border-radius: 999px;
     background: #e3f0fb;
-    color: #0057ad;
+    color: #1d4479;
     font-weight: 850;
     text-decoration: none;
   }
@@ -8558,17 +8557,17 @@ h3 {
     min-height: 11rem;
     padding: 1.2rem;
     border-radius: 1.25rem;
-    background: #123a5e;
+    background: #122b4d;
     color: #fff;
     text-decoration: none;
   }
 
   .simple-video-card:nth-child(even) {
-    background: #43256b;
+    background: #122b4d;
   }
 
   .simple-video-kicker {
-    color: #ffd900;
+    color: #e3c766;
     font-weight: 850;
     text-transform: uppercase;
     font-size: 0.85rem;
@@ -8591,7 +8590,7 @@ h3 {
     height: 3.6rem;
     border-radius: 50%;
     background: #fff;
-    color: #d52b1e;
+    color: #0b1f3a;
   }
 
   .simple-videos-empty p {
@@ -8659,7 +8658,7 @@ h3 {
 }
 .simple-page h1 {
   margin: 0;
-  color: #0a2e5c;
+  color: #0b1f3a;
   font-size: clamp(2rem, 8vw, 3rem);
   font-weight: 900;
   line-height: 1.1;
@@ -8687,10 +8686,10 @@ h3 {
   text-decoration: none;
 }
 .simple-countries .simple-country-brazil {
-  background: #00913f;
+  background: #0b1f3a;
 }
 .simple-countries .simple-country-chile {
-  background: #0067c8;
+  background: #1d4479;
 }
 .simple-countries .simple-country-flag {
   display: grid;
@@ -8717,13 +8716,14 @@ h3 {
   place-items: center;
   width: 3rem;
   height: 3rem;
+  border: 2px solid var(--gold-500);
   border-radius: 50%;
-  background: #ffd900;
-  color: #10233c;
+  background: #fff;
+  color: #0b1f3a;
 }
 .simple-countries .simple-country-chile .simple-country-arrow {
-  background: #d52b1e;
-  color: #fff;
+  background: #fff;
+  color: #0b1f3a;
 }
 .simple-home-seal {
   display: inline-flex;
@@ -8733,11 +8733,11 @@ h3 {
   padding: 0.55rem 0.95rem;
   border-radius: 999px;
   background: #fff;
-  color: #10233c;
+  color: #122b4d;
   font-weight: 800;
 }
 .simple-home-seal svg {
-  color: #00913f;
+  color: #0b1f3a;
 }
 
 /* Selector de país de origen (imagen A) */
@@ -8751,7 +8751,7 @@ h3 {
 }
 .travel-selector-panel > h1 {
   margin: 0;
-  color: #0a2e5c;
+  color: #0b1f3a;
   font-size: clamp(2rem, 8.5vw, 3.1rem);
   font-weight: 900;
   line-height: 1.12;
@@ -8800,31 +8800,31 @@ h3 {
   flex: none;
   border-radius: 50%;
   background: #fff;
-  color: #0a2e5c;
+  color: #0b1f3a;
 }
 .travel-residence-haiti {
-  background: #0067c8;
+  background: #1d4479;
 }
 .travel-residence-dominican-republic {
-  background: #0a2e5c;
+  background: #0b1f3a;
 }
 .travel-residence-mexico {
-  background: #00913f;
+  background: #0b1f3a;
 }
 .travel-residence-usa {
-  background: #14509e;
+  background: #1d4479;
 }
 .travel-residence-chile {
-  background: #d52b1e;
+  background: #122b4d;
 }
 .travel-residence-brazil {
-  background: #00913f;
+  background: #0b1f3a;
 }
 .travel-residence-other {
   background: #5b6b7f;
 }
 .travel-selector-seal {
-  color: #007a34;
+  color: #1d4479;
   background: transparent;
   padding-left: 0;
 }
@@ -8842,20 +8842,21 @@ h3 {
   border-radius: 999px;
   cursor: pointer;
   background: #dbe7f3;
-  color: #0a2e5c;
+  color: #0b1f3a;
   font-size: 1rem;
   font-weight: 900;
   letter-spacing: 0.02em;
 }
 .simple-video-filter[aria-pressed="true"] {
-  background: #0a2e5c;
+  background: #0b1f3a;
+  box-shadow: inset 0 0 0 2px var(--gold-500);
   color: #fff;
 }
-.simple-video-filter-brezil[aria-pressed="true"] {
-  background: #00913f;
-}
+.simple-video-filter-brezil[aria-pressed="true"],
 .simple-video-filter-chili[aria-pressed="true"] {
-  background: #0067c8;
+  background: #0b1f3a;
+  box-shadow: inset 0 0 0 2px var(--gold-500);
+  color: #fff;
 }
 .simple-video-list {
   display: grid;
@@ -8876,13 +8877,13 @@ h3 {
   justify-content: space-between;
   min-height: 7.5rem;
   padding: 1.1rem 1.2rem;
-  background: #00913f;
+  background: #0b1f3a;
 }
 .simple-video-chile .simple-video-band {
-  background: #0067c8;
+  background: #1d4479;
 }
 .simple-video-kicker {
-  color: #ffd900;
+  color: #e3c766;
   font-size: 1.05rem;
   font-weight: 900;
   letter-spacing: 0.04em;
@@ -8894,7 +8895,7 @@ h3 {
   height: 3.6rem;
   border-radius: 50%;
   background: #fff;
-  color: #d52b1e;
+  color: #0b1f3a;
 }
 .simple-video-copy {
   display: block;
@@ -8902,7 +8903,7 @@ h3 {
 }
 .simple-video-copy strong {
   display: block;
-  color: #10233c;
+  color: #122b4d;
   font-size: 1.35rem;
   font-weight: 850;
   line-height: 1.3;
@@ -8924,9 +8925,9 @@ h3 {
 /* Ayuda / WhatsApp (imagen C) */
 .simple-whatsapp-card {
   padding: 1.3rem;
-  border: 1px solid #bfe6cd;
+  border: 1px solid #d8e0ea;
   border-radius: 1.4rem;
-  background: #e9f9ef;
+  background: #eef2f7;
 }
 .simple-whatsapp-head {
   display: flex;
@@ -8939,13 +8940,14 @@ h3 {
   width: 4.2rem;
   height: 4.2rem;
   flex: none;
+  border: 2px solid var(--gold-500);
   border-radius: 50%;
-  background: #22c55e;
+  background: #0b1f3a;
   color: #fff;
 }
 .simple-whatsapp-head strong {
   display: block;
-  color: #0a2e5c;
+  color: #0b1f3a;
   font-size: 1.8rem;
   font-weight: 900;
 }
@@ -8962,14 +8964,14 @@ h3 {
   margin-top: 1.2rem;
   padding: 1.05rem 1.2rem;
   border-radius: 1.1rem;
-  background: #22c55e;
+  background: #0b1f3a;
   color: #fff;
   font-size: 1.35rem;
   font-weight: 900;
   text-decoration: none;
 }
 .simple-whatsapp-button .travel-residence-arrow {
-  color: #16a34a;
+  color: #0b1f3a;
 }
 .simple-whatsapp-soon {
   margin: 1rem 0 0;
@@ -8989,7 +8991,7 @@ h3 {
   border: 1px solid #d7e4f0;
   border-radius: 1.1rem;
   background: #fff;
-  color: #10233c;
+  color: #122b4d;
   text-decoration: none;
 }
 .simple-contact-cards strong {
@@ -9008,15 +9010,15 @@ h3 {
 .simple-contact-cards span {
   display: block;
   margin-top: 0.35rem;
-  color: #0067c8;
+  color: #1d4479;
   font-weight: 750;
 }
 .simple-warning-card {
   margin-top: 1.4rem;
   padding: 1.2rem;
-  border: 1px solid #f3d9a4;
+  border: 1px solid #d9c58a;
   border-radius: 1.1rem;
-  background: #fff4dd;
+  background: #f7f3e6;
 }
 .simple-warning-card strong {
   color: #b91c1c;
@@ -9041,7 +9043,7 @@ h3 {
   margin-top: 2rem;
 }
 .travel-topics h2 {
-  color: #10233c;
+  color: #122b4d;
   font-size: 1.45rem;
   font-weight: 900;
 }
@@ -9053,7 +9055,7 @@ h3 {
   margin-top: 1.1rem;
   padding: 1.15rem 1.2rem;
   border-radius: 1.2rem;
-  background: #0a2e5c;
+  background: #0b1f3a;
   color: #fff;
   text-decoration: none;
 }
@@ -9086,7 +9088,7 @@ h3 {
   }
   .mobile-app-brand-text strong {
     display: block;
-    color: #0a2e5c;
+    color: #0b1f3a;
     font-size: 1.12rem;
     font-weight: 900;
     letter-spacing: 0.01em;
@@ -9101,7 +9103,7 @@ h3 {
     padding: 0.55rem 1.05rem;
     border-radius: 999px;
     background: #e3f0fb;
-    color: #0067c8;
+    color: #1d4479;
     font-weight: 900;
     text-decoration: none;
   }
@@ -9145,7 +9147,7 @@ h3 {
     border: 0;
   }
   .travel-origin-hero h1 {
-    color: #0a2e5c;
+    color: #0b1f3a;
     font-size: clamp(1.9rem, 8.5vw, 2.7rem);
     font-weight: 900;
     line-height: 1.12;
@@ -9180,17 +9182,17 @@ h3 {
     width: 2.9rem;
     height: 2.9rem;
     border-radius: 50%;
-    background: #00913f;
+    background: #0b1f3a;
     color: #fff;
     font-size: 1.25rem;
     font-weight: 900;
   }
   .travel-origin-chile .travel-step-list > li > span {
-    background: #0067c8;
+    background: #1d4479;
   }
   .travel-step-list h3 {
     margin: 0.15rem 0 0.35rem;
-    color: #10233c;
+    color: #122b4d;
     font-size: 1.28rem;
     font-weight: 850;
   }
@@ -9261,7 +9263,7 @@ h3 {
     list-style: none;
   }
   .mobile-country-accordions summary strong {
-    color: #10233c;
+    color: #122b4d;
     font-size: 1.22rem;
     font-weight: 850;
   }
@@ -9291,16 +9293,16 @@ h3 {
     width: 2.6rem;
     height: 2.6rem;
     border-radius: 50%;
-    background: #00913f;
+    background: #0b1f3a;
     color: #fff;
     font-weight: 900;
   }
   .mobile-country-experience-chile .mobile-guide-topic-list article > span {
-    background: #0067c8;
+    background: #1d4479;
   }
   .mobile-guide-topic-list h3 {
     margin: 0.1rem 0 0.3rem;
-    color: #10233c;
+    color: #122b4d;
     font-size: 1.15rem;
   }
 
@@ -9316,7 +9318,7 @@ h3 {
     padding: 1.4rem 1.1rem 1.5rem;
   }
   .news-index-header h1 {
-    color: #0a2e5c;
+    color: #0b1f3a;
     font-size: clamp(2rem, 9vw, 2.8rem);
     font-weight: 900;
     line-height: 1.1;
@@ -9335,12 +9337,12 @@ h3 {
     padding: 0.65rem 1.25rem;
     border-radius: 999px;
     background: #fff;
-    color: #0a2e5c;
+    color: #0b1f3a;
     font-weight: 900;
     text-decoration: none;
   }
   .news-country-filters a[aria-current="page"] {
-    background: #0a2e5c;
+    background: #0b1f3a;
     color: #fff;
   }
   .news-index-main {
@@ -9353,12 +9355,12 @@ h3 {
   .news-card {
     overflow: hidden;
     border: 1px solid #d7e4f0;
-    border-left: 0.55rem solid #0067c8;
+    border-left: 0.55rem solid #1d4479;
     border-radius: 1.15rem;
     background: #fff;
   }
   .news-card[data-country="Brezil"] {
-    border-left-color: #00913f;
+    border-left-color: #0b1f3a;
   }
   .news-card-copy {
     padding: 1.1rem 1.15rem 1.2rem;
@@ -9381,7 +9383,7 @@ h3 {
     line-height: 1.75;
   }
   .news-article-body h2 {
-    color: #0a2e5c;
+    color: #0b1f3a;
     font-size: 1.5rem;
     font-weight: 900;
   }
@@ -9390,8 +9392,11 @@ h3 {
   .page-hero {
     background: #e3f0fb;
   }
+  .page-hero .eyebrow {
+    color: var(--gold-600);
+  }
   .page-hero h1 {
-    color: #0a2e5c;
+    color: #0b1f3a;
     font-size: clamp(1.9rem, 8.5vw, 2.7rem);
     font-weight: 900;
     line-height: 1.15;
@@ -9408,11 +9413,11 @@ h3 {
 
 /* Tarjetas de video: texto blanco sobre fondo de color */
 .simple-video-card {
-  background: #123a5e;
+  background: #122b4d;
   color: #fff;
 }
 .simple-video-card:nth-child(even) {
-  background: #43256b;
+  background: #122b4d;
 }
 .simple-video-band {
   min-height: 0;
@@ -9441,22 +9446,22 @@ h3 {
   color: #fff;
 }
 .travel-residence-grid a.travel-residence-haiti {
-  background: #0067c8;
+  background: #1d4479;
 }
 .travel-residence-grid a.travel-residence-dominican-republic {
-  background: #0a2e5c;
+  background: #0b1f3a;
 }
 .travel-residence-grid a.travel-residence-mexico {
-  background: #00913f;
+  background: #0b1f3a;
 }
 .travel-residence-grid a.travel-residence-usa {
-  background: #14509e;
+  background: #1d4479;
 }
 .travel-residence-grid a.travel-residence-chile {
-  background: #d52b1e;
+  background: #122b4d;
 }
 .travel-residence-grid a.travel-residence-brazil {
-  background: #00913f;
+  background: #0b1f3a;
 }
 .travel-residence-grid a.travel-residence-other {
   background: #5b6b7f;
@@ -9492,7 +9497,7 @@ h3 {
 }
 .videos-page h1 {
   margin: 0 0 0.6rem;
-  color: #0a2e5c;
+  color: #0b1f3a;
   font-size: clamp(1.9rem, 8.5vw, 2.7rem);
   font-weight: 900;
   line-height: 1.15;
@@ -9548,10 +9553,10 @@ h3 {
 .simple-home-note {
   margin: 0;
   padding: 1rem 1.15rem;
-  border: 1px solid #f3d9a4;
+  border: 1px solid #d9c58a;
   border-radius: 1rem;
-  background: #fff4dd;
-  color: #5b4320;
+  background: #f7f3e6;
+  color: #122b4d;
   font-size: 1.05rem;
   line-height: 1.55;
 }
@@ -9561,7 +9566,7 @@ h3 {
 
 /* 2. Noticias: encabezado bonito, texto blanco sobre azul marino */
 .news-index-header {
-  background: linear-gradient(135deg, #0a2e5c, #0067c8);
+  background: linear-gradient(135deg, #0b1f3a, #1d4479);
 }
 .news-index-header .shell {
   padding-top: 1.6rem;
@@ -9591,9 +9596,9 @@ h3 {
   color: #fff;
 }
 .news-country-filters a[aria-current="page"] {
-  border-color: #ffd900;
-  background: #ffd900;
-  color: #0a2e5c;
+  border-color: var(--gold-500);
+  background: #fff;
+  color: #0b1f3a;
 }
 .news-article-source {
   margin: 1.4rem 0 0;
@@ -9601,14 +9606,14 @@ h3 {
   font-size: 1.02rem;
 }
 .news-article-source a {
-  color: #0067c8;
+  color: #1d4479;
   font-weight: 800;
 }
 
 /* 3. Videos: miniatura real de YouTube */
 .simple-video-card {
   background: #fff;
-  color: #10233c;
+  color: #122b4d;
 }
 .simple-video-card:nth-child(even) {
   background: #fff;
@@ -9618,7 +9623,7 @@ h3 {
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #0a2e5c;
+  background: #0b1f3a;
 }
 .simple-video-thumb img {
   display: block;
@@ -9640,10 +9645,10 @@ h3 {
   padding: 0.3rem 0.75rem;
   border-radius: 999px;
   background: rgb(10 46 92 / 88%);
-  color: #ffd900;
+  color: #e3c766;
 }
 .simple-video-copy strong {
-  color: #10233c;
+  color: #122b4d;
 }
 .simple-video-copy small {
   color: #5b6b7f;
@@ -9661,7 +9666,7 @@ h3 {
 }
 .help-form-card h2 {
   margin: 0;
-  color: #0a2e5c;
+  color: #0b1f3a;
   font-size: 1.55rem;
   font-weight: 900;
 }
@@ -9674,7 +9679,7 @@ h3 {
 .help-form-card label {
   display: grid;
   gap: 0.4rem;
-  color: #10233c;
+  color: #122b4d;
   font-weight: 800;
 }
 .help-form-card input,
@@ -9684,13 +9689,13 @@ h3 {
   border: 1.5px solid #c3d5e8;
   border-radius: 0.9rem;
   background: #f8fbfe;
-  color: #10233c;
+  color: #122b4d;
   font: inherit;
   font-size: 1.05rem;
 }
 .help-form-card input:focus,
 .help-form-card textarea:focus {
-  border-color: #0067c8;
+  border-color: #1d4479;
   outline: 3px solid rgb(0 103 200 / 20%);
 }
 .help-form-card form {
@@ -9708,7 +9713,7 @@ h3 {
   gap: 0.6rem;
   padding: 1.05rem 1.2rem;
   border-radius: 1.1rem;
-  background: #0067c8;
+  background: #0b1f3a;
   color: #fff;
   font-size: 1.25rem;
   font-weight: 900;
@@ -9732,7 +9737,7 @@ h3 {
 .mobile-country-topics a {
   padding: 0.8rem 0.2rem;
   border-radius: 999px;
-  background: #0a2e5c;
+  background: #0b1f3a;
   color: #fff;
   font-weight: 900;
   text-align: center;
@@ -9758,22 +9763,22 @@ h3 {
       transform 0.25s ease;
   }
   .mobile-bottom-navigation a[aria-current="page"] {
-    color: #0a2e5c;
+    color: #0b1f3a;
   }
   .mobile-bottom-navigation a[aria-current="page"]::before {
     background: transparent;
   }
   .mobile-bottom-navigation a[aria-current="page"] > span {
-    background: linear-gradient(135deg, #0067c8, #00913f);
+    background: linear-gradient(135deg, #1d4479, #0b1f3a);
     box-shadow:
-      0 0 0 4px rgb(0 156 59 / 22%),
-      0 8px 20px rgb(0 63 145 / 30%);
+      0 0 0 4px rgb(201 162 39 / 22%),
+      0 8px 20px rgb(11 31 58 / 30%);
     color: #fff;
     transform: translateY(-0.35rem);
     animation: nav-active-pop 0.35s ease;
   }
   .mobile-bottom-navigation a[aria-current="page"] small {
-    color: #0a2e5c;
+    color: #0b1f3a;
     font-weight: 900;
   }
   @keyframes nav-active-pop {
@@ -9825,18 +9830,18 @@ h3 {
     touch-action: manipulation;
   }
   .mobile-bottom-navigation a[data-pending="true"] {
-    color: #0a2e5c;
+    color: #0b1f3a;
   }
   .mobile-bottom-navigation a[data-pending="true"] > span {
-    background: linear-gradient(135deg, #0067c8, #00913f);
+    background: linear-gradient(135deg, #1d4479, #0b1f3a);
     box-shadow:
-      0 0 0 4px rgb(0 156 59 / 22%),
-      0 8px 20px rgb(0 63 145 / 30%);
+      0 0 0 4px rgb(201 162 39 / 22%),
+      0 8px 20px rgb(11 31 58 / 30%);
     color: #fff;
     transform: translateY(-0.35rem) scale(1.05);
   }
   .mobile-bottom-navigation a[data-pending="true"] small {
-    color: #0a2e5c;
+    color: #0b1f3a;
     font-weight: 900;
   }
   .mobile-bottom-navigation a:active > span {
@@ -9894,7 +9899,7 @@ h3 {
     position: relative;
     overflow: hidden;
     padding: 0;
-    background: #0a2e5c;
+    background: #0b1f3a;
   }
   .simple-home-hero-image {
     object-fit: cover;
@@ -9928,7 +9933,7 @@ h3 {
     text-shadow: 0 1px 10px rgb(0 0 0 / 50%);
   }
   .simple-home-hero-copy .simple-home-greeting {
-    color: #ffd900;
+    color: #e3c766;
   }
   .simple-home-hero-copy .simple-home-seal {
     justify-self: start;
@@ -9970,14 +9975,14 @@ h3 {
 .travel-situation {
   padding: 1.25rem 1.2rem;
   border: 1px solid #bcd6f2;
-  border-left: 0.55rem solid #0067c8;
+  border-left: 0.55rem solid #1d4479;
   border-radius: 1.25rem;
   background: linear-gradient(160deg, #eef6ff, #fff);
   box-shadow: 0 8px 22px rgb(7 21 46 / 8%);
 }
 .travel-situation h2 {
   margin: 0 0 0.6rem;
-  color: #0a2e5c;
+  color: #0b1f3a;
   font-size: 1.4rem;
   font-weight: 900;
 }
@@ -9992,14 +9997,14 @@ h3 {
   grid-template-columns: auto 1fr;
   gap: 0.85rem;
   padding: 1.15rem 1.2rem;
-  border: 1px solid #f3d9a4;
+  border: 1px solid #d9c58a;
   border-radius: 1.25rem;
-  background: #fff4dd;
-  color: #5b4320;
+  background: #f7f3e6;
+  color: #122b4d;
 }
 .travel-warning > svg {
   margin-top: 0.2rem;
-  color: #b7791f;
+  color: #8a6d14;
 }
 .travel-warning h2 {
   margin: 0 0 0.45rem;
@@ -10013,7 +10018,7 @@ h3 {
 }
 .travel-sources-title {
   margin: 1.4rem 0 0.55rem;
-  color: #0a2e5c;
+  color: #0b1f3a;
   font-size: 1.1rem;
   font-weight: 900;
 }
@@ -10028,7 +10033,7 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: #0067c8;
+  color: #1d4479;
   font-weight: 800;
   line-height: 1.4;
 }
@@ -10039,10 +10044,10 @@ h3 {
   gap: 0.9rem;
   padding: 1.05rem 1.15rem;
   border-radius: 1.25rem;
-  background: #128c4a;
+  background: #0b1f3a;
   color: #fff;
   text-decoration: none;
-  box-shadow: 0 10px 24px rgb(18 140 74 / 32%);
+  box-shadow: 0 10px 24px rgb(11 31 58 / 32%);
 }
 .travel-whatsapp strong {
   display: block;
@@ -10070,7 +10075,7 @@ h3 {
   margin-top: 1rem;
   padding: 1rem 1.1rem;
   border-radius: 1.2rem;
-  background: linear-gradient(135deg, #0a2e5c, #0067c8);
+  background: linear-gradient(135deg, #0b1f3a, #1d4479);
   color: #fff;
   text-decoration: none;
   box-shadow: 0 10px 24px rgb(7 32 66 / 28%);
@@ -10092,7 +10097,7 @@ h3 {
   margin-bottom: 1rem;
   overflow: hidden;
   border-radius: 1rem;
-  background: #0a2e5c;
+  background: #0b1f3a;
 }
 .mobile-topic-photo img {
   object-fit: cover;
@@ -10102,7 +10107,7 @@ h3 {
   align-items: center;
   gap: 0.4rem;
   margin-top: 1rem;
-  color: #0067c8;
+  color: #1d4479;
   font-weight: 850;
   line-height: 1.4;
 }
@@ -10123,10 +10128,10 @@ h3 {
   margin-left: auto;
 }
 .simple-whatsapp-brazil {
-  background: #00913f;
+  background: #0b1f3a;
 }
 .simple-whatsapp-chile {
-  background: #0067c8;
+  background: #1d4479;
 }
 
 /* Propuesta 6: hero de guía con foto real en móvil (sin vacío arriba),
@@ -10137,7 +10142,7 @@ h3 {
   (display-mode: fullscreen) {
   .travel-origin-hero {
     min-height: 17rem;
-    background: #0a2e5c;
+    background: #0b1f3a;
   }
   .travel-origin-hero > img {
     display: block;
@@ -10158,7 +10163,7 @@ h3 {
     padding: 1rem 1.05rem;
     border: 1px solid rgb(255 255 255 / 28%);
     border-radius: 1.2rem;
-    background: linear-gradient(135deg, rgb(3 31 65 / 82%), rgb(3 68 61 / 66%));
+    background: linear-gradient(135deg, rgb(3 31 65 / 82%), rgb(11 31 58 / 66%));
     box-shadow: 0 16px 36px rgb(1 19 41 / 35%);
   }
   .travel-origin-hero h1 {
@@ -10224,5 +10229,1093 @@ h3 {
   (display-mode: fullscreen) {
   .travel-origin-hero p {
     display: block;
+  }
+}
+
+/* ===== Tarea A (2026-12-25): portada móvil premium =====
+   Foto grande de familia, hoja redondeada sobre la foto, tarjetas
+   BREZIL/CHILI a foto completa y temas grandes 2x2. Todo acotado a
+   .simple-home dentro del mismo corte móvil: desktop y la nav inferior
+   instantánea quedan intactos. La página termina en la nota, sin hueco
+   blanco extra (solo .public-app-content reserva la barra inferior). */
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .simple-home {
+    background: linear-gradient(180deg, #e9f2fa 0%, #f2f7fb 100%);
+  }
+
+  /* Hero: foto cálida a pantalla completa con velo azul marino. */
+  .simple-home .simple-home-hero-photo {
+    border-bottom: 4px solid var(--gold-500);
+    background: #0b1f3a;
+  }
+  .simple-home .simple-home-hero-image {
+    object-position: 52% 32%;
+  }
+  .simple-home .simple-home-hero-shade {
+    background:
+      linear-gradient(180deg, rgb(4 30 66 / 34%) 0%, rgb(4 30 66 / 0%) 34%),
+      linear-gradient(
+        180deg,
+        rgb(4 30 66 / 0%) 30%,
+        rgb(4 30 66 / 62%) 68%,
+        rgb(3 24 54 / 94%) 100%
+      );
+  }
+  .simple-home .simple-home-hero-copy {
+    min-height: clamp(25rem, 64svh, 31rem);
+    padding: 4rem 1.15rem 3.4rem;
+  }
+  .simple-home-kicker {
+    justify-self: start;
+    margin: 0 0 0.85rem;
+    padding: 0.42rem 0.85rem;
+    border: 1px solid rgb(255 255 255 / 42%);
+    border-radius: 999px;
+    background: rgb(4 30 66 / 55%);
+    color: #fff;
+    font-size: 0.94rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .simple-home .simple-home-greeting {
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+    text-shadow: 0 1px 10px rgb(0 0 0 / 55%);
+  }
+  .simple-home .simple-home-hero-copy h1 {
+    max-width: 11ch;
+    font-size: clamp(2.45rem, 11.5vw, 3.35rem);
+    line-height: 1.04;
+  }
+  .simple-home .simple-home-hero-copy .simple-home-intro {
+    max-width: 31ch;
+    margin-top: 0.85rem;
+    font-size: 1.14rem;
+    line-height: 1.5;
+  }
+  .simple-home .simple-home-hero-copy .simple-home-seal {
+    margin-top: 1.15rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.98rem;
+    box-shadow: 0 10px 24px rgb(3 24 54 / 35%);
+  }
+
+  /* Cuerpo como hoja redondeada que monta sobre la foto. */
+  .simple-home .simple-home-body {
+    position: relative;
+    z-index: 2;
+    gap: 1.95rem;
+    margin-top: -1.7rem;
+    padding: 1.6rem 1.1rem 0.15rem;
+    border-radius: 1.8rem 1.8rem 0 0;
+    background: linear-gradient(180deg, #fcfdff 0%, #f2f7fb 100%);
+    box-shadow: 0 -14px 34px rgb(3 24 54 / 22%);
+  }
+
+  /* Encabezado de paso: número en círculo + una idea corta. */
+  .simple-step-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.05rem;
+  }
+  .simple-step-number {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.55rem;
+    height: 2.55rem;
+    border-radius: 50%;
+    background: linear-gradient(140deg, #1d4479, #0b1f3a);
+    box-shadow:
+      0 0 0 4px rgb(201 162 39 / 30%),
+      0 8px 18px rgb(6 36 88 / 30%);
+    color: #e3c766;
+    font-size: 1.3rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .simple-home .simple-home-body .simple-step-head h2 {
+    margin: 0;
+    font-size: 1.55rem;
+    line-height: 1.15;
+  }
+  .simple-step-head p {
+    margin: 0.18rem 0 0;
+    color: #40536b;
+    font-size: 1.04rem;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  /* Tarjetas país: foto completa, nombre grande y «Klike la». */
+  .simple-home .simple-country-buttons {
+    gap: 1rem;
+  }
+  .simple-home .simple-country-button {
+    position: relative;
+    display: block;
+    min-height: 11rem;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 65%);
+    border-radius: 1.55rem;
+    transition: transform 140ms ease;
+  }
+  .simple-home .simple-country-button:active {
+    transform: scale(0.985);
+  }
+  .simple-home .simple-country-brazil {
+    background: #0b1f3a;
+    box-shadow: 0 16px 34px rgb(11 31 58 / 34%);
+  }
+  .simple-home .simple-country-chile {
+    background: #0b1f3a;
+    box-shadow: 0 16px 34px rgb(6 36 88 / 36%);
+  }
+  .simple-home .simple-country-bg {
+    object-fit: cover;
+  }
+  .simple-home .simple-country-brazil .simple-country-bg {
+    object-position: 50% 40%;
+  }
+  .simple-home .simple-country-chile .simple-country-bg {
+    object-position: 50% 42%;
+  }
+  .simple-home .simple-country-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(3 24 54 / 0%) 26%,
+      rgb(3 24 54 / 46%) 62%,
+      rgb(3 24 54 / 90%) 100%
+    );
+  }
+  .simple-home .simple-country-brazil .simple-country-shade {
+    background: linear-gradient(
+      180deg,
+      rgb(3 24 54 / 0%) 26%,
+      rgb(3 24 54 / 48%) 62%,
+      rgb(3 24 54 / 92%) 100%
+    );
+  }
+  /* Franja de colores de la bandera en el borde izquierdo. */
+  .simple-home .simple-country-button::before {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0.45rem;
+    content: "";
+  }
+  .simple-home .simple-country-brazil::before {
+    background: linear-gradient(180deg, #009c3b 0 55%, #ffdf00 55% 100%);
+  }
+  .simple-home .simple-country-chile::before {
+    background: linear-gradient(180deg, #0039a6 0 38%, #fff 38% 62%, #d52b1e 62% 100%);
+  }
+  .simple-home .simple-country-copy {
+    position: absolute;
+    z-index: 1;
+    right: 5.2rem;
+    bottom: 1.15rem;
+    left: 1.35rem;
+    display: block;
+  }
+  .simple-home .simple-country-copy i {
+    display: inline-grid;
+    place-items: center;
+    padding: 0.22rem 0.55rem;
+    border-radius: 0.7rem;
+    background: rgb(255 255 255 / 92%);
+    box-shadow: 0 6px 16px rgb(3 24 54 / 30%);
+    font-size: 1.55rem;
+    font-style: normal;
+    line-height: 1.1;
+  }
+  .simple-home .simple-country-copy strong {
+    margin-top: 0.45rem;
+    font-size: clamp(2.45rem, 11vw, 3rem);
+    line-height: 1;
+    letter-spacing: 0.015em;
+    text-shadow: 0 3px 18px rgb(0 0 0 / 50%);
+  }
+  .simple-home .simple-country-copy small {
+    display: inline-block;
+    margin-top: 0.65rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #0b1f3a;
+    font-size: 1.02rem;
+    font-weight: 850;
+    line-height: 1.25;
+    box-shadow: 0 8px 20px rgb(3 24 54 / 32%);
+  }
+  .simple-home .simple-country-arrow {
+    position: absolute;
+    z-index: 1;
+    right: 1.15rem;
+    bottom: 1.15rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    box-shadow: 0 10px 24px rgb(3 24 54 / 38%);
+  }
+
+  /* Temas grandes 2x2, fáciles de tocar y de leer. */
+  .simple-home .simple-topic-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+  .simple-home .simple-topic {
+    justify-items: start;
+    align-content: start;
+    gap: 0.35rem;
+    min-height: 7rem;
+    padding: 1.05rem 1rem;
+    border-color: #d9e6f2;
+    border-radius: 1.3rem;
+    box-shadow: 0 10px 24px rgb(7 32 66 / 8%);
+    text-align: left;
+    transition: transform 140ms ease;
+  }
+  .simple-home .simple-topic:active {
+    transform: scale(0.98);
+  }
+  .simple-home .simple-topic > span {
+    width: 3.05rem;
+    height: 3.05rem;
+    margin-bottom: 0.3rem;
+    background: linear-gradient(140deg, #e3f0fb, #cfe4f8);
+    color: #1d4479;
+  }
+  .simple-home .simple-topic:nth-child(2) > span {
+    background: linear-gradient(140deg, #e6edf5, #d8e0ea);
+    color: #1d4479;
+  }
+  .simple-home .simple-topic:nth-child(3) > span {
+    background: linear-gradient(140deg, #e6edf5, #d8e0ea);
+    color: #1d4479;
+  }
+  .simple-home .simple-topic:nth-child(4) > span {
+    background: linear-gradient(140deg, #e6edf5, #d8e0ea);
+    color: #1d4479;
+  }
+  .simple-home .simple-topic strong {
+    font-size: 1.22rem;
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  .simple-home .simple-topic small {
+    color: #40536b;
+    font-size: 0.99rem;
+    font-weight: 600;
+    line-height: 1.38;
+  }
+
+  /* Nota final oficial: una frase corta por línea, sin hueco abajo. */
+  .simple-home .simple-home-note {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.85rem;
+    padding: 1.15rem 1.15rem 1.15rem 1.35rem;
+    border-color: #d9c58a;
+    border-radius: 1.3rem;
+    background: linear-gradient(155deg, #f7f3e6, #ffffff);
+    box-shadow:
+      inset 0.45rem 0 0 var(--gold-500),
+      0 10px 24px rgb(11 31 58 / 10%);
+  }
+  .simple-home .simple-home-note > svg {
+    margin-top: 0.15rem;
+    color: #8a6d14;
+  }
+  .simple-home-note-copy strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #0b1f3a;
+    font-size: 1.16rem;
+    font-weight: 900;
+  }
+  .simple-home-note-copy span {
+    display: block;
+    font-size: 1.06rem;
+    line-height: 1.5;
+  }
+  .simple-home-note-copy span:last-child {
+    font-weight: 800;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .simple-home .simple-country-button,
+    .simple-home .simple-topic {
+      transition: none;
+    }
+  }
+}
+
+/* ===== Nouvèl premium (2026-12-26): tarjetas con foto, filtros grandes ===== */
+/* Base (todas las pantallas): piezas nuevas de la tarjeta de noticia. */
+.news-card {
+  position: relative;
+}
+.news-card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+/* Toda la tarjeta se puede tocar: el enlace del título cubre la tarjeta. */
+.news-card h2 a::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  content: "";
+}
+.news-card h2 a:focus-visible::after {
+  border-radius: inherit;
+  outline: 3px solid #1d4479;
+  outline-offset: 3px;
+}
+.news-card-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(3 24 54 / 0%) 55%, rgb(3 24 54 / 55%) 100%);
+  pointer-events: none;
+}
+.news-card-country,
+.news-card-latest {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  line-height: 1.2;
+  box-shadow: 0 8px 20px rgb(3 24 54 / 35%);
+}
+.news-card-country {
+  bottom: 0.9rem;
+  left: 0.9rem;
+  background: rgb(255 255 255 / 95%);
+  color: #0b1f3a;
+}
+.news-card-latest {
+  top: 0.9rem;
+  left: 0.9rem;
+  border: 1px solid var(--gold-500);
+  background: #0b1f3a;
+  color: #fff;
+}
+.news-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+.news-list-head h2 {
+  margin: 0;
+  color: #0b1f3a;
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+.news-list-head span {
+  flex: none;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  background: #dcecfa;
+  color: #0b1f3a;
+  font-size: 0.98rem;
+  font-weight: 900;
+}
+.news-card .news-card-copy .news-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.3rem 1rem;
+  font-size: 0.98rem;
+}
+.news-card .news-card-copy .news-card-meta .news-card-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #0b1f3a;
+  font-weight: 900;
+}
+.news-card .news-card-copy .news-card-meta .news-card-source {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #52677e;
+  font-weight: 750;
+}
+.news-empty {
+  padding: 1.5rem 1.3rem;
+  border: 1px solid #d9e6f2;
+  border-radius: 1.4rem;
+  background: #fff;
+  box-shadow: 0 14px 34px rgb(7 32 66 / 10%);
+}
+.news-empty p {
+  margin: 0;
+  color: #122b4d;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.news-empty a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.4rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 1rem;
+  background: #0b1f3a;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  /* Sin hueco blanco al final: el fondo llega hasta la barra inferior,
+     que ya reserva su espacio en .public-app-content. */
+  .news-experience {
+    padding-bottom: 0;
+    background: linear-gradient(180deg, #e9f2fa 0, #f4f8fc 22rem, #eef5fb 100%);
+  }
+
+  /* Encabezado premium: foto con velo azul marino, esquinas redondeadas. */
+  .news-experience .news-index-header {
+    min-height: 0;
+    padding: 1.45rem 0 1.7rem;
+    border-bottom: 0;
+    border-radius: 0 0 1.8rem 1.8rem;
+    background:
+      linear-gradient(160deg, rgb(4 30 66 / 94%) 0%, rgb(6 58 110 / 88%) 55%, rgb(11 31 58 / 82%) 100%),
+      url("/images/editorial/onboarding-news.webp") center / cover;
+    box-shadow: 0 18px 38px rgb(3 24 54 / 28%);
+  }
+  .news-experience .news-index-header::after {
+    display: none;
+  }
+  .news-experience .news-index-header > .shell {
+    width: calc(100% - 2.2rem);
+    padding: 0;
+  }
+  .news-experience .news-header-badge {
+    margin: 0 0 0.85rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgb(201 162 39 / 50%);
+    background: rgb(201 162 39 / 16%);
+    color: #e3c766;
+    font-size: 0.96rem;
+    font-weight: 850;
+    line-height: 1.3;
+  }
+  .news-experience .news-index-header h1 {
+    max-width: none;
+    margin: 0;
+    color: #fff;
+    font-family: inherit;
+    font-size: clamp(2.5rem, 11vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+  .news-experience .news-index-header > .shell > p:last-of-type {
+    max-width: 34ch;
+    margin: 0.75rem 0 0;
+    color: rgb(255 255 255 / 94%);
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+
+  /* Filtros grandes y fáciles de tocar: Tout / Chili / Brezil. */
+  .news-experience .news-country-filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.55rem;
+    margin-top: 1.25rem;
+  }
+  .news-experience .news-country-filters a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-width: 0;
+    min-height: 3.65rem;
+    padding: 0.7rem 0.3rem;
+    border: 2px solid rgb(255 255 255 / 45%);
+    border-radius: 1.05rem;
+    background: rgb(255 255 255 / 14%);
+    color: #fff;
+    font-size: 1.14rem;
+    font-weight: 900;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: transform 140ms ease;
+  }
+  .news-experience .news-country-filters a[aria-current="page"],
+  .news-experience .news-country-filters a:nth-child(2)[aria-current="page"],
+  .news-experience .news-country-filters a:nth-child(3)[aria-current="page"] {
+    border-color: var(--gold-500);
+    background: #fff;
+    box-shadow: 0 10px 24px rgb(3 24 54 / 35%);
+    color: #0b1f3a;
+  }
+  .news-experience .news-country-filters a:active {
+    transform: scale(0.97);
+  }
+  .news-experience .news-country-filters a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  /* Lista: una tarjeta por fila, foto arriba, texto grande. */
+  .news-experience .news-index-main {
+    width: calc(100% - 2.2rem);
+    padding: 1.3rem 0 0.15rem;
+  }
+  .news-experience .news-list-head h2 {
+    font-size: 1.55rem;
+  }
+  .news-experience .news-card-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    transform: none;
+  }
+  .news-experience .news-card,
+  .news-experience .news-card-featured {
+    display: block;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #d9e6f2;
+    border-left: 1px solid #d9e6f2;
+    border-radius: 1.55rem;
+    background: #fff;
+    box-shadow: 0 14px 34px rgb(7 32 66 / 12%);
+    color: inherit;
+    transition: transform 140ms ease;
+  }
+  .news-experience .news-card-featured {
+    border: 2px solid #c9a227;
+    box-shadow: 0 20px 44px rgb(7 32 66 / 20%);
+  }
+  .news-experience .news-card:active {
+    transform: scale(0.99);
+  }
+  .news-experience .news-card-image,
+  .news-experience .news-card-featured .news-card-image {
+    position: relative;
+    inset: auto;
+    display: block;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0b1f3a;
+  }
+  .news-experience .news-card-featured .news-card-image {
+    aspect-ratio: 16 / 11;
+  }
+  .news-experience .news-card-featured .news-card-image::after {
+    display: none;
+  }
+  .news-experience .news-card-image img {
+    object-fit: cover;
+  }
+  .news-experience .news-card-country {
+    font-size: 1.02rem;
+  }
+  .news-experience .news-card-copy,
+  .news-experience .news-card-featured .news-card-copy {
+    position: static;
+    display: block;
+    padding: 1.1rem 1.15rem 1.2rem;
+    color: inherit;
+  }
+  .news-experience .news-card h2,
+  .news-experience .news-card-featured h2 {
+    margin: 0.55rem 0 0.5rem;
+    color: #0b1f3a;
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1.24;
+    letter-spacing: -0.01em;
+  }
+  .news-experience .news-card-featured h2 {
+    font-size: 1.78rem;
+    line-height: 1.18;
+  }
+  .news-experience .news-card-copy > p,
+  .news-experience .news-card-featured .news-card-copy > p {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: #40536b;
+    font-size: 1.07rem;
+    line-height: 1.55;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .news-experience .news-read-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.35rem;
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 1.05rem;
+    background: linear-gradient(135deg, #1d4479, #0b1f3a);
+    box-shadow: 0 10px 24px rgb(6 36 88 / 28%);
+    color: #fff;
+    font-size: 1.13rem;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .news-experience .news-card[data-country="Brezil"] .news-read-link {
+    background: linear-gradient(135deg, #1d4479, #0b1f3a);
+    box-shadow: 0 10px 24px rgb(11 31 58 / 28%);
+  }
+  .news-experience .ad-slot {
+    margin-top: 1.15rem;
+  }
+
+  /* Artículo: foto, título grande, texto claro y sin hueco al final. */
+  .news-article {
+    padding-bottom: 0;
+    background: linear-gradient(180deg, #e9f2fa 0, #f4f8fc 20rem, #eef5fb 100%);
+  }
+  .news-article .news-article-hero,
+  .news-article .news-article-hero > .shell {
+    min-height: 24rem;
+  }
+  .news-article .news-article-hero > .shell {
+    width: calc(100% - 2.2rem);
+    padding: 1.1rem 0 1.6rem;
+  }
+  .news-article .news-article-hero > .shell > a {
+    align-self: flex-start;
+    min-height: 3rem;
+    margin-bottom: auto;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    background: rgb(6 36 88 / 72%);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 900;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+  }
+  .news-article .news-article-meta {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .news-article .news-article-meta > span,
+  .news-article .news-article-meta time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.8rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 94%);
+    color: #0b1f3a;
+    font-size: 0.97rem;
+    font-weight: 900;
+  }
+  .news-article .news-article-hero h1 {
+    margin: 0.85rem 0 0.6rem;
+    font-size: 2.05rem;
+    font-weight: 900;
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+  }
+  .news-article .news-article-hero p {
+    color: rgb(255 255 255 / 94%);
+    font-size: 1.09rem;
+    line-height: 1.5;
+  }
+  .news-article .news-article-layout {
+    width: calc(100% - 2.2rem);
+    gap: 1.2rem;
+    padding: 1.35rem 0 0.15rem;
+  }
+  .news-article .news-article-body {
+    gap: 1.4rem;
+  }
+  .news-article .news-article-body section {
+    padding-bottom: 1.3rem;
+  }
+  .news-article .news-article-body h2 {
+    margin: 0 0 0.55rem;
+    color: #0b1f3a;
+    font-size: 1.45rem;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .news-article .news-article-body p,
+  .news-article .news-article-body li {
+    color: #24384f;
+    font-size: 1.13rem;
+    line-height: 1.72;
+  }
+  .news-article .news-article-body aside {
+    padding: 1.15rem 1.2rem;
+    border: 1px solid #c9def2;
+    border-radius: 1.25rem;
+    background: #e3f0fb;
+  }
+  .news-article .news-article-source {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid #d9e6f2;
+    border-radius: 1.1rem;
+    background: #fff;
+    color: #40536b;
+    font-size: 1.03rem;
+    line-height: 1.55;
+  }
+  .news-article .news-article-source a {
+    font-weight: 900;
+    text-underline-offset: 3px;
+  }
+  .news-article .news-article-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .news-article .news-article-actions .button {
+    justify-content: center;
+    min-height: 3.5rem;
+    border-radius: 1.1rem;
+    font-size: 1.09rem;
+    font-weight: 900;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .news-experience .news-card,
+    .news-experience .news-country-filters a {
+      transition: none;
+    }
+  }
+}
+
+/* ===== Nouvèl abierta: botón Retounen + «Li lòt nouvèl» ===== */
+.news-article .news-article-hero > .shell > a.news-article-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3.6rem;
+  margin-bottom: auto;
+  padding: 0.85rem 1.35rem;
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow: 0 12px 28px rgb(3 24 54 / 38%);
+  color: #0b1f3a;
+  font-size: 1.22rem;
+  font-weight: 900;
+  line-height: 1.15;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: transform 140ms ease;
+}
+.news-article .news-article-hero > .shell > a.news-article-back:active {
+  transform: scale(0.97);
+}
+.news-article .news-article-hero > .shell > a.news-article-back:focus-visible {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 3px;
+}
+.news-more {
+  margin-top: 0.7rem;
+}
+.news-more > h2 {
+  margin: 0 0 1rem;
+  color: #0b1f3a;
+  font-size: 1.7rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+.news-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.news-more-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d9e6f2;
+  border-radius: 1.35rem;
+  background: #fff;
+  box-shadow: 0 12px 30px rgb(7 32 66 / 11%);
+  transition: transform 140ms ease;
+}
+.news-more-card:active {
+  transform: scale(0.99);
+}
+.news-more-image {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0b1f3a;
+}
+.news-more-image img {
+  object-fit: cover;
+}
+.news-more-copy {
+  padding: 0.95rem 1.05rem 1.05rem;
+}
+.news-more-copy time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  color: #52677e;
+  font-size: 0.94rem;
+  font-weight: 850;
+}
+.news-more-copy h3 {
+  margin: 0.4rem 0 0.55rem;
+  color: #0b1f3a;
+  font-size: 1.24rem;
+  font-weight: 900;
+  line-height: 1.28;
+}
+.news-more-copy h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+/* Toda la tarjeta se puede tocar para seguir leyendo. */
+.news-more-copy h3 a::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  content: "";
+}
+.news-more-copy h3 a:focus-visible::after {
+  outline: 3px solid #1d4479;
+  outline-offset: 3px;
+}
+.news-more-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #1d4479;
+  font-size: 1.02rem;
+  font-weight: 900;
+}
+.news-more-card[data-country="Brezil"] .news-more-read {
+  color: #1d4479;
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .news-more > h2 {
+    font-size: 1.62rem;
+  }
+  /* Tarjetas compactas foto + título, fáciles de tocar. */
+  .news-article .news-more-grid {
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+  }
+  .news-article .news-more-card {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    min-height: 8.4rem;
+    border-radius: 1.3rem;
+  }
+  .news-article .news-more-image {
+    height: 100%;
+    min-height: 8.4rem;
+    aspect-ratio: auto;
+  }
+  .news-article .news-more-image .news-card-country {
+    bottom: 0.55rem;
+    left: 0.55rem;
+    padding: 0.32rem 0.62rem;
+    font-size: 0.88rem;
+  }
+  .news-article .news-more-copy {
+    display: grid;
+    align-content: center;
+    padding: 0.9rem 1rem;
+  }
+  .news-article .news-more-copy h3 {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 1.19rem;
+    line-height: 1.3;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .news-article .news-more-card,
+    .news-article .news-article-hero > .shell > a.news-article-back {
+      transition: none;
+    }
+  }
+}
+
+/* ===== Tarea E (2026-12-26): encabezado premium de Videyo =====
+   Solo .videos-page: foto existente, título grande, filtros simples.
+   Miniaturas YouTube y navegación inferior quedan intactas. */
+.videos-page .videos-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 1.15rem;
+  border-radius: 1.6rem;
+  background: #0b1f3a;
+  box-shadow: 0 18px 38px rgb(7 32 66 / 24%);
+}
+.videos-page .videos-hero-image {
+  object-fit: cover;
+  object-position: center 38%;
+}
+.videos-page .videos-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(6 36 88 / 22%) 0%,
+    rgb(6 36 88 / 48%) 48%,
+    rgb(6 36 88 / 92%) 100%
+  );
+}
+.videos-page .videos-hero-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  min-height: 20rem;
+  padding: 4.5rem 1.35rem 1.4rem;
+}
+.videos-page .videos-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.8rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 999px;
+  background: rgb(6 36 88 / 58%);
+  color: #e3c766;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+.videos-page .videos-hero h1 {
+  margin: 0 0 0.55rem;
+  color: #fff;
+  font-size: clamp(3rem, 13vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-shadow: 0 3px 20px rgb(0 0 0 / 48%);
+}
+.videos-page .videos-hero-lead {
+  max-width: 34rem;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.3rem, 5.6vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.35;
+  text-shadow: 0 2px 14px rgb(0 0 0 / 55%);
+}
+.videos-page .videos-hero-help {
+  margin: 0.65rem 0 0;
+  color: rgb(255 255 255 / 92%);
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.45;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 55%);
+}
+/* Filtros existentes, grandes y fáciles de tocar: Tout / Brezil / Chili. */
+.videos-page .simple-video-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0 0 1.1rem;
+}
+.videos-page .simple-video-filter {
+  min-height: 3.4rem;
+  padding: 0.7rem 0.5rem;
+  border: 2px solid #c9def2;
+  background: #eef5fc;
+  box-shadow: 0 5px 14px rgb(7 32 66 / 8%);
+  font-size: 1.05rem;
+  touch-action: manipulation;
+  transition:
+    transform 140ms ease,
+    background 140ms ease,
+    color 140ms ease;
+}
+.videos-page .simple-video-filter:active {
+  transform: scale(0.97);
+}
+.videos-page .simple-video-filter:focus-visible {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 2px;
+}
+.videos-page .simple-video-filter[aria-pressed="true"] {
+  border-color: var(--gold-500);
+  box-shadow: 0 8px 20px rgb(7 32 66 / 24%);
+}
+/* La página termina en la nota: sin hueco blanco extra al final.
+   El aire sobre la barra inferior lo sigue reservando .public-app-content. */
+.videos-page {
+  padding-bottom: 0.9rem;
+}
+.videos-page .simple-videos-note {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  /* Foto a todo el ancho en móvil, como la portada y Nouvèl. */
+  .videos-page {
+    padding-top: 0;
+    padding-bottom: 0.9rem;
+  }
+  .videos-page .videos-hero {
+    margin: 0 -1.1rem 1.1rem;
+    border-radius: 0 0 1.6rem 1.6rem;
+  }
+  .videos-page .videos-hero-copy {
+    min-height: 19.5rem;
+    padding: 4rem 1.15rem 1.3rem;
+  }
+  .videos-page .videos-hero-image {
+    object-position: 58% 34%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .videos-page .simple-video-filter {
+      transition: none;
+    }
   }
 }

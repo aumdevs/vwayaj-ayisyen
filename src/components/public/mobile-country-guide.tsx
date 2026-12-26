@@ -88,21 +88,21 @@ export function MobileCountryGuide({ country }: { country: AgencyDestination }) 
         <p className="eyebrow">{destination.overviewTitle}</p>
         <p>{destination.shortIntroduction}</p>
         <p className="mobile-country-note">
-          Enfòmasyon konkrè, etap pa etap: dokiman, travay, kay, sante, biznis, pitit, sekirite,
-          etid, bank ak transpò. Nou pataje enfòmasyon sèlman: nou pa òganize vwayaj epi nou pa ka
-          pwomèt ou yon viza.
+          Men enfòmasyon klè, etap pa etap. Papye, travay, kay, sante, biznis, pitit, sekirite,
+          etid, bank ak transpò. Klike sou yon sijè pou louvri l. Nou bay enfòmasyon sèlman. Nou pa
+          òganize vwayaj. Nou pa ka pwomèt ou viza.
         </p>
         <Link className="mobile-country-route" href={localizedPath("ht", `travel/${country}`)}>
           <Route aria-hidden="true" size={22} />
           <span>
-            <strong>Kijan pou w ale {destination.name}?</strong>
-            <small>Chwazi peyi kote ou ye a, n ap montre w etap legal yo</small>
+            <strong>Kijan pou ou ale {destination.name}?</strong>
+            <small>Klike la. Chwazi peyi kote ou ye a. N ap montre ou etap legal yo.</small>
           </span>
           <ArrowRight aria-hidden="true" size={22} />
         </Link>
       </section>
 
-      <nav className="mobile-country-topics" aria-label="Sijè prensipal yo">
+      <nav className="mobile-country-topics" aria-label="Sijè yo">
         {QUICK_TOPICS.map((topic) => (
           <a
             href={`#${topic.id}`}
@@ -159,7 +159,8 @@ export function MobileCountryGuide({ country }: { country: AgencyDestination }) 
                   rel="noreferrer"
                   target="_blank"
                 >
-                  Sous ofisyèl: {topic.sourceLabel} <ExternalLink aria-hidden="true" size={15} />
+                  Klike la pou wè paj ofisyèl la: {topic.sourceLabel}{" "}
+                  <ExternalLink aria-hidden="true" size={15} />
                 </a>
               </div>
             </details>
@@ -176,7 +177,7 @@ export function MobileCountryGuide({ country }: { country: AgencyDestination }) 
         <MessageCircle aria-hidden="true" size={22} />
         <span>
           <strong>{whatsappLabel(country)}</strong>
-          <small>Louvri WhatsApp</small>
+          <small>Klike la pou louvri WhatsApp</small>
         </span>
         <span aria-hidden="true" className="travel-residence-arrow">
           <ArrowRight size={22} />

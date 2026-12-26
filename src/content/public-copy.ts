@@ -62,73 +62,74 @@ export const publicCopy = {
   ht: {
     navigation: {
       countries: "Peyi yo",
-      about: "Sou nou",
-      faq: "Kesyon",
-      contact: "Kontak",
+      about: "Ki moun nou ye",
+      faq: "Kesyon moun poze",
+      contact: "Kontakte nou",
       search: "Chèche",
-      main: "Navigasyon prensipal",
-      menu: "Louvri meni",
+      main: "Meni prensipal",
+      menu: "Louvri meni a",
       close: "Fèmen"
     },
     home: {
-      kicker: "Enfòmasyon klè pou desizyon serye",
-      title: "Prepare pwojè ou ak yon ekip bò kote w.",
-      body: "Chwazi Chili oswa Brezil epi konprann sa ki posib an 2026 selon peyi kote w ap viv la: kijan pou antre legalman, ki papye pou prepare, travay, etid ak premye etap apre ou rive.",
-      primary: "Chwazi yon peyi",
+      kicker: "An kreyòl senp, etap pa etap",
+      title: "Ou vle ale Brezil oswa Chili? Nou esplike ou wout la.",
+      body: "Klike sou peyi ou vle ale a. W ap wè ki papye ou bezwen. W ap wè kijan pou ou antre legal. W ap wè tou travay, lekòl, kay ak sante.",
+      primary: "Klike la. Chwazi yon peyi.",
       secondary: "Gade tout sous yo",
       sources: "sous ofisyèl",
       countries: "peyi",
       languages: "lang",
-      reviewed: "verifye",
-      destinationsKicker: "De destinasyon · Yon sèl ekip",
-      destinationsTitle: "Kòmanse kote plan ou mennen w.",
+      reviewed: "nou verifye yo",
+      destinationsKicker: "De peyi: Brezil ak Chili",
+      destinationsTitle: "Kòmanse ak peyi ou vle ale a.",
       destinationsBody:
-        "Chak peyi gen yon repons klè sou antre, fanmi, travay, etid, dokiman, pwoteksyon ak risk wout iregilye yo.",
-      explore: "Louvri gid la",
-      methodKicker: "Fè bon etap la an premye",
-      methodTitle: "Repons klè anvan ou depanse lajan.",
+        "Chak gid pale klè. Li pale de papye yo. Li pale de travay ak lekòl. Li pale tou de danje wout ilegal yo.",
+      explore: "Klike la. Louvri gid la.",
+      methodKicker: "Fè premye etap la byen",
+      methodTitle: "Konnen verite a anvan ou peye.",
       methodBody:
-        "Gid la esplike reyalite 2026 la nan lang senp, montre ki etap pou fè epi mennen w nan paj ofisyèl ki konfime chak pwen.",
+        "Nou esplike ou bagay yo an kreyòl senp. Nou montre ou chak etap. Nou ba ou lyen paj ofisyèl yo tou.",
       methodItems: [
         {
-          title: "Verifye si li posib kounye a",
-          body: "Konnen si chemen an ouvè, limite oswa fini anvan ou peye pou yon dosye oswa tikè."
+          title: "Gade si wout la louvri",
+          body: "Anvan ou peye, gade si wout la louvri toujou. Konsa, ou pa pèdi lajan ou."
         },
         {
-          title: "Prepare depi Ayiti",
-          body: "Mete paspò, batistè, dosye penal, kontra, admisyon oswa prèv fanmi yo nan bon lòd la."
+          title: "Prepare papye ou yo",
+          body: "Prepare paspò ou. Prepare batistè ou. Prepare lòt papye yo tou. Mete yo nan bon lòd."
         },
         {
-          title: "Konnen kijan pou viv apre",
-          body: "Jwenn kat idantite, travay, etid, sante ak pwoteksyon san konfonn yon vizit ak rezidans."
+          title: "Konnen lavi a laba",
+          body: "Lè ou rive, ou bezwen kat idantite. Ou bezwen travay, kay ak sante. Yon vizit pa menm bagay ak rezidans."
         }
       ],
-      finalTitle: "Pa kite rimè chwazi wout ou.",
-      finalBody: "Chwazi peyi a, li reyalite 2026 la epi prepare chak etap anvan ou kite Ayiti."
+      finalTitle: "Pa koute rimè. Gade verite a.",
+      finalBody: "Klike sou peyi ou vle ale a. Li gid la dousman. Prepare chak etap anvan ou pati."
     },
     countries: {
-      kicker: "Gid pa peyi",
-      title: "Ki kote ou vle kòmanse?",
-      body: "Eksplore gid Chili ak Brezil pou antre, viv, travay oswa etidye — ak yon repons klè sou sa ki posib an 2026.",
-      cardTags: ["Viza", "Rezidans", "Lavi pratik"]
+      kicker: "Gid pou chak peyi",
+      title: "Ki peyi ou vle ale?",
+      body: "Klike sou Brezil oswa Chili. W ap jwenn gid la an kreyòl senp. Li pale de papye, travay, lekòl ak lavi chak jou.",
+      cardTags: ["Viza", "Rezidans", "Lavi chak jou"]
     },
     country: {
-      kicker: "Gid pratik 2026",
-      introLabel: "Sa pou w konnen an premye",
+      kicker: "Gid senp 2026",
+      introLabel: "Sa ou dwe konnen anvan",
       allCountries: "Tout peyi yo",
-      sourcesLabel: "sous ofisyèl",
-      verifiedLabel: "Lyen verifye"
+      sourcesLabel: "Sous ofisyèl yo",
+      verifiedLabel: "Nou verifye lyen yo"
     },
     footer: {
-      promise: "Gid pratik, lang klè ak sous ofisyèl pou kominote ayisyèn nan.",
-      destinations: "Destinasyon",
-      resources: "Resous",
-      legal: "Legal",
-      privacy: "Konfidansyalite",
-      terms: "Kondisyon",
+      promise: "Nou esplike ou bagay yo an kreyòl senp. Nou itilize sous ofisyèl.",
+      destinations: "Peyi yo",
+      resources: "Èd",
+      legal: "Lalwa",
+      privacy: "Vi prive ou",
+      terms: "Règ sit la",
       cookies: "Cookies",
       top: "Retounen anlè",
-      notice: "Verifye kondisyon aktyèl yo dirèkteman ak otorite ki responsab la."
+      notice:
+        "Anvan ou deside, verifye règ yo ak otorite a. Nou bay enfòmasyon sèlman. Nou pa òganize vwayaj. Nou pa pwomèt viza."
     }
   },
   fr: {
