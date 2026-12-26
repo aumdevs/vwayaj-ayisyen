@@ -34,6 +34,9 @@ export const metadata: Metadata = {
   other: {
     "google-adsense-account": "ca-pub-4293162932553582"
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   icons: {
     icon: [
       { url: "/icons/icon-32.png?v=globe", sizes: "32x32", type: "image/png" },
@@ -87,6 +90,43 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       lang={locale}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": "https://vwayajayisyen.com/#website",
+                  url: "https://vwayajayisyen.com/ht",
+                  name: "Vwayaj Ayisyen",
+                  alternateName: ["Viaje haitiano", "Vwayaj Ayisyen – viaje haitiano"],
+                  inLanguage: "ht",
+                  description:
+                    "Paj enfòmasyon vwayaj pou Ayisyen k ap ale Brezil oswa Chili. Enfòmasyon sèlman: nou pa òganize vwayaj, nou pa pwomèt viza.",
+                  publisher: { "@id": "https://vwayajayisyen.com/#organization" }
+                },
+                {
+                  "@type": "Organization",
+                  "@id": "https://vwayajayisyen.com/#organization",
+                  name: "AUM PRODZ",
+                  alternateName: "AUM PRODZ",
+                  url: "https://aumprodz.com",
+                  founder: { "@id": "https://vwayajayisyen.com/#bendjy" }
+                },
+                {
+                  "@type": "Person",
+                  "@id": "https://vwayajayisyen.com/#bendjy",
+                  name: "Bendjy",
+                  alternateName: "Wood Bendjy",
+                  worksFor: { "@id": "https://vwayajayisyen.com/#organization" }
+                }
+              ]
+            })
+          }}
+          nonce={nonce}
+          type="application/ld+json"
+        />
         <script
           async
           crossOrigin="anonymous"

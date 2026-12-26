@@ -11,7 +11,7 @@ import type { Locale } from "@/types/domain";
 const aboutCopy = {
   ht: {
     title: "Nou esplike chemen an klè, an kreyòl senp.",
-    body: "Vwayaj Ayisyen ede Ayisyen konprann chemen pou Chili ak Brezil. Sa pou prepare. Ki otorite pou kontakte. Kijan pou mande èd lè yon etap pa klè. Nou bay enfòmasyon sèlman. Nou pa òganize vwayaj. Nou pa ka pwomèt ou viza.",
+    body: "Mwen rele Bendjy. Mwen kreye Vwayaj Ayisyen nan AUM PRODZ pou ede Ayisyen konprann chemen pou Chili ak Brezil. Sa pou prepare. Ki otorite pou kontakte. Kijan pou mande èd lè yon etap pa klè. Nou bay enfòmasyon sèlman. Nou pa òganize vwayaj. Nou pa ka pwomèt ou viza.",
     principles: [
       [
         "Paj ofisyèl an premye",

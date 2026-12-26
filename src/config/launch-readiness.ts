@@ -18,6 +18,9 @@ export const PROMOTABLE_CORE_PATHS = [
   "countries/chile",
   "countries/brazil",
   "news",
+  "videos",
+  "travel/brazil",
+  "travel/chile",
   "about",
   "faq",
   "contact"
@@ -39,6 +42,7 @@ const promotablePublicPaths: ReadonlySet<string> = new Set([
 export function isPromotablePublicPath(path: string, locale?: Locale): boolean {
   const normalized = path.replace(/^\/+|\/+$/g, "");
   if (/^news\/[a-z0-9-]+$/.test(normalized)) return !locale || locale === "ht";
+  if (/^travel\/(brazil|chile)\/from\/[a-z-]+$/.test(normalized)) return !locale || locale === "ht";
   if (!promotablePublicPaths.has(normalized)) return false;
   if (locale) return locale === "ht";
   return true;

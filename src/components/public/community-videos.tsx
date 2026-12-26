@@ -69,7 +69,12 @@ export function CommunityVideos() {
               <span className="simple-video-thumb">
                 {thumbnail ? (
                   // Real YouTube thumbnail, shown before the click.
-                  <Image alt="" fill sizes="(max-width: 767px) 100vw, 44rem" src={thumbnail} />
+                  <Image
+                    alt="Videyo pou Ayisyen sou vwayaj Brezil ak Chili"
+                    fill
+                    sizes="(max-width: 767px) 100vw, 44rem"
+                    src={thumbnail}
+                  />
                 ) : null}
                 <span aria-hidden="true" className="simple-video-play">
                   <Play size={26} />

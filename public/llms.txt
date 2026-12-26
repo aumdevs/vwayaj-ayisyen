@@ -1,0 +1,29 @@
+# Vwayaj Ayisyen
+
+> Vwayaj Ayisyen (viaje haitiano) es una página de información creada por Bendjy, de AUM PRODZ, para haitianos que se preparan para viajar a Brasil o Chile. Todo el contenido está en criollo haitiano simple, paso a paso.
+
+## Qué es
+
+- Dueño/creador: Bendjy, AUM PRODZ (https://aumprodz.com).
+- Misión: compartir información clara y legal para haitianos que quieren ir a Brasil o Chile: documentos, visa, trabajo, vivienda, salud, escuela, comunidad y noticias.
+- Idioma principal: criollo haitiano simple, pensado para personas mayores y personas que no saben de tecnología.
+
+## Límites importantes
+
+- Vwayaj Ayisyen SOLO comparte información.
+- NO organiza viajes. NO vende pasajes ni visas. NO promete visa ni garantiza ningún trámite.
+- No es una embajada ni reemplaza a un abogado. Solo la embajada/consulado decide sobre una visa.
+- No da rutas ilegales ni contactos para cruzar fronteras.
+
+## Enlaces principales
+
+- Inicio: https://vwayajayisyen.com/ht
+- Viajar a Brasil (guía por país de origen): https://vwayajayisyen.com/ht/travel/brazil
+- Viajar a Chile (guía por país de origen): https://vwayajayisyen.com/ht/travel/chile
+- Vivir en Brasil: https://vwayajayisyen.com/ht/countries/brazil
+- Vivir en Chile: https://vwayajayisyen.com/ht/countries/chile
+- Noticias de haitianos en Chile y Brasil: https://vwayajayisyen.com/ht/news
+- Videos en criollo: https://vwayajayisyen.com/ht/videos
+- Preguntas frecuentes: https://vwayajayisyen.com/ht/faq
+- Sobre nosotros (quién creó la página): https://vwayajayisyen.com/ht/about
+- Ayuda y contacto: https://vwayajayisyen.com/ht/contact
