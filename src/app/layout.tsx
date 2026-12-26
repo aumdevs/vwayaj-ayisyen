@@ -104,22 +104,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   inLanguage: "ht",
                   description:
                     "Paj enfòmasyon vwayaj pou Ayisyen k ap ale Brezil oswa Chili. Enfòmasyon sèlman: nou pa òganize vwayaj, nou pa pwomèt viza.",
-                  publisher: { "@id": "https://vwayajayisyen.com/#organization" }
-                },
-                {
-                  "@type": "Organization",
-                  "@id": "https://vwayajayisyen.com/#organization",
-                  name: "AUM PRODZ",
-                  alternateName: "AUM PRODZ",
-                  url: "https://aumprodz.com",
-                  founder: { "@id": "https://vwayajayisyen.com/#bendjy" }
+                  publisher: { "@id": "https://vwayajayisyen.com/#bendjy" }
                 },
                 {
                   "@type": "Person",
                   "@id": "https://vwayajayisyen.com/#bendjy",
                   name: "Bendjy",
-                  alternateName: "Wood Bendjy",
-                  worksFor: { "@id": "https://vwayajayisyen.com/#organization" }
+                  alternateName: "Wood Bendjy"
                 }
               ]
             })

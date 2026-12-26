@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     "travel/chile": "Ale Chili | Viajar a Chile siendo haitiano, etap pa etap",
     "countries/brazil": "Viv nan Brezil | Haitianos en Brasil: dokiman, travay, kay",
     "countries/chile": "Viv nan Chili | Haitianos en Chile: dokiman, travay, kay",
-    about: "Ki moun ki kreye Vwayaj Ayisyen | Bendjy, AUM PRODZ",
+    about: "Ki moun ki kreye Vwayaj Ayisyen | Bendjy",
     contact: "Èd ak kontak | Ayuda viaje haitiano",
     faq: "Kesyon moun poze souvan | Preguntas viaje haitiano"
   };
@@ -104,7 +104,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
                       ? "FAQ"
                       : (legalTitle ?? BRAND.name));
   const seoDescriptions: Record<string, string> = {
-    "": "Vwayaj Ayisyen (viaje haitiano) se yon paj Bendjy, AUM PRODZ, kreye pou bay Ayisyen enfòmasyon klè an kreyòl senp pou ale Brezil oswa Chili: dokiman, travay, kay, sante. Enfòmasyon sèlman, nou pa òganize vwayaj, nou pa pwomèt viza.",
+    "": "Vwayaj Ayisyen (viaje haitiano) se yon paj Bendjy, kreye pou bay Ayisyen enfòmasyon klè an kreyòl senp pou ale Brezil oswa Chili: dokiman, travay, kay, sante. Enfòmasyon sèlman, nou pa òganize vwayaj, nou pa pwomèt viza.",
     news: "Nouvèl resan sou Ayisyen nan Chili ak Brezil: imigrasyon, dokiman, travay ak kominote. Noticias de haitianos en Chile y Brasil, an kreyòl senp.",
     videos:
       "Videyo an kreyòl k ap ede Ayisyen konprann vwayaj pou Brezil ak Chili pi byen. Videos para haitianos que viajan a Brasil o Chile.",
@@ -113,7 +113,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     "travel/chile":
       "Gid etap pa etap pou Ayisyen ale Chili legalman: viza, dokiman, konsila, danje eskwo. Viajar a Chile siendo haitiano, información clara en criollo.",
     about:
-      "Vwayaj Ayisyen se yon paj Bendjy kreye, nan AUM PRODZ, pou bay Ayisyen enfòmasyon vwayaj pou Brezil ak Chili sèlman. Nou pa òganize vwayaj, nou pa pwomèt viza."
+      "Vwayaj Ayisyen se yon paj Bendjy kreye pou bay Ayisyen enfòmasyon vwayaj pou Brezil ak Chili sèlman. Nou pa òganize vwayaj, nou pa pwomèt viza."
   };
   const description =
     seoDescriptions[path] ??

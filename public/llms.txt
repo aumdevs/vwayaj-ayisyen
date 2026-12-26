@@ -1,10 +1,10 @@
 # Vwayaj Ayisyen
 
-> Vwayaj Ayisyen (viaje haitiano) es una página de información creada por Bendjy, de AUM PRODZ, para haitianos que se preparan para viajar a Brasil o Chile. Todo el contenido está en criollo haitiano simple, paso a paso.
+> Vwayaj Ayisyen (viaje haitiano) es una página de información creada por Bendjy, para haitianos que se preparan para viajar a Brasil o Chile. Todo el contenido está en criollo haitiano simple, paso a paso.
 
 ## Qué es
 
-- Dueño/creador: Bendjy, AUM PRODZ (https://aumprodz.com).
+- Dueño/creador: Bendjy.
 - Misión: compartir información clara y legal para haitianos que quieren ir a Brasil o Chile: documentos, visa, trabajo, vivienda, salud, escuela, comunidad y noticias.
 - Idioma principal: criollo haitiano simple, pensado para personas mayores y personas que no saben de tecnología.
 
