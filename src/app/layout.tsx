@@ -34,9 +34,11 @@ export const metadata: Metadata = {
   other: {
     "google-adsense-account": "ca-pub-4293162932553582"
   },
-  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
-    : undefined,
+  verification: {
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ??
+      "sAWO51bDAPDxzjGqnhENQgiBXMZ_kB5i4KvgMulrLYc"
+  },
   icons: {
     icon: [
       { url: "/icons/icon-32.png?v=globe", sizes: "32x32", type: "image/png" },
