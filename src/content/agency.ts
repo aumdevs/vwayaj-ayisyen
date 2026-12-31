@@ -156,6 +156,137 @@ export type NewsArticle = {
 
 export const NEWS_ARTICLES: readonly NewsArticle[] = [
   {
+    slug: "chili-kou-siprèm-anile-ekspilsyon-ayisyen-2026",
+    country: "Chili",
+    publishedAt: "2026-12-31",
+    title: "Chili: Kou Siprèm anile ekspilsyon yon Ayisyen yo te lye pa erè ak pwotestasyon",
+    summary: "Nonm lan te gen rezidans definitif. Tribinal la di pa t gen prèv li te nan pwotestasyon yo.",
+    image: "/images/editorial/news-chile-documents.webp",
+    imageAlt: "Yon fanm ayisyèn k ap resevwa konsèy sou rezidans nan Santiago",
+    paragraphs: [
+      "31 desanm 2026, Kou Siprèm Chili konfime yon desizyon an favè yon Ayisyen. Li anile revokasyon rezidans definitif li. Li anile lòd ekspilsyon an tou. Li anile entèdiksyon pou l pa retounen pandan 25 ane a tou.",
+      "Nonm lan antre Chili legalman an 2017. Li jwenn rezidans definitif an 2021. Yo te arete l nan Quilicura nan yon kontwòl idantite. Apre, otorite migrasyon yo te lye l ak pwotestasyon. Tribinal la di pa t gen prèv pou sa.",
+      "Tribinal la mande Sèvis Migrasyon an rele nonm lan. Yo dwe gade sitiyasyon li ankò, ak nouvo enfòmasyon yo. Desizyon sa a se pou ka sa a sèlman. Ou resevwa yon lòd ekspilsyon? Chèche yon avoka touswit. Kenbe tout papye ou yo."
+    ],
+    points: ["Kou Siprèm anile ekspilsyon an.", "Rezidans definitif la pa revoké ankò.", "Sèvis Migrasyon an dwe gade ka a ankò."],
+    sourceName: "Veredictum",
+    sourceUrl: "https://veredictum.cl/corte-suprema-confirma-amparo-y-deja-sin-efecto-expulsion/"
+  },
+  {
+    slug: "chili-nouvo-anbasadè-ayiti-guy-lamothe-2026",
+    country: "Chili",
+    publishedAt: "2026-12-30",
+    title: "Guy Lamothe se nouvo anbasadè Ayiti nan Chili",
+    summary: "Li prezante papye ofisyèl li bay Prezidan Kast 30 desanm nan Santiago.",
+    image: "/images/editorial/news-chile-documents.webp",
+    imageAlt: "Yon fanm ayisyèn k ap resevwa konsèy sou rezidans nan Santiago",
+    paragraphs: [
+      "30 desanm 2026, Guy Lamothe prezante papye ofisyèl li nan Palè La Moneda, Santiago. Prezidan José Antonio Kast resevwa l. Kounye a, li se anbasadè Ayiti nan Chili ofisyèlman.",
+      "Guy Lamothe se ekonomis ak diplomat. Li gen plis pase 30 ane eksperyans. Li te deja anbasadè Ayiti nan Chili ant 2001 ak 2004.",
+      "Anbasad la ka ede ak papye ayisyen, tankou paspò. Men pou rezidans Chili, se Sèvis Migrasyon Chili a ki deside. Toujou verifye enfòmasyon sou paj ofisyèl yo anvan ou ale."
+    ],
+    sourceName: "Diario Estrategia",
+    sourceUrl: "https://www.diarioestrategia.cl/texto-diario/mostrar/6150684/presidente-kast-recibe-cartas-credenciales-nuevos-embajadores-china-costa-rica-guatemala-haiti"
+  },
+  {
+    slug: "brezil-viza-fanmi-ayisyen-pwolonje-2027",
+    country: "Brezil",
+    publishedAt: "2026-12-30",
+    title: "Brezil pwolonje viza reyinyon fanmi pou Ayisyen jiska fen 2027",
+    summary: "Règ la rete jiska 31 desanm 2027. Men li se sèlman pou moun ki te deja gen otorizasyon anvan.",
+    image: "/images/editorial/news-brazil-community.webp",
+    imageAlt: "Yon fanmi ayisyen reyini nan yon katye São Paulo",
+    paragraphs: [
+      "30 desanm 2026, Brezil pibliye yon nouvo règ. Viza elektwonik pou reyinyon fanmi ayisyen rete jiska 31 desanm 2027. Anvan, li te dwe fini 31 desanm 2026.",
+      "Atansyon: sa pa louvri nouvo demann. Li se sèlman pou Ayisyen ann Ayiti ki te deja gen otorizasyon rezidans anvan, dapre ansyen règ 2023 la. Yo dwe fini demann viza a anvan 31 desanm 2027. Apre dat sa a, otorizasyon an p ap valab ankò.",
+      "Fanmi ou nan ka sa a? Pa tann dènye moman. Verifye dosye ou sou paj ofisyèl Ministè Jistis Brezil la. Pa peye yon moun ki pwomèt ou viza pi vit."
+    ],
+    points: ["Nouvo dat limit: 31 desanm 2027.", "Se sèlman pou moun ki te deja gen otorizasyon anvan.", "Pa gen nouvo demann ak règ sa a."],
+    sourceName: "Atlas Público (Diário Oficial da União)",
+    sourceUrl: "https://atlaspublico.com.br/noticias/ministerios-da-justica-e-das-relacoes-exteriores-prorrogam-116181"
+  },
+  {
+    slug: "chili-pinto-kontwòl-travay-27-ayisyen-2026",
+    country: "Chili",
+    publishedAt: "2026-12-29",
+    title: "Chili: otorite yo kontwole yon fèm nan Pinto. Te gen 27 Ayisyen k ap travay la.",
+    summary: "Yo jwenn pwoblèm nan travay la ak nan kondisyon sante yo. Konpayi a resevwa yon pwosè.",
+    image: "/images/editorial/news-chile-work-health.webp",
+    imageAlt: "Pwofesyonèl ayisyen k ap resevwa konsèy sou travay nan Santiago",
+    paragraphs: [
+      "29 desanm 2026, plizyè otorite ale nan yon fèm mirtij nan Pinto, rejyon Ñuble. Te gen Carabineros, PDI, Sèvis Migrasyon, Sante ak Travay. Yo kontwole 73 travayè etranje. Pami yo, te gen 27 Ayisyen ak 46 Bolivyen.",
+      "Yo jwenn pwoblèm nan kondisyon travay ak sante yo. Yo louvri yon pwosè kont konpayi a. Yo rele konpayi a pou pwoblèm travay yo tou.",
+      "Ou travay nan agrikilti nan Chili? Konpayi a dwe ba ou dlo, lonbraj, twalèt ak pwoteksyon. Ou dwe gen kontra travay. Kenbe papye ou yo toujou avèk ou, oswa yon kopi sou telefòn ou."
+    ],
+    sourceName: "Chillán Online / Servicio Nacional de Migraciones",
+    sourceUrl: "https://www.chillanonline.cl/V7/fiscalizacion-migratoria-en-predio-agricola-de-pinto-deriva-en-el-inicio-de-un-sumario-sanitario/"
+  },
+  {
+    slug: "brezil-santa-rosa-asosyasyon-ayisyen-nwèl-2026",
+    country: "Brezil",
+    publishedAt: "2026-12-26",
+    title: "Santa Rosa, Brezil: asosyasyon ayisyèn nan fete 2 ane epi envite tout moun pou Nwèl",
+    summary: "Plis pase 250 Ayisyen ap viv Santa Rosa. Asosyasyon an ede ak papye, travay ak sante.",
+    image: "/images/editorial/news-brazil-contributions.webp",
+    imageAlt: "Moun ayisyen ak brezilyen k ap bati yon pwojè kominotè ansanm",
+    paragraphs: [
+      "Asosyasyon Ayisyen Santa Rosa, nan sid Brezil, fete 2 ane li 20 desanm 2026. Pou 24 desanm, li òganize yon dine Nwèl. Li envite tout moun, kèlkeswa nasyonalite yo. Te gen aktivite ak kado pou timoun yo.",
+      "Plis pase 250 moun orijin ayisyèn ap viv Santa Rosa. Pami yo, gen plis pase 100 timoun. Anviwon 30 Ayisyen deja jwenn nasyonalite brezilyen la.",
+      "Asosyasyon an travay ak inivèsite Unijuí. Yo ede ak dwa travay, sante, papye migrasyon ak nasyonalite. Ou fèk rive nan yon vil Brezil? Chèche asosyasyon ayisyèn nan vil ou a. Yo ka ede ou konprann premye etap yo."
+    ],
+    sourceName: "Le Floridien / Jornal Noroeste",
+    sourceUrl: "https://lefloridien.com/haitian-community-in-southern-brazil-strengthens-bonds-through-christmas-celebration/"
+  },
+  {
+    slug: "brezil-aksidan-br470-twa-ayisyen-mouri-2026",
+    country: "Brezil",
+    publishedAt: "2026-12-23",
+    title: "Brezil: twa Ayisyen mouri nan yon aksidan machin nan Santa Catarina",
+    summary: "Yon manman, pitit fi li ak chofè a mouri 23 desanm sou wout BR-470, nan Rodeio.",
+    image: "/images/editorial/news-brazil-humanitarian.webp",
+    imageAlt: "Moun ayisyen k ap resevwa oryantasyon nan yon sant akèy Brezil",
+    paragraphs: [
+      "23 desanm 2026, nan maten, yon machin frape yon kamyon sou wout BR-470, nan Rodeio, Santa Catarina. Twa moun nan machin nan mouri. Yo tout se Ayisyen.",
+      "Viktim yo se Marie Policia Desilus, 49 ane, pitit fi li Joubelkie Dorlus, 20 ane, ak chofè a Gabiston Vilma, 28 ane. Manman an ak pitit fi a te ap viv Toledo, Paraná. Polis wout la ap ankete sou kòz aksidan an toujou.",
+      "Nou voye kondoleyans bay fanmi yo ak tout kominote ayisyèn nan Brezil. Sou wout, kondwi dousman. Pa depase lòt machin si ou pa wè byen. Mete senti sekirite toujou."
+    ],
+    sourceName: "INFO.COM / Polícia Rodoviária Federal",
+    sourceUrl: "https://info.arrocheono.com.br/as-vesperas-do-natal-acidente-na-br-470-deixa-tres-vitimas-e-provoca-comocao-em-santa-catarina/"
+  },
+  {
+    slug: "chili-tribinal-anile-lòd-papa-ayisyen-pitit-chilyen-2026",
+    country: "Chili",
+    publishedAt: "2026-12-23",
+    title: "Chili: tribinal anile lòd pou yon papa ayisyen kite peyi a",
+    summary: "Papa a gen yon pitit chilyen. Tribinal la mande Sèvis Migrasyon an gade dosye a ankò.",
+    image: "/images/editorial/news-chile-temporary-residence.webp",
+    imageAlt: "Yon fanm ayisyèn k ap prepare dokiman rezidans tanporè anvan vwayaj",
+    paragraphs: [
+      "23 desanm 2026, Kou Apèl Valparaíso anile yon lòd kont yon papa ayisyen. Sèvis Migrasyon an te refize rezidans tanporè li. Li te ba li 30 jou pou kite Chili. Papa a gen yon pitit ki chilyen.",
+      "Tribinal la di rezon refi a te deja regle. Li di Sèvis la pa t panse ak fanmi nonm lan. Li mande yo relouvri dosye a epi bay yon nouvo desizyon. Tribinal la pa bay rezidans la dirèkteman.",
+      "Ou gen pitit nan Chili epi yo refize papye ou? Kenbe prèv fanmi ou, tankou sètifika nesans pitit la. Chèche yon avoka serye anvan dat limit la fini."
+    ],
+    sourceName: "Diario Constitucional",
+    sourceUrl: "https://ernestovera.com/migraciones-orden-abandono-padre-haitiano-chile/"
+  },
+  {
+    slug: "chili-trwa-bebe-paran-ayisyen-chillan-2026",
+    country: "Chili",
+    publishedAt: "2026-12-22",
+    title: "Chillán, Chili: yon manman ayisyèn fè twa bebe an menm tan",
+    summary: "Elian, Kaliyah ak Kailany fèt 14 desanm nan lopital Chillán. Yo tout an sante.",
+    image: "/images/editorial/news-chile-public-health.webp",
+    imageAlt: "Yon fanm ayisyèn k ap resevwa swen sante nan Chili",
+    paragraphs: [
+      "14 desanm 2026, Joline Aurelien fè twa bebe nan Lopital Herminda Martín, nan Chillán. Bebe yo se Elian, Kaliyah ak Kailany. Yo fèt apre 35 semèn gwosès. Lopital la anonse nouvèl la 22 desanm.",
+      "Dokte yo di gwosès twa bebe konsa ra anpil. Plizyè ekip lopital la travay ansanm pou manman an ak bebe yo. Manman an remèsye ekip lopital la pou bon tretman an.",
+      "Ou ansent nan Chili? Ou ka ale nan sant sante piblik yo. Ale nan kontwòl gwosès yo regilyèman. Si ou pa gen papye, mande èd nan sant sante a oswa nan minisipalite a."
+    ],
+    sourceName: "Hospital de Chillán / La Discusión",
+    sourceUrl: "https://www.pulsoangelino.cl/noticia/nacen-trillizos-de-padres-haitianos-en-el-hospital-de-chillan"
+  },
+
+  {
     slug: "brezil-12-mil-viza-reyinifikasyon-fanmi-2026",
     country: "Brezil",
     publishedAt: "2026-12-18",
