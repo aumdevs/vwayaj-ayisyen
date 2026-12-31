@@ -8,6 +8,7 @@ import {
   SUPPORT_EMAIL,
   WHATSAPP_BY_DESTINATION,
   getConsularHelp,
+  getNewsArticle,
   whatsappUrl
 } from "@/content/agency";
 import { DESTINATION_INFO } from "@/content/destination-info";
@@ -48,6 +49,16 @@ describe("agency experience", () => {
       expect(article.image).toContain("/images/editorial/news-");
     }
     expect(new Set(NEWS_ARTICLES.map(({ image }) => image)).size).toBe(10);
+    // Accented slugs break article links (percent-encoded params never
+    // match), so every slug must stay plain ASCII.
+    for (const article of NEWS_ARTICLES) {
+      expect(article.slug).toMatch(/^[a-z0-9-]+$/);
+      expect(getNewsArticle(article.slug)?.slug).toBe(article.slug);
+    }
+    // Old accented/percent-encoded links still resolve.
+    expect(
+      getNewsArticle("chili-kou-sipr%C3%A8m-anile-ekspilsyon-ayisyen-2026")?.slug
+    ).toBe("chili-kou-siprem-anile-ekspilsyon-ayisyen-2026");
   });
 
   it("uses the WhatsApp number of each destination and only the support email", () => {

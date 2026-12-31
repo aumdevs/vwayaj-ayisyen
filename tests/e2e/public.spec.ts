@@ -225,7 +225,7 @@ test("representative public pages pass accessibility checks", async ({ page }) =
   }
 });
 
-test("Android installation starts only after a user action", async ({ browser }, testInfo) => {
+test("no install-app prompt is shown on entry", async ({ browser }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium", "One Android install simulation is sufficient.");
   const context = await browser.newContext({
     hasTouch: true,
@@ -240,23 +240,11 @@ test("Android installation starts only after a user action", async ({ browser },
     window.sessionStorage.setItem("vwayaj-mobile-splash-v1", "shown");
   });
   await page.goto("/ht");
-  await expect(page.locator("html")).toHaveAttribute("data-install-prompt-listener", "ready");
   await page.evaluate(() => {
-    const installEvent = new Event("beforeinstallprompt", { cancelable: true });
-    Object.defineProperties(installEvent, {
-      prompt: {
-        value: async () => {
-          document.documentElement.dataset.nativeInstallPrompt = "requested";
-        }
-      },
-      userChoice: { value: Promise.resolve({ outcome: "accepted", platform: "web" }) }
-    });
-    window.dispatchEvent(installEvent);
+    window.dispatchEvent(new Event("beforeinstallprompt", { cancelable: true }));
   });
-  const prompt = page.getByRole("dialog", { name: "Enstale Vwayaj Ayisyen" });
-  await expect(prompt).toBeVisible({ timeout: 6_000 });
-  await expect(page.locator("html")).not.toHaveAttribute("data-native-install-prompt", "requested");
-  await prompt.getByRole("button", { name: "Enstale aplikasyon an" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-native-install-prompt", "requested");
+  await page.waitForTimeout(1500);
+  await expect(page.getByRole("dialog", { name: "Enstale Vwayaj Ayisyen" })).toHaveCount(0);
+  await expect(page.locator(".install-app-prompt")).toHaveCount(0);
   await context.close();
 });

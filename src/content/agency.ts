@@ -156,7 +156,7 @@ export type NewsArticle = {
 
 export const NEWS_ARTICLES: readonly NewsArticle[] = [
   {
-    slug: "chili-kou-siprèm-anile-ekspilsyon-ayisyen-2026",
+    slug: "chili-kou-siprem-anile-ekspilsyon-ayisyen-2026",
     country: "Chili",
     publishedAt: "2026-12-31",
     title: "Chili: Kou Siprèm anile ekspilsyon yon Ayisyen yo te lye pa erè ak pwotestasyon",
@@ -173,7 +173,7 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     sourceUrl: "https://veredictum.cl/corte-suprema-confirma-amparo-y-deja-sin-efecto-expulsion/"
   },
   {
-    slug: "chili-nouvo-anbasadè-ayiti-guy-lamothe-2026",
+    slug: "chili-nouvo-anbasade-ayiti-guy-lamothe-2026",
     country: "Chili",
     publishedAt: "2026-12-30",
     title: "Guy Lamothe se nouvo anbasadè Ayiti nan Chili",
@@ -206,7 +206,7 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     sourceUrl: "https://atlaspublico.com.br/noticias/ministerios-da-justica-e-das-relacoes-exteriores-prorrogam-116181"
   },
   {
-    slug: "chili-pinto-kontwòl-travay-27-ayisyen-2026",
+    slug: "chili-pinto-kontwol-travay-27-ayisyen-2026",
     country: "Chili",
     publishedAt: "2026-12-29",
     title: "Chili: otorite yo kontwole yon fèm nan Pinto. Te gen 27 Ayisyen k ap travay la.",
@@ -222,7 +222,7 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     sourceUrl: "https://www.chillanonline.cl/V7/fiscalizacion-migratoria-en-predio-agricola-de-pinto-deriva-en-el-inicio-de-un-sumario-sanitario/"
   },
   {
-    slug: "brezil-santa-rosa-asosyasyon-ayisyen-nwèl-2026",
+    slug: "brezil-santa-rosa-asosyasyon-ayisyen-nwel-2026",
     country: "Brezil",
     publishedAt: "2026-12-26",
     title: "Santa Rosa, Brezil: asosyasyon ayisyèn nan fete 2 ane epi envite tout moun pou Nwèl",
@@ -254,7 +254,7 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     sourceUrl: "https://info.arrocheono.com.br/as-vesperas-do-natal-acidente-na-br-470-deixa-tres-vitimas-e-provoca-comocao-em-santa-catarina/"
   },
   {
-    slug: "chili-tribinal-anile-lòd-papa-ayisyen-pitit-chilyen-2026",
+    slug: "chili-tribinal-anile-lod-papa-ayisyen-pitit-chilyen-2026",
     country: "Chili",
     publishedAt: "2026-12-23",
     title: "Chili: tribinal anile lòd pou yon papa ayisyen kite peyi a",
@@ -401,7 +401,7 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     sourceUrl: "https://veredictum.cl/?p=92815"
   },
   {
-    slug: "chili-rapò-kontwolè-timoun-ayisyen-reyinifikasyon",
+    slug: "chili-rapo-kontwole-timoun-ayisyen-reyinifikasyon",
     country: "Chili",
     publishedAt: "2026-06-24",
     title: "Timoun ayisyen nan Chili: rapò final la montre gwo dezòd",
@@ -590,5 +590,17 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
 ] as const;
 
 export function getNewsArticle(slug: string): NewsArticle | undefined {
-  return NEWS_ARTICLES.find((article) => article.slug === slug);
+  // Old links may arrive percent-encoded and/or with accented slugs
+  // (e.g. "sipr%C3%A8m"); fold accents so they still resolve.
+  let decoded = slug;
+  try {
+    decoded = decodeURIComponent(slug);
+  } catch {
+    decoded = slug;
+  }
+  const folded = decoded
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+  return NEWS_ARTICLES.find((article) => article.slug === folded);
 }
