@@ -156,11 +156,57 @@ export type NewsArticle = {
 
 export const NEWS_ARTICLES: readonly NewsArticle[] = [
   {
+    slug: "chili-la-serena-kontwol-migrasyon-31-desanm-2026",
+    country: "Chili",
+    publishedAt: "2026-12-31",
+    title: "Chili: kontwòl migrasyon nan La Serena. Te gen yon Ayisyen pami 49 moun yo kontwole.",
+    summary:
+      "PDI ak Sèvis Migrasyon kontwole magazen nan La Serena. Yo fè 12 denonsyasyon epi yo bay 2 lòd ekspilsyon.",
+    image: "/images/editorial/news-chile-documents.webp",
+    imageAlt: "Yon fanm ayisyèn k ap resevwa konsèy sou rezidans nan Santiago",
+    paragraphs: [
+      "31 desanm 2026, Sèvis Nasyonal Migrasyon Chili anonse yon kontwòl nan La Serena, rejyon Coquimbo. Polis PDI fè kontwòl la nan magazen sou Avenida del Mar ak Avenida Costanera. Yo kontwole 49 moun etranje. Pami yo, te gen yon Ayisyen.",
+      "Yo fè 12 denonsyasyon pou vyolasyon lwa migrasyon an. Yo bay 2 moun etranje lòd ekspilsyon tou. Sous la pa di nasyonalite 2 moun sa yo. Yo pa arete pèsonn nan kontwòl sa a.",
+      "Ou ap viv oswa travay nan Chili? Mache ak papye ou yo, oswa yon kopi sou telefòn ou. Travay sèlman si papye ou ba ou dwa travay. Ou resevwa yon papye otorite yo ba ou? Li dat la byen epi chèche èd legal rapid."
+    ],
+    points: [
+      "Yo kontwole 49 moun etranje nan La Serena.",
+      "Te gen yon Ayisyen pami yo.",
+      "Yo fè 12 denonsyasyon epi yo bay 2 lòd ekspilsyon."
+    ],
+    sourceName: "Servicio Nacional de Migraciones (SERMIG)",
+    sourceUrl:
+      "https://serviciomigraciones.cl/migraciones-y-pdi-fiscalizan-locales-comerciales-en-la-serena-2/"
+  },
+  {
+    slug: "chili-araucania-kontwol-migrasyon-31-desanm-2026",
+    country: "Chili",
+    publishedAt: "2026-12-31",
+    title: "Chili: kontwòl migrasyon nan La Araucanía. Ayisyen te pami moun yo kontwole.",
+    summary:
+      "PDI kontwole 30 moun nan Temuco, Villarrica, Pitrufquén ak Angol. Yo denonse 11 moun pou pwoblèm migrasyon.",
+    image: "/images/editorial/news-chile-work-health.webp",
+    imageAlt: "Pwofesyonèl ayisyen k ap resevwa konsèy sou travay nan Santiago",
+    paragraphs: [
+      "31 desanm 2026, yo anonse yon kontwòl migrasyon PDI te fè mèkredi a nan rejyon La Araucanía. Yo ale nan magazen nan Temuco, Villarrica, Pitrufquén ak Angol. Yo kontwole 30 moun etranje. Ayisyen te pami nasyonalite yo.",
+      "Yo denonse 11 moun pou vyolasyon lwa migrasyon an. Pwoblèm yo jwenn yo se travay san otorizasyon, antre nan peyi a nan wout ki pa otorize, ak moun ki pa respekte kontwòl siyati yo. Yo bay yon Bolivyen ak yon Venezyelyen lòd ekspilsyon. Sous la pa di yo bay Ayisyen lòd ekspilsyon nan kontwòl sa a.",
+      "Ou travay nan Chili? Verifye si papye ou ba ou dwa travay anvan ou kòmanse. Kenbe kontra travay ou ak papye ou yo an sekirite. Si otorite yo kontwole ou, rete kalm epi montre papye ou genyen yo."
+    ],
+    points: [
+      "Yo kontwole 30 moun etranje nan La Araucanía.",
+      "Yo denonse 11 moun pou pwoblèm migrasyon.",
+      "Travay san otorizasyon se youn nan pwoblèm yo jwenn."
+    ],
+    sourceName: "Alerta Noticias Temuco / PDI",
+    sourceUrl: "https://alertanoticiastemuco.cl/pdi-fiscalizacion-migratoria-la-araucania/"
+  },
+  {
     slug: "chili-kou-siprem-anile-ekspilsyon-ayisyen-2026",
     country: "Chili",
     publishedAt: "2026-12-31",
     title: "Chili: Kou Siprèm anile ekspilsyon yon Ayisyen yo te lye pa erè ak pwotestasyon",
-    summary: "Nonm lan te gen rezidans definitif. Tribinal la di pa t gen prèv li te nan pwotestasyon yo.",
+    summary:
+      "Nonm lan te gen rezidans definitif. Tribinal la di pa t gen prèv li te nan pwotestasyon yo.",
     image: "/images/editorial/news-chile-documents.webp",
     imageAlt: "Yon fanm ayisyèn k ap resevwa konsèy sou rezidans nan Santiago",
     paragraphs: [
@@ -168,7 +214,11 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
       "Nonm lan antre Chili legalman an 2017. Li jwenn rezidans definitif an 2021. Yo te arete l nan Quilicura nan yon kontwòl idantite. Apre, otorite migrasyon yo te lye l ak pwotestasyon. Tribinal la di pa t gen prèv pou sa.",
       "Tribinal la mande Sèvis Migrasyon an rele nonm lan. Yo dwe gade sitiyasyon li ankò, ak nouvo enfòmasyon yo. Desizyon sa a se pou ka sa a sèlman. Ou resevwa yon lòd ekspilsyon? Chèche yon avoka touswit. Kenbe tout papye ou yo."
     ],
-    points: ["Kou Siprèm anile ekspilsyon an.", "Rezidans definitif la pa revoké ankò.", "Sèvis Migrasyon an dwe gade ka a ankò."],
+    points: [
+      "Kou Siprèm anile ekspilsyon an.",
+      "Rezidans definitif la pa revoké ankò.",
+      "Sèvis Migrasyon an dwe gade ka a ankò."
+    ],
     sourceName: "Veredictum",
     sourceUrl: "https://veredictum.cl/corte-suprema-confirma-amparo-y-deja-sin-efecto-expulsion/"
   },
@@ -186,14 +236,16 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
       "Anbasad la ka ede ak papye ayisyen, tankou paspò. Men pou rezidans Chili, se Sèvis Migrasyon Chili a ki deside. Toujou verifye enfòmasyon sou paj ofisyèl yo anvan ou ale."
     ],
     sourceName: "Diario Estrategia",
-    sourceUrl: "https://www.diarioestrategia.cl/texto-diario/mostrar/6150684/presidente-kast-recibe-cartas-credenciales-nuevos-embajadores-china-costa-rica-guatemala-haiti"
+    sourceUrl:
+      "https://www.diarioestrategia.cl/texto-diario/mostrar/6150684/presidente-kast-recibe-cartas-credenciales-nuevos-embajadores-china-costa-rica-guatemala-haiti"
   },
   {
     slug: "brezil-viza-fanmi-ayisyen-pwolonje-2027",
     country: "Brezil",
     publishedAt: "2026-12-30",
     title: "Brezil pwolonje viza reyinyon fanmi pou Ayisyen jiska fen 2027",
-    summary: "Règ la rete jiska 31 desanm 2027. Men li se sèlman pou moun ki te deja gen otorizasyon anvan.",
+    summary:
+      "Règ la rete jiska 31 desanm 2027. Men li se sèlman pou moun ki te deja gen otorizasyon anvan.",
     image: "/images/editorial/news-brazil-community.webp",
     imageAlt: "Yon fanmi ayisyen reyini nan yon katye São Paulo",
     paragraphs: [
@@ -201,16 +253,22 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
       "Atansyon: sa pa louvri nouvo demann. Li se sèlman pou Ayisyen ann Ayiti ki te deja gen otorizasyon rezidans anvan, dapre ansyen règ 2023 la. Yo dwe fini demann viza a anvan 31 desanm 2027. Apre dat sa a, otorizasyon an p ap valab ankò.",
       "Fanmi ou nan ka sa a? Pa tann dènye moman. Verifye dosye ou sou paj ofisyèl Ministè Jistis Brezil la. Pa peye yon moun ki pwomèt ou viza pi vit."
     ],
-    points: ["Nouvo dat limit: 31 desanm 2027.", "Se sèlman pou moun ki te deja gen otorizasyon anvan.", "Pa gen nouvo demann ak règ sa a."],
+    points: [
+      "Nouvo dat limit: 31 desanm 2027.",
+      "Se sèlman pou moun ki te deja gen otorizasyon anvan.",
+      "Pa gen nouvo demann ak règ sa a."
+    ],
     sourceName: "Atlas Público (Diário Oficial da União)",
-    sourceUrl: "https://atlaspublico.com.br/noticias/ministerios-da-justica-e-das-relacoes-exteriores-prorrogam-116181"
+    sourceUrl:
+      "https://atlaspublico.com.br/noticias/ministerios-da-justica-e-das-relacoes-exteriores-prorrogam-116181"
   },
   {
     slug: "chili-pinto-kontwol-travay-27-ayisyen-2026",
     country: "Chili",
     publishedAt: "2026-12-29",
     title: "Chili: otorite yo kontwole yon fèm nan Pinto. Te gen 27 Ayisyen k ap travay la.",
-    summary: "Yo jwenn pwoblèm nan travay la ak nan kondisyon sante yo. Konpayi a resevwa yon pwosè.",
+    summary:
+      "Yo jwenn pwoblèm nan travay la ak nan kondisyon sante yo. Konpayi a resevwa yon pwosè.",
     image: "/images/editorial/news-chile-work-health.webp",
     imageAlt: "Pwofesyonèl ayisyen k ap resevwa konsèy sou travay nan Santiago",
     paragraphs: [
@@ -219,14 +277,16 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
       "Ou travay nan agrikilti nan Chili? Konpayi a dwe ba ou dlo, lonbraj, twalèt ak pwoteksyon. Ou dwe gen kontra travay. Kenbe papye ou yo toujou avèk ou, oswa yon kopi sou telefòn ou."
     ],
     sourceName: "Chillán Online / Servicio Nacional de Migraciones",
-    sourceUrl: "https://www.chillanonline.cl/V7/fiscalizacion-migratoria-en-predio-agricola-de-pinto-deriva-en-el-inicio-de-un-sumario-sanitario/"
+    sourceUrl:
+      "https://www.chillanonline.cl/V7/fiscalizacion-migratoria-en-predio-agricola-de-pinto-deriva-en-el-inicio-de-un-sumario-sanitario/"
   },
   {
     slug: "brezil-santa-rosa-asosyasyon-ayisyen-nwel-2026",
     country: "Brezil",
     publishedAt: "2026-12-26",
     title: "Santa Rosa, Brezil: asosyasyon ayisyèn nan fete 2 ane epi envite tout moun pou Nwèl",
-    summary: "Plis pase 250 Ayisyen ap viv Santa Rosa. Asosyasyon an ede ak papye, travay ak sante.",
+    summary:
+      "Plis pase 250 Ayisyen ap viv Santa Rosa. Asosyasyon an ede ak papye, travay ak sante.",
     image: "/images/editorial/news-brazil-contributions.webp",
     imageAlt: "Moun ayisyen ak brezilyen k ap bati yon pwojè kominotè ansanm",
     paragraphs: [
@@ -235,7 +295,8 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
       "Asosyasyon an travay ak inivèsite Unijuí. Yo ede ak dwa travay, sante, papye migrasyon ak nasyonalite. Ou fèk rive nan yon vil Brezil? Chèche asosyasyon ayisyèn nan vil ou a. Yo ka ede ou konprann premye etap yo."
     ],
     sourceName: "Le Floridien / Jornal Noroeste",
-    sourceUrl: "https://lefloridien.com/haitian-community-in-southern-brazil-strengthens-bonds-through-christmas-celebration/"
+    sourceUrl:
+      "https://lefloridien.com/haitian-community-in-southern-brazil-strengthens-bonds-through-christmas-celebration/"
   },
   {
     slug: "brezil-aksidan-br470-twa-ayisyen-mouri-2026",
@@ -251,14 +312,16 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
       "Nou voye kondoleyans bay fanmi yo ak tout kominote ayisyèn nan Brezil. Sou wout, kondwi dousman. Pa depase lòt machin si ou pa wè byen. Mete senti sekirite toujou."
     ],
     sourceName: "INFO.COM / Polícia Rodoviária Federal",
-    sourceUrl: "https://info.arrocheono.com.br/as-vesperas-do-natal-acidente-na-br-470-deixa-tres-vitimas-e-provoca-comocao-em-santa-catarina/"
+    sourceUrl:
+      "https://info.arrocheono.com.br/as-vesperas-do-natal-acidente-na-br-470-deixa-tres-vitimas-e-provoca-comocao-em-santa-catarina/"
   },
   {
     slug: "chili-tribinal-anile-lod-papa-ayisyen-pitit-chilyen-2026",
     country: "Chili",
     publishedAt: "2026-12-23",
     title: "Chili: tribinal anile lòd pou yon papa ayisyen kite peyi a",
-    summary: "Papa a gen yon pitit chilyen. Tribinal la mande Sèvis Migrasyon an gade dosye a ankò.",
+    summary:
+      "Papa a gen yon pitit chilyen. Tribinal la mande Sèvis Migrasyon an gade dosye a ankò.",
     image: "/images/editorial/news-chile-temporary-residence.webp",
     imageAlt: "Yon fanm ayisyèn k ap prepare dokiman rezidans tanporè anvan vwayaj",
     paragraphs: [
@@ -283,7 +346,8 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
       "Ou ansent nan Chili? Ou ka ale nan sant sante piblik yo. Ale nan kontwòl gwosès yo regilyèman. Si ou pa gen papye, mande èd nan sant sante a oswa nan minisipalite a."
     ],
     sourceName: "Hospital de Chillán / La Discusión",
-    sourceUrl: "https://www.pulsoangelino.cl/noticia/nacen-trillizos-de-padres-haitianos-en-el-hospital-de-chillan"
+    sourceUrl:
+      "https://www.pulsoangelino.cl/noticia/nacen-trillizos-de-padres-haitianos-en-el-hospital-de-chillan"
   },
 
   {
