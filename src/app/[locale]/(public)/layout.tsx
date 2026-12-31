@@ -2,7 +2,6 @@ import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { InstallAppPrompt } from "@/components/pwa/install-app-prompt";
 import { GuestAccountReminder } from "@/components/pwa/guest-account-reminder";
 import { MobileEntryGate } from "@/components/pwa/mobile-entry-gate";
 import { MobileBottomNavigation } from "@/components/pwa/mobile-bottom-navigation";
@@ -49,7 +48,6 @@ export default async function PublicLayout({ children, params }: PublicLayoutPro
       </main>
       <SiteFooter locale={locale} />
       <MobileBottomNavigation locale={locale} />
-      <InstallAppPrompt locale={locale} />
       <Suspense fallback={null}>
         <MobileEntryGate accountsReady={accountsReady} />
       </Suspense>

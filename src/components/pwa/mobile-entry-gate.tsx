@@ -8,7 +8,6 @@ import { AccountUnavailableNotice } from "@/components/auth/account-unavailable-
 import { BrandLogo, LogoMark } from "@/components/brand/logo-mark";
 import { FirebaseGoogleButton } from "@/components/auth/firebase-google-button";
 import { APP_EXPERIENCE_MEDIA_QUERY } from "@/components/pwa/app-experience";
-import { INSTALL_PROMPT_EVENT } from "@/components/pwa/install-app-prompt";
 
 const ONBOARDING_KEY = "vwayaj-mobile-onboarding-v1";
 const SPLASH_SESSION_KEY = "vwayaj-mobile-splash-v1";
@@ -54,7 +53,6 @@ export function MobileEntryGate({ accountsReady }: { accountsReady: boolean }) {
   const [slideIndex, setSlideIndex] = useState(0);
 
   useEffect(() => {
-    let installTimer: number | undefined;
     const setupTimer = window.setTimeout(() => {
       const media = window.matchMedia(APP_EXPERIENCE_MEDIA_QUERY);
       const accountReady = searchParams.get("account") === "ready";
@@ -78,10 +76,6 @@ export function MobileEntryGate({ accountsReady }: { accountsReady: boolean }) {
         window.localStorage.setItem(ACCOUNT_STATE_KEY, "member");
         window.history.replaceState({}, "", pathname);
         setPhase("hidden");
-        installTimer = window.setTimeout(
-          () => window.dispatchEvent(new Event(INSTALL_PROMPT_EVENT)),
-          250
-        );
         return;
       }
 
@@ -93,7 +87,6 @@ export function MobileEntryGate({ accountsReady }: { accountsReady: boolean }) {
     }, 0);
     return () => {
       window.clearTimeout(setupTimer);
-      if (installTimer) window.clearTimeout(installTimer);
     };
   }, [pathname, searchParams]);
 
