@@ -24,13 +24,24 @@ export default async function NewsPage({ params, searchParams }: NewsPageProps) 
 
   return (
     <div className="news-experience">
-      <header className="news-index-header">
-        <div className="shell">
+      <header className="news-index-header atelier-masthead news-masthead">
+        <Image
+          alt=""
+          className="atelier-masthead-image"
+          fill
+          priority
+          sizes="100vw"
+          src="/images/editorial/onboarding-news.webp"
+        />
+        <span aria-hidden="true" className="atelier-masthead-shade" />
+        <div className="shell atelier-masthead-copy">
           <p className="news-header-badge">
             <Newspaper aria-hidden="true" size={18} /> Pou Ayisyen nan peyi yo ye anpil la
           </p>
+          <p className="news-masthead-kicker">Jounal Vwayaj Ayisyen</p>
           <h1>Nouvèl enpòtan</h1>
-          <p>
+          <p className="news-masthead-rule" aria-hidden="true" />
+          <p className="page-lede">
             Men sa k ap pase ak Ayisyen nan Chili, Brezil, Meksik, Etazini, Kanada, Frans ak
             Repiblik Dominikèn. Papye, travay, fanmi ak lavi chak jou. Nou esplike tout bagay klè,
             an kreyòl. Klike sou yon nouvèl pou w li l.

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ArrowRight, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import Image from "next/image";
 import { HelpMessageForm } from "@/components/public/help-message-form";
 import { SUPPORT_EMAIL, whatsappLabel, whatsappUrl } from "@/content/agency";
 import { isLocale } from "@/lib/i18n/config";
@@ -118,60 +119,102 @@ export default async function ContactPage({ params }: ContactPageProps) {
 
   return (
     <main className="simple-page simple-contact">
-      <h1>{help.title}</h1>
-      <p className="simple-page-intro">{help.intro}</p>
-
-      <section className="simple-whatsapp-card" aria-label="WhatsApp">
-        <div className="simple-whatsapp-head">
-          <span aria-hidden="true" className="simple-whatsapp-icon">
-            <MessageCircle size={30} />
-          </span>
-          <span>
-            <strong>WhatsApp</strong>
-            <small>Klike sou bouton peyi ou a. Apre, ekri mesaj ou a.</small>
-          </span>
+      <header className="help-masthead">
+        <Image
+          alt="Yon konseye k ap ede yon fanm ayisyèn konprann dokiman vwayaj li"
+          className="help-masthead-image"
+          fill
+          priority
+          sizes="100vw"
+          src="/images/editorial/onboarding-support.webp"
+        />
+        <span aria-hidden="true" className="help-masthead-shade" />
+        <div className="shell help-masthead-copy">
+          <p className="help-hero-kicker">Èd an kreyòl</p>
+          <h1>{help.title}</h1>
+          <p className="simple-page-intro">{help.intro}</p>
         </div>
-        <a
-          className="simple-whatsapp-button simple-whatsapp-brazil"
-          href={whatsappUrl("brazil")}
-          rel="noreferrer"
-          target="_blank"
-        >
-          <span aria-hidden="true">🇧🇷</span> {whatsappLabel("brazil")}
-          <span aria-hidden="true" className="travel-residence-arrow">
-            <ArrowRight size={22} />
-          </span>
-        </a>
-        <a
-          className="simple-whatsapp-button simple-whatsapp-chile"
-          href={whatsappUrl("chile")}
-          rel="noreferrer"
-          target="_blank"
-        >
-          <span aria-hidden="true">🇨🇱</span> {whatsappLabel("chile")}
-          <span aria-hidden="true" className="travel-residence-arrow">
-            <ArrowRight size={22} />
-          </span>
-        </a>
-      </section>
+      </header>
 
-      <div className="simple-contact-cards">
-        <a href={`mailto:${SUPPORT_EMAIL}`}>
+      <div className="help-body">
+        <section className="help-whatsapp-atelier" aria-label="WhatsApp">
+          <div className="help-whatsapp-intro">
+            <span aria-hidden="true" className="simple-whatsapp-icon">
+              <MessageCircle size={30} />
+            </span>
+            <span>
+              <strong>WhatsApp</strong>
+              <small>Klike sou bouton peyi ou a. Apre, ekri mesaj ou a.</small>
+            </span>
+          </div>
+          <div className="help-whatsapp-posters">
+            <a
+              className="simple-whatsapp-button simple-whatsapp-brazil help-whatsapp-poster"
+              href={whatsappUrl("brazil")}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <Image
+                alt=""
+                className="help-whatsapp-poster-image"
+                fill
+                sizes="(max-width: 767px) 100vw, 50vw"
+                src="/images/editorial/country-brazil-rio.png"
+              />
+              <span aria-hidden="true" className="help-whatsapp-poster-shade" />
+              <span className="help-whatsapp-poster-copy">
+                <i aria-hidden="true">🇧🇷</i>
+                <strong>{whatsappLabel("brazil")}</strong>
+                <small>Louvri WhatsApp</small>
+              </span>
+              <span aria-hidden="true" className="travel-residence-arrow">
+                <ArrowRight size={22} />
+              </span>
+            </a>
+            <a
+              className="simple-whatsapp-button simple-whatsapp-chile help-whatsapp-poster"
+              href={whatsappUrl("chile")}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <Image
+                alt=""
+                className="help-whatsapp-poster-image"
+                fill
+                sizes="(max-width: 767px) 100vw, 50vw"
+                src="/images/editorial/country-chile-santiago.png"
+              />
+              <span aria-hidden="true" className="help-whatsapp-poster-shade" />
+              <span className="help-whatsapp-poster-copy">
+                <i aria-hidden="true">🇨🇱</i>
+                <strong>{whatsappLabel("chile")}</strong>
+                <small>Louvri WhatsApp</small>
+              </span>
+              <span aria-hidden="true" className="travel-residence-arrow">
+                <ArrowRight size={22} />
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <div className="simple-contact-cards">
+          <a href={`mailto:${SUPPORT_EMAIL}`}>
+            <strong>
+              <Mail aria-hidden="true" size={20} /> {help.supportTitle}
+            </strong>
+            <span>{SUPPORT_EMAIL}</span>
+          </a>
+        </div>
+
+        <HelpMessageForm labels={help.form} />
+
+        <aside className="simple-warning-card">
           <strong>
-            <Mail aria-hidden="true" size={20} /> {help.supportTitle}
+            <ShieldCheck aria-hidden="true" size={20} /> {help.warning}
           </strong>
-          <span>{SUPPORT_EMAIL}</span>
-        </a>
+          <p>{help.warningBody}</p>
+        </aside>
       </div>
-
-      <HelpMessageForm labels={help.form} />
-
-      <aside className="simple-warning-card">
-        <strong>
-          <ShieldCheck aria-hidden="true" size={20} /> {help.warning}
-        </strong>
-        <p>{help.warningBody}</p>
-      </aside>
     </main>
   );
 }

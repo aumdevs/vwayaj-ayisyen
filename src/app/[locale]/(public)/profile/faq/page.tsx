@@ -15,11 +15,11 @@ export default async function ProfileFaqPage({ params }: { params: Promise<{ loc
       <header>
         <p className="eyebrow">10 repons rapid</p>
         <h1>Kesyon souvan</h1>
-        <p>Peze yon kestyon pou li repons lan.</p>
+        <p>Men kesyon yo ak repons yo. Ou ka fèmen yon repons si ou vle.</p>
       </header>
       <section className="profile-faq-list" aria-label="Kesyon ak repons">
         {PROFILE_FAQ.map(({ answer, question }, index) => (
-          <details key={question}>
+          <details key={question} open>
             <summary>
               <span>{index + 1}</span>
               <strong>{question}</strong>

@@ -390,7 +390,9 @@ function ProfileWhatsapp() {
           rel="noreferrer"
           target="_blank"
         >
-          <MessageCircle aria-hidden="true" size={24} />
+          <span aria-hidden="true">
+            <MessageCircle size={24} />
+          </span>
           <span>
             <strong>{whatsappLabel(destination)}</strong>
             <small>Louvri WhatsApp</small>

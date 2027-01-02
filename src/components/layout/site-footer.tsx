@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { BrandLogo } from "@/components/brand/logo-mark";
+import { LogoMark } from "@/components/brand/logo-mark";
 import { BRAND } from "@/config/brand";
 import { publicCopy } from "@/content/public-copy";
 import { countries } from "@/lib/content/catalog";
@@ -16,13 +16,26 @@ export function SiteFooter({ locale }: SiteFooterProps) {
 
   return (
     <footer className="site-footer premium-footer">
+      <div className="brand-flag-stripe" aria-hidden="true" />
       <div className="shell footer-grid">
         <div className="footer-intro">
           <div className="footer-brand">
-            <BrandLogo />
+            <LogoMark className="brand-mark" />
+            <span className="brand-copy">
+              <span className="brand-name">{BRAND.name}</span>
+              <span className="brand-tagline">Gid vwayaj an kreyòl</span>
+            </span>
           </div>
           <p>{copy.footer.promise}</p>
+          <p className="footer-trust">Enfòmasyon sèlman. Nou pa pwomèt viza.</p>
         </div>
+        <nav aria-label="Seksyon prensipal yo">
+          <strong>Seksyon yo</strong>
+          <Link href={localizedPath(locale)}>Akèy</Link>
+          <Link href={localizedPath(locale, "news")}>Nouvèl</Link>
+          <Link href={localizedPath(locale, "videos")}>Videyo</Link>
+          <Link href={localizedPath(locale, "contact")}>Èd</Link>
+        </nav>
         <nav aria-label={copy.footer.destinations}>
           <strong>{copy.footer.destinations}</strong>
           {countries.map((country) => (

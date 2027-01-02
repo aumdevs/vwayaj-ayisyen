@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { publicCopy } from "@/content/public-copy";
 import { isLocale } from "@/lib/i18n/config";
 import type { Locale } from "@/types/domain";
@@ -171,17 +172,26 @@ export default async function FaqPage({ params }: FaqPageProps) {
         }}
         type="application/ld+json"
       />
-      <section className="page-hero page-hero-faq">
-        <div className="shell page-hero-inner">
+      <header className="atelier-masthead faq-masthead">
+        <Image
+          alt=""
+          className="atelier-masthead-image"
+          fill
+          priority
+          sizes="100vw"
+          src="/images/editorial/onboarding-preparation.webp"
+        />
+        <span aria-hidden="true" className="atelier-masthead-shade" />
+        <div className="shell atelier-masthead-copy">
           <p className="eyebrow">{copy.navigation.faq}</p>
           <h1>{page.title}</h1>
           <p className="page-lede">{page.body}</p>
         </div>
-      </section>
+      </header>
       <section className="section section-white">
         <div className="narrow-shell public-faq-list">
           {page.items.map(([question, answer], index) => (
-            <details key={question}>
+            <details key={question} open>
               <summary>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 {question}

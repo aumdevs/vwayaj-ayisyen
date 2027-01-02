@@ -1,0 +1,4756 @@
+/* Vwayaj Ayisyen — Atelye Karayib
+   Deep indigo masthead, warm paper canvas, hibiscus action, gold rules.
+   Fraunces display + Atkinson Hyperlegible body. Large type for every age. */
+
+:root {
+  --ink-950: #07152e;
+  --ink-900: #0d2144;
+  --ink-800: #1c2d4a;
+  --ink-700: #334864;
+  --ink-600: #4a5d76;
+  --ink-500: #5d6f86;
+  --brand-700: #07152e;
+  --brand-600: #123a7a;
+  --brand-500: #1d4f9a;
+  --brand-100: #e7eef8;
+  --aqua-600: #1a6b52;
+  --aqua-100: #e4f3ec;
+  --gold-600: #8a6420;
+  --gold-500: #c4963a;
+  --gold-100: #f4e6c4;
+  --hibiscus: #b4233a;
+  --hibiscus-dark: #8d1b2d;
+  --palm: #1a6b52;
+  --sand: #f3eadc;
+  --sand-deep: #e7d8c0;
+  --ivory: #fffdf8;
+  --canvas: #f3eadc;
+  --surface: #fffdf8;
+  --surface-soft: #efe4d2;
+  --warm-canvas: #efe4d2;
+  --border: #d8c7ad;
+  --border-strong: #c0ab8c;
+  --danger: #b4233a;
+  --travel-blue: #123a7a;
+  --shell: 1180px;
+  --reading: 740px;
+  --gutter: clamp(1.15rem, 3.4vw, 2.4rem);
+  --header-height: 5.55rem;
+  --section-space: clamp(3.4rem, 7vw, 6.2rem);
+  --radius-control: 0.85rem;
+  --radius-card: 1.15rem;
+  --radius-editorial: 1.55rem;
+  --shadow-sm: 0 12px 30px rgb(7 21 46 / 10%);
+  --shadow-md: 0 24px 54px rgb(7 21 46 / 16%);
+  --shadow-lg: 0 36px 84px rgb(7 21 46 / 22%);
+  --focus: #b4233a;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+html {
+  background: var(--sand);
+}
+
+body {
+  position: relative;
+  background:
+    radial-gradient(circle at 12% -8%, rgb(196 150 58 / 18%), transparent 26rem),
+    radial-gradient(circle at 100% 0, rgb(18 58 122 / 12%), transparent 24rem),
+    linear-gradient(180deg, #f7f0e4, var(--sand) 18rem);
+  color: var(--ink-800);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: var(--paper-grain);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink-950);
+  font-family: var(--font-editorial), "Iowan Old Style", Georgia, serif;
+  font-optical-sizing: auto;
+  font-variation-settings:
+    "SOFT" 38,
+    "WONK" 1,
+    "opsz" 72;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+h1 {
+  font-size: clamp(2.35rem, 6vw, 4.6rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+}
+
+h3 {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+::selection {
+  background: var(--gold-100);
+  color: var(--ink-950);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  background: var(--ivory);
+  color: var(--ink-950);
+}
+
+.eyebrow,
+.news-masthead-kicker,
+.videos-masthead-kicker,
+.help-hero-kicker {
+  color: var(--hibiscus);
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.page-lede,
+.simple-page-intro,
+.simple-home-intro {
+  color: var(--ink-700);
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.brand-flag-stripe {
+  height: 0.42rem;
+  background: linear-gradient(90deg, #00209f 0 50%, #d21034 50% 100%);
+}
+
+/* Buttons and controls */
+.button,
+.help-form-send,
+.header-guide-action {
+  min-height: 3.25rem;
+  padding: 0.85rem 1.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--hibiscus);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgb(180 35 58 / 24%);
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.button:hover,
+.help-form-send:hover,
+.header-guide-action:hover {
+  background: var(--hibiscus-dark);
+  box-shadow: 0 14px 28px rgb(180 35 58 / 30%);
+  transform: translateY(-2px);
+}
+
+.button:active,
+.help-form-send:active,
+.header-guide-action:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.button-secondary,
+.button-quiet,
+.button-light {
+  border: 2px solid var(--ink-950);
+  background: var(--ivory);
+  color: var(--ink-950);
+  box-shadow: none;
+}
+
+.button-secondary:hover,
+.button-quiet:hover,
+.button-light:hover {
+  background: var(--sand-deep);
+  color: var(--ink-950);
+}
+
+.desktop-agency-copy .button-secondary {
+  border-color: var(--ivory);
+  background: rgb(255 253 248 / 12%);
+  color: #fff;
+}
+
+.desktop-agency-copy .button-secondary:hover {
+  background: rgb(255 253 248 / 22%);
+  color: #fff;
+}
+
+.button-large {
+  min-height: 3.6rem;
+  padding-inline: 1.5rem;
+}
+
+/* Header — indigo masthead */
+.site-header {
+  border-bottom: 0;
+  background: rgb(7 21 46 / 96%);
+  color: #fffdf8;
+  backdrop-filter: blur(18px);
+}
+
+.header-inner {
+  min-height: calc(var(--header-height) - 0.42rem);
+  gap: 1.1rem;
+  flex-wrap: nowrap;
+}
+
+.brand-mark {
+  width: 2.8rem;
+  height: 2.8rem;
+  padding: 0.15rem;
+  border-radius: 0.85rem;
+  background: var(--ivory);
+  box-shadow: inset 0 0 0 1px rgb(255 253 248 / 20%);
+}
+
+.brand-copy {
+  display: grid;
+  gap: 0.05rem;
+}
+
+.brand-name {
+  color: #fffdf8;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.28rem;
+}
+
+.brand-tagline {
+  color: var(--gold-100);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.desktop-primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+}
+
+.desktop-primary-nav a,
+.desktop-nav-group > button,
+.header-guide-action,
+.brand-name,
+.brand-tagline {
+  white-space: nowrap;
+}
+
+.desktop-primary-nav a {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  color: #fffdf8;
+  font-size: 0.98rem;
+  font-weight: 700;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.desktop-primary-nav a:hover,
+.desktop-primary-nav a[aria-current="page"] {
+  background: var(--hibiscus);
+  color: #fff;
+}
+
+.desktop-nav {
+  margin-left: 0;
+}
+
+.desktop-nav-group > button {
+  min-height: 3rem;
+  color: rgb(255 253 248 / 86%);
+  font-size: 1rem;
+}
+
+.desktop-nav-group > button:hover,
+.desktop-nav-group > .desktop-nav-current,
+.desktop-nav-group > button[aria-expanded="true"] {
+  color: var(--gold-100);
+}
+
+.desktop-mega-menu {
+  border: 1px solid rgb(255 253 248 / 12%);
+  background: var(--ink-900);
+  color: #fffdf8;
+}
+
+.desktop-mega-menu header,
+.desktop-mega-menu a,
+.desktop-mega-menu a small {
+  color: rgb(255 253 248 / 78%);
+}
+
+.desktop-mega-menu a:hover,
+.desktop-mega-menu a[aria-current="page"] {
+  background: rgb(255 253 248 / 8%);
+  color: #fff;
+}
+
+.desktop-mega-menu a > span:first-child {
+  color: var(--gold-500);
+}
+
+.header-guide-action {
+  background: var(--hibiscus);
+  color: #fff;
+  font-size: 0.98rem;
+  padding-inline: 1.05rem;
+}
+
+.mobile-brand-bar {
+  display: none;
+}
+
+.mobile-drawer {
+  background: var(--ivory);
+  color: var(--ink-950);
+}
+
+.mobile-drawer-nav a {
+  min-height: 3.4rem;
+  color: var(--ink-950);
+  font-size: 1.15rem;
+}
+
+/* Footer */
+.site-footer,
+.premium-footer {
+  padding-top: 2.4rem;
+  background:
+    radial-gradient(circle at 12% 0, rgb(196 150 58 / 16%), transparent 18rem),
+    linear-gradient(180deg, #0d2144, #07152e);
+  color: #f6efe4;
+}
+
+.site-footer a,
+.site-footer p,
+.site-footer span,
+.site-footer strong {
+  color: #f6efe4;
+}
+
+.footer-trust {
+  margin-top: 0.8rem;
+  color: var(--gold-100) !important;
+  font-weight: 700;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-brand .brand-mark {
+  background: var(--ivory);
+}
+
+.footer-brand .brand-name {
+  color: #fffdf8;
+}
+
+.footer-brand .brand-tagline {
+  color: var(--gold-100);
+}
+
+.footer-grid {
+  grid-template-columns: 1.5fr repeat(4, minmax(0, 0.75fr));
+}
+
+.footer-grid nav a {
+  min-height: 2.4rem;
+  font-size: 1.02rem;
+}
+
+/* Home — desktop cinematic hero */
+.desktop-agency-home {
+  padding: 0 0 4.4rem;
+  background: transparent;
+}
+
+.desktop-agency-hero {
+  position: relative;
+  display: grid;
+  min-height: min(78vh, 44rem);
+  overflow: hidden;
+  align-items: end;
+}
+
+.desktop-agency-hero-image {
+  object-fit: cover;
+  object-position: 62% 40%;
+  animation: hero-drift 22s ease-in-out alternate infinite;
+}
+
+.desktop-agency-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(7 21 46 / 88%) 0%, rgb(7 21 46 / 62%) 42%, rgb(7 21 46 / 18%) 100%),
+    linear-gradient(180deg, rgb(7 21 46 / 18%), rgb(7 21 46 / 55%) 100%);
+}
+
+.desktop-agency-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  max-width: 44rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1.05rem;
+  margin: 0 auto 7.2rem 0;
+  padding: 4.4rem 0 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.desktop-agency-copy .eyebrow {
+  color: var(--gold-100);
+}
+
+.desktop-agency-copy h1 {
+  max-width: 12ch;
+  color: #fffdf8;
+  font-size: clamp(3.2rem, 6.4vw, 5.6rem);
+  line-height: 0.98;
+}
+
+.desktop-agency-copy > p {
+  max-width: 36rem;
+  color: rgb(255 253 248 / 90%);
+  font-size: 1.22rem;
+}
+
+.home-start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.desktop-agency-copy .simple-home-note {
+  max-width: 38rem;
+  border: 1px solid rgb(196 150 58 / 45%);
+  background: rgb(7 21 46 / 42%);
+  color: #fffdf8;
+  font-size: 1.05rem;
+}
+
+.desktop-agency-copy .simple-home-seal {
+  width: fit-content;
+  background: rgb(255 253 248 / 14%);
+  color: #fffdf8;
+  box-shadow: inset 0 0 0 1px rgb(255 253 248 / 28%);
+}
+
+.desktop-agency-copy > p.simple-home-seal,
+.desktop-agency-copy > p.simple-home-seal:last-child,
+.desktop-agency-copy .simple-home-seal svg {
+  color: #fffdf8;
+}
+
+.desktop-agency-grid {
+  position: relative;
+  z-index: 2;
+  margin-top: -5.4rem;
+}
+
+.desktop-destination-choices {
+  margin-top: 0;
+}
+
+.desktop-destination-choice {
+  min-height: 24rem;
+  border: 3px solid rgb(255 253 248 / 70%);
+  border-radius: 1.35rem;
+  box-shadow: var(--shadow-lg);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.desktop-destination-choice > img {
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.desktop-destination-choice:hover > img,
+.desktop-destination-choice[aria-pressed="true"] > img {
+  transform: scale(1.06);
+}
+
+.desktop-destination-choice:hover,
+.desktop-destination-choice[aria-pressed="true"] {
+  transform: translateY(-6px);
+  box-shadow: 0 40px 80px rgb(7 21 46 / 28%);
+}
+
+.desktop-residence-panel,
+.desktop-agency-result,
+.help-form-card,
+.simple-whatsapp-card,
+.simple-contact-cards > a,
+.simple-warning-card,
+.travel-selector-panel,
+.legal-document-card,
+.system-state-card,
+.mobile-auth-card,
+.profile-empty-state {
+  border: 1px solid var(--border);
+  background: var(--ivory);
+  box-shadow: var(--shadow-sm);
+}
+
+.home-section-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 1.6rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-editorial);
+  background: var(--ivory);
+  box-shadow: var(--shadow-sm);
+  counter-reset: section-index;
+}
+
+.home-section-cards a {
+  display: grid;
+  gap: 0.3rem;
+  min-height: 8.4rem;
+  padding: 1.25rem 1.2rem 1.3rem;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  box-shadow: none;
+  counter-increment: section-index;
+  transition: background 180ms ease;
+}
+
+.home-section-cards a:last-child {
+  border-right: 0;
+}
+
+.home-section-cards a::before {
+  content: counter(section-index, decimal-leading-zero);
+  color: var(--hibiscus);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.home-section-cards a:hover {
+  background: var(--sand-deep);
+}
+
+.home-section-cards strong {
+  color: var(--ink-950);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.5rem;
+}
+
+.home-section-cards span {
+  color: var(--ink-700);
+  font-size: 1.02rem;
+}
+
+/* News — journal masthead and magazine cards */
+.news-experience {
+  background: transparent;
+}
+
+.news-index-header {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(115deg, rgb(7 21 46 / 92%), rgb(18 58 122 / 72%) 58%, rgb(26 107 82 / 55%)),
+    url("/images/editorial/onboarding-news.webp") 70% center / cover;
+  border-bottom: 0.42rem solid transparent;
+  border-image: linear-gradient(90deg, #00209f 0 50%, #d21034 50% 100%) 1;
+}
+
+.news-index-header h1,
+.news-index-header p,
+.news-header-badge,
+.news-masthead-kicker {
+  color: #fff;
+}
+
+.news-masthead-kicker {
+  margin: 0 0 0.4rem;
+  color: var(--gold-100);
+}
+
+.news-masthead-rule {
+  width: 7.5rem;
+  height: 0.28rem;
+  margin: 1rem 0 0.2rem;
+  background: linear-gradient(90deg, var(--gold-500), transparent);
+}
+
+.news-country-filters a {
+  min-height: 3rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.news-list-head h2 {
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-card,
+.news-card-featured {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--ivory);
+  box-shadow: var(--shadow-sm);
+}
+
+.news-card-image img {
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.news-card:hover .news-card-image img {
+  transform: scale(1.05);
+}
+
+.news-card h2,
+.news-card-featured h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.25;
+}
+
+.news-card-copy > p,
+.news-card-featured .news-card-copy > p {
+  color: var(--ink-700);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.news-read-link,
+.news-more-read {
+  color: var(--hibiscus);
+  font-weight: 700;
+}
+
+.news-article-body {
+  font-size: 1.15rem;
+  line-height: 1.75;
+}
+
+.news-article-back {
+  min-height: 3rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .news-experience .news-card-featured {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    min-height: 26rem;
+  }
+
+  .news-experience .news-card-featured .news-card-image {
+    height: auto;
+    min-height: 26rem;
+  }
+
+  .news-experience .news-card-featured .news-card-copy {
+    display: grid;
+    align-content: start;
+    gap: 0.7rem;
+    padding: 1.7rem 1.8rem 1.8rem;
+  }
+}
+
+/* Videos */
+.videos-page {
+  max-width: none;
+  padding: 0 0 2.4rem;
+}
+
+.videos-page .videos-hero {
+  min-height: 28rem;
+  margin: 0;
+  border-radius: 0;
+}
+
+.videos-page .videos-hero-copy {
+  width: min(var(--shell), calc(100% - var(--gutter) * 2));
+  min-height: 28rem;
+  margin-inline: auto;
+  padding: 6.2rem 0 2.2rem;
+}
+
+.videos-page .simple-video-filters,
+.videos-page .simple-video-list,
+.videos-page .simple-videos-note {
+  width: min(var(--shell), calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+}
+
+.videos-page .simple-video-filter {
+  border: 2px solid var(--border-strong);
+  background: var(--ivory);
+  color: var(--ink-950);
+}
+
+.videos-page .simple-video-filter[aria-pressed="true"] {
+  border-color: var(--ink-950);
+  background: var(--ink-950);
+  color: #fff;
+}
+
+.videos-masthead-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--gold-100);
+}
+
+.simple-video-filter {
+  min-height: 3.1rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.simple-video-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--ivory);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.simple-video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.simple-video-thumb img {
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.simple-video-card:hover .simple-video-thumb img {
+  transform: scale(1.05);
+}
+
+.simple-video-copy strong {
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+/* Help atelier */
+.simple-page,
+.simple-contact,
+.simple-countries,
+.travel-selector-page,
+.mobile-profile-page,
+.profile-support-page {
+  background: transparent;
+}
+
+.simple-page.simple-contact,
+.simple-page.simple-countries {
+  max-width: none;
+}
+
+.simple-contact {
+  width: min(var(--shell), calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+  padding: 2rem 0 3.4rem;
+}
+
+.help-atelier {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+}
+
+.help-hero {
+  display: grid;
+  align-content: end;
+  min-height: 20rem;
+  margin-bottom: 0;
+  padding: 2rem 1.7rem;
+  border-radius: var(--radius-editorial);
+  background:
+    radial-gradient(circle at 90% 10%, rgb(196 150 58 / 22%), transparent 14rem),
+    linear-gradient(145deg, #07152e, #123a7a);
+  color: #fff;
+}
+
+.help-hero h1,
+.help-hero .simple-page-intro,
+.help-hero-kicker {
+  color: #fff;
+}
+
+.help-hero-kicker {
+  color: var(--gold-100);
+}
+
+.help-atelier-photo {
+  position: relative;
+  min-height: 20rem;
+  overflow: hidden;
+  margin: 0;
+  border-radius: var(--radius-editorial);
+  box-shadow: var(--shadow-md);
+}
+
+.help-atelier-photo img {
+  object-fit: cover;
+}
+
+.simple-whatsapp-button,
+.travel-residence-button,
+.simple-country-button {
+  min-height: 4.6rem;
+  border-radius: 1.2rem;
+  font-size: 1.15rem;
+}
+
+.help-form-card label span {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.help-form-card input,
+.help-form-card textarea,
+.agency-country-select select,
+input,
+select,
+textarea {
+  min-height: 3.2rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 0.95rem;
+  background: #fff;
+  color: var(--ink-950);
+  font-size: 1.08rem;
+}
+
+.help-form-card textarea {
+  min-height: 8.5rem;
+}
+
+/* Countries posters */
+.simple-countries,
+.travel-selector-panel {
+  width: min(var(--shell), calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+  padding: 2.2rem 0 3rem;
+}
+
+.countries-masthead {
+  margin-bottom: 1.5rem;
+}
+
+.simple-countries h1,
+.travel-selector-panel h1,
+.simple-page h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+.simple-countries .simple-country-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.simple-countries .simple-country-button {
+  position: relative;
+  display: block;
+  min-height: 22rem;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 1.35rem;
+  box-shadow: var(--shadow-md);
+}
+
+.simple-countries .simple-country-copy {
+  position: absolute;
+  z-index: 1;
+  right: 5.2rem;
+  bottom: 1.25rem;
+  left: 1.35rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  text-align: left;
+}
+
+.simple-countries .simple-country-copy i {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.7rem;
+  background: rgb(255 253 248 / 94%);
+  font-size: 1.45rem;
+  font-style: normal;
+  line-height: 1.1;
+}
+
+.simple-countries .simple-country-copy strong {
+  color: #fffdf8;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(2.3rem, 4vw, 3.1rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-shadow: 0 3px 18px rgb(0 0 0 / 45%);
+}
+
+.simple-countries .simple-country-copy small {
+  color: #fffdf8;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.simple-countries .simple-country-arrow {
+  position: absolute;
+  z-index: 1;
+  right: 1.15rem;
+  bottom: 1.25rem;
+}
+
+.simple-countries .simple-country-bg {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.simple-countries .simple-country-button:hover .simple-country-bg {
+  transform: scale(1.06);
+}
+
+.simple-countries .simple-country-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(7 21 46 / 88%), rgb(7 21 46 / 12%) 62%);
+}
+
+.simple-countries .simple-country-brazil,
+.simple-countries .simple-country-chile {
+  background: var(--ink-950);
+}
+
+.travel-selector-page {
+  padding: 2rem 0 3rem;
+}
+
+.travel-selector-panel {
+  padding: clamp(1.4rem, 3vw, 2.3rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-editorial);
+  background: var(--ivory);
+}
+
+.travel-selector-intro,
+.travel-selector-panel > p {
+  color: var(--ink-700);
+  font-size: 1.12rem;
+}
+
+.travel-residence-grid a.travel-residence-button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  justify-items: stretch;
+  text-align: left;
+}
+
+.travel-residence-grid a.travel-residence-button > span.travel-residence-text {
+  justify-self: start;
+  justify-items: start;
+  width: auto;
+  text-align: left;
+}
+
+.travel-residence-grid a.travel-residence-button > span.travel-residence-arrow {
+  justify-self: end;
+}
+
+.travel-residence-grid a.travel-residence-button,
+.travel-residence-grid a.travel-residence-haiti,
+.travel-residence-grid a.travel-residence-dominican-republic,
+.travel-residence-grid a.travel-residence-mexico,
+.travel-residence-grid a.travel-residence-usa,
+.travel-residence-grid a.travel-residence-chile,
+.travel-residence-grid a.travel-residence-brazil,
+.travel-residence-grid a.travel-residence-other {
+  border: 1px solid var(--border);
+  background: var(--ivory);
+  color: var(--ink-950);
+  box-shadow: none;
+}
+
+.travel-residence-grid a.travel-residence-button strong {
+  color: var(--ink-950);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-weight: 560;
+}
+
+.travel-residence-grid a.travel-residence-button small {
+  color: var(--ink-700);
+}
+
+.travel-residence-grid a.travel-residence-button:hover {
+  border-color: var(--hibiscus);
+  background: var(--sand-deep);
+  transform: translateY(-2px);
+}
+
+.travel-residence-grid a > span.travel-residence-arrow {
+  border: 2px solid var(--gold-500);
+  background: var(--ink-950);
+  color: #fffdf8;
+}
+
+.travel-residence-text {
+  text-align: left;
+}
+
+.country-hero,
+.premium-country-hero,
+.country-index-hero {
+  background: var(--ink-950);
+}
+
+.about-hero,
+.page-hero,
+.page-hero-faq,
+.page-hero-legal {
+  background:
+    radial-gradient(circle at 80% 20%, rgb(196 150 58 / 18%), transparent 18rem),
+    linear-gradient(160deg, #f7f0e4, #efe4d2);
+}
+
+.page-hero-faq .page-hero-inner,
+.page-hero-legal .page-hero-inner {
+  min-height: 0;
+  padding-block: 3.4rem 2.2rem;
+}
+
+.about-hero h1,
+.page-hero h1,
+.page-hero .page-lede,
+.about-hero .page-lede,
+.page-hero-legal .page-lede {
+  color: var(--ink-800);
+}
+
+.page-hero h1,
+.about-hero h1 {
+  color: var(--ink-950);
+}
+
+.page-hero .eyebrow,
+.about-hero .eyebrow {
+  color: var(--hibiscus);
+}
+
+.about-hero img,
+.page-hero img {
+  border-radius: 42% 58% 48% 52% / 46% 42% 58% 54%;
+  box-shadow: var(--shadow-md);
+}
+
+.public-faq-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.public-faq-list details,
+.profile-faq-list details {
+  overflow: hidden;
+  padding: 0;
+}
+
+.public-faq-list summary,
+.profile-faq-list summary {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.15rem 0.2rem;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-weight: 560;
+}
+
+.public-faq-list summary span,
+.profile-faq-list summary span {
+  color: var(--hibiscus);
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.public-faq-list details p,
+.profile-faq-list details p {
+  padding: 0 0.2rem 1.25rem 3.45rem;
+  color: var(--ink-700);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.about-principle-grid article,
+.mobile-country-accordions details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--ivory);
+}
+
+.public-faq-list details,
+.profile-faq-list details {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.public-faq-list summary,
+.profile-faq-list summary,
+.mobile-country-accordions summary {
+  min-height: 3.4rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.mobile-country-topics a,
+.mobile-country-route {
+  min-height: 3.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.section-white {
+  background: transparent;
+}
+
+/* Profile on a wide screen: the page is written for phones, so give it a readable column. */
+@media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
+  .mobile-profile-page {
+    width: min(42rem, calc(100% - 2.4rem));
+    margin: 2.2rem auto 3.2rem;
+    padding: 0;
+  }
+
+  .mobile-profile-guest,
+  .mobile-profile-member {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .mobile-profile-guest-header,
+  .mobile-profile-coming-soon,
+  .mobile-profile-options :is(a, button),
+  .profile-whatsapp-card {
+    display: grid;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--ivory);
+  }
+
+  .mobile-profile-guest-header {
+    grid-template-columns: auto 1fr;
+  }
+
+  .mobile-profile-guest-header h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  .mobile-profile-coming-soon {
+    grid-template-columns: auto 1fr;
+  }
+
+  .mobile-profile-options {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .mobile-profile-options :is(a, button) {
+    grid-template-columns: 2.8rem minmax(0, 1fr) auto;
+    min-height: 4.5rem;
+    width: 100%;
+    color: var(--ink-950);
+    font: inherit;
+    text-align: left;
+  }
+
+  .mobile-profile-options :is(a, button) > div,
+  .mobile-profile-coming-soon > div,
+  .profile-whatsapp-card > div {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .mobile-profile-options strong,
+  .mobile-profile-options small,
+  .profile-whatsapp-card strong,
+  .profile-whatsapp-card small {
+    display: block;
+  }
+
+  .mobile-profile-options :is(a, button) > span,
+  .mobile-profile-guest-header > span,
+  .mobile-profile-coming-soon > span {
+    display: grid;
+    width: 2.8rem;
+    height: 2.8rem;
+    place-items: center;
+    border-radius: 0.85rem;
+    background: var(--sand-deep);
+    color: var(--ink-950);
+  }
+}
+
+/* Profile, auth, system */
+.mobile-auth-page,
+.system-state-page {
+  background:
+    radial-gradient(circle at 10% 0, rgb(196 150 58 / 16%), transparent 20rem), var(--sand);
+}
+
+.mobile-profile-guest-header,
+.mobile-profile-coming-soon,
+.mobile-profile-options a,
+.mobile-profile-options button,
+.profile-whatsapp-card {
+  border: 1px solid var(--border);
+  background: var(--ivory);
+}
+
+.route-loading-card,
+.route-loading-bar {
+  background: linear-gradient(90deg, #efe6d6, #fffdf8, #efe6d6);
+}
+
+.route-transition-shell {
+  animation: brand-rise 280ms ease;
+}
+
+@keyframes brand-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+/* App shell */
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  :root {
+    --header-height: 4.4rem;
+  }
+
+  .site-header {
+    display: none;
+  }
+
+  .mobile-brand-bar {
+    position: sticky;
+    z-index: 120;
+    top: 0;
+    display: flex;
+    min-height: calc(4.4rem + env(safe-area-inset-top));
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: calc(0.55rem + env(safe-area-inset-top)) 1rem 0.55rem;
+    border-bottom: 0;
+    background: rgb(7 21 46 / 96%);
+    color: #fffdf8;
+    backdrop-filter: blur(16px);
+  }
+
+  .mobile-brand-bar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 0.28rem;
+    background: linear-gradient(90deg, #00209f 0 50%, #d21034 50% 100%);
+  }
+
+  .mobile-brand-bar-link {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .mobile-brand-bar-mark {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.12rem;
+    border-radius: 0.75rem;
+    background: #fff;
+  }
+
+  .mobile-brand-bar-link strong,
+  .mobile-brand-bar-link small {
+    display: block;
+  }
+
+  .mobile-brand-bar-link strong {
+    color: #fffdf8;
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.12rem;
+    line-height: 1.15;
+  }
+
+  .mobile-brand-bar-link small {
+    color: var(--gold-100);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .mobile-brand-bar-help {
+    display: inline-flex;
+    min-height: 2.9rem;
+    align-items: center;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: var(--hibiscus);
+    color: #fff;
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .desktop-agency-home {
+    display: none;
+  }
+
+  .simple-home {
+    display: block;
+    background: transparent;
+  }
+
+  .simple-home .simple-home-hero-photo {
+    min-height: 28rem;
+    border-radius: 0 0 1.6rem 1.6rem;
+  }
+
+  .simple-home .simple-home-hero-copy h1,
+  .simple-home-hero h1 {
+    color: #fff;
+    font-size: clamp(2.15rem, 9vw, 2.8rem);
+    line-height: 1.12;
+  }
+
+  .simple-home .simple-home-hero-copy .simple-home-intro,
+  .simple-home-intro {
+    font-size: 1.12rem;
+    line-height: 1.6;
+  }
+
+  .simple-home .simple-country-button {
+    min-height: 13.2rem;
+  }
+
+  .simple-country-button {
+    min-height: 5.6rem;
+  }
+
+  .simple-countries .simple-country-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .simple-countries .simple-country-button {
+    min-height: 16.5rem;
+  }
+
+  .simple-countries .simple-country-copy strong {
+    font-size: clamp(2.4rem, 11vw, 3rem);
+  }
+
+  .help-atelier {
+    grid-template-columns: 1fr;
+  }
+
+  .help-hero,
+  .help-atelier-photo {
+    min-height: 14rem;
+  }
+
+  .videos-page .videos-hero {
+    min-height: 22rem;
+    margin: 0;
+    border-radius: 0 0 1.5rem 1.5rem;
+  }
+
+  .videos-page .videos-hero-copy,
+  .videos-page .simple-video-filters,
+  .videos-page .simple-video-list,
+  .videos-page .simple-videos-note {
+    width: calc(100% - 2.2rem);
+  }
+
+  .videos-page .videos-hero-copy {
+    min-height: 22rem;
+    padding: 4rem 0 1.3rem;
+  }
+
+  .news-experience .news-index-header {
+    background:
+      linear-gradient(160deg, rgb(7 21 46 / 92%), rgb(18 58 122 / 78%)),
+      url("/images/editorial/onboarding-news.webp") center / cover;
+  }
+
+  .news-experience .news-card,
+  .news-experience .news-card-featured {
+    border: 1px solid var(--border);
+    background: var(--ivory);
+  }
+
+  .mobile-profile-page {
+    padding-top: 8.8rem;
+    background:
+      linear-gradient(to bottom, rgb(7 21 46 / 92%), rgb(18 58 122 / 62%) 13rem, #f3eadc 23rem),
+      url("/images/editorial/country-brazil-rio.png") top center / 100% 21rem no-repeat;
+  }
+
+  .mobile-profile-page::before {
+    top: 5.35rem;
+    max-width: 18rem;
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .mobile-country-experience,
+  .simple-page,
+  .videos-page,
+  .news-experience {
+    padding-bottom: 1.6rem;
+  }
+
+  .simple-home .simple-topic,
+  .simple-topic {
+    min-height: 6.4rem;
+    font-size: 1.05rem;
+  }
+
+  .home-section-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .home-section-cards a {
+    min-height: 5.6rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .home-section-cards a:last-child {
+    border-bottom: 0;
+  }
+
+  .news-index-header h1,
+  .videos-page h1,
+  .simple-page h1,
+  .help-hero h1 {
+    font-size: clamp(2.05rem, 8.4vw, 2.7rem);
+  }
+
+  .news-country-filters {
+    gap: 0.55rem;
+  }
+
+  .news-country-filters a {
+    min-height: 3.15rem;
+  }
+
+  .mobile-bottom-navigation {
+    min-height: calc(5.15rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: rgb(255 253 248 / 97%);
+    box-shadow: 0 -14px 34px rgb(7 21 46 / 10%);
+  }
+
+  .mobile-bottom-navigation a {
+    min-height: 4.4rem;
+    color: var(--ink-700);
+  }
+
+  .mobile-bottom-navigation small {
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .mobile-bottom-navigation a[aria-current="page"],
+  .mobile-bottom-navigation a[data-pending="true"] {
+    color: var(--hibiscus);
+  }
+
+  .mobile-bottom-navigation a[aria-current="page"] > span,
+  .mobile-bottom-navigation a[data-pending="true"] > span {
+    background: var(--ink-950);
+    color: #fff;
+  }
+
+  .public-app-content {
+    padding-bottom: calc(5.3rem + env(safe-area-inset-bottom) + 0.8rem);
+  }
+}
+
+@media (max-width: 1100px) {
+  .home-section-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .header-guide-action {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .home-section-cards,
+  .footer-grid,
+  .help-atelier,
+  .simple-countries .simple-country-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .home-section-cards a {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* Second pass: paper editorial surfaces, not white template cards. */
+
+.home-section-cards {
+  overflow: visible;
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.home-section-cards a {
+  min-height: 7.4rem;
+  padding: 1.35rem 1.15rem 1.4rem;
+  border-right: 1px solid var(--border);
+}
+
+.home-section-cards a:hover {
+  background: rgb(231 216 192 / 55%);
+}
+
+.news-index-main {
+  padding-block: 2.2rem 3.4rem;
+}
+
+.news-card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.news-experience .news-card,
+.news-experience .news-card-featured {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.news-experience .news-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.news-experience .news-card-image {
+  overflow: hidden;
+  border-radius: 1.15rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.news-experience .news-card-copy {
+  padding: 1.05rem 0.15rem 1.45rem;
+}
+
+.news-experience .news-card:not(.news-card-featured) {
+  display: grid;
+  grid-template-columns: minmax(11rem, 16.5rem) minmax(0, 1fr);
+  gap: 1.15rem 1.35rem;
+  align-items: start;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-experience .news-card:not(.news-card-featured) .news-card-image {
+  height: 10.4rem;
+}
+
+.news-experience .news-card:not(.news-card-featured) .news-card-copy {
+  padding: 0.15rem 0 0.2rem;
+}
+
+.news-experience .news-card-featured {
+  margin-bottom: 0.6rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.news-experience .news-card h2 a:focus-visible::after {
+  outline-color: var(--hibiscus);
+}
+
+.news-list-head span {
+  border: 1px solid var(--border-strong);
+  background: var(--gold-100);
+  color: var(--ink-950);
+}
+
+.simple-video-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.7rem 1.25rem;
+}
+
+.simple-video-card,
+.simple-video-card:nth-child(even) {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.simple-video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: none;
+}
+
+.simple-video-thumb {
+  overflow: hidden;
+  border: 3px solid rgb(7 21 46 / 88%);
+  border-radius: 1.15rem;
+  box-shadow: var(--shadow-md);
+}
+
+.simple-video-copy {
+  padding: 0.95rem 0.15rem 0.2rem;
+}
+
+.simple-video-copy strong {
+  color: var(--ink-950);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 560;
+}
+
+.simple-video-copy small {
+  color: var(--ink-700);
+}
+
+.help-whatsapp-atelier {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 0.4rem;
+}
+
+.help-whatsapp-intro {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.help-whatsapp-intro strong,
+.help-whatsapp-intro small {
+  display: block;
+}
+
+.help-whatsapp-intro strong {
+  color: var(--ink-950);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 560;
+}
+
+.help-whatsapp-intro small {
+  color: var(--ink-700);
+  font-size: 1.05rem;
+}
+
+.help-whatsapp-posters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.help-whatsapp-poster {
+  position: relative;
+  display: block;
+  min-height: 16.5rem;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 1.35rem;
+  color: #fffdf8;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+}
+
+.help-whatsapp-poster-image {
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.help-whatsapp-poster:hover .help-whatsapp-poster-image {
+  transform: scale(1.06);
+}
+
+.help-whatsapp-poster-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(7 21 46 / 90%), rgb(7 21 46 / 18%) 62%);
+}
+
+.help-whatsapp-poster-copy {
+  position: absolute;
+  z-index: 1;
+  right: 4.8rem;
+  bottom: 1.15rem;
+  left: 1.15rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+}
+
+.help-whatsapp-poster-copy i {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.65rem;
+  background: rgb(255 253 248 / 94%);
+  font-size: 1.3rem;
+  font-style: normal;
+}
+
+.help-whatsapp-poster-copy strong {
+  color: #fffdf8;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  font-weight: 560;
+  line-height: 1.2;
+}
+
+.help-whatsapp-poster-copy small {
+  color: var(--gold-100);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.help-whatsapp-poster .travel-residence-arrow {
+  position: absolute;
+  z-index: 1;
+  right: 1.05rem;
+  bottom: 1.15rem;
+  border: 2px solid var(--gold-500);
+  background: var(--ink-950);
+  color: #fffdf8;
+}
+
+.simple-whatsapp-card,
+.simple-contact-cards > a,
+.help-form-card,
+.simple-warning-card,
+.travel-selector-panel,
+.legal-document-card,
+.mobile-auth-card,
+.travel-step-section,
+.travel-checklist,
+.travel-official-panel,
+.travel-situation,
+.guide-jump-card,
+.guide-pathway-grid > article,
+.official-source-grid > article {
+  box-shadow: none;
+}
+
+.simple-contact-cards > a {
+  display: grid;
+  gap: 0.35rem;
+  min-height: 4.6rem;
+  padding: 1.15rem 0.2rem;
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+}
+
+.simple-contact-cards > a:hover {
+  background: rgb(231 216 192 / 45%);
+}
+
+.help-form-card {
+  margin-top: 1.6rem;
+  padding: 1.5rem 0 0.4rem;
+  border: 0;
+  border-top: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+}
+
+.help-form-card h2 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.simple-warning-card {
+  margin-top: 1.6rem;
+  padding: 1.15rem 1.2rem 1.2rem 1.3rem;
+  border: 0;
+  border-left: 4px solid var(--hibiscus);
+  border-radius: 0;
+  background: rgb(244 230 196 / 55%);
+}
+
+.travel-selector-page {
+  padding: 0 0 3rem;
+}
+
+.travel-selector-masthead {
+  position: relative;
+  display: grid;
+  min-height: 22rem;
+  overflow: hidden;
+  align-items: end;
+}
+
+.travel-selector-masthead-image {
+  object-fit: cover;
+  animation: hero-drift 22s ease-in-out alternate infinite;
+}
+
+.travel-selector-masthead-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(7 21 46 / 88%) 0%, rgb(7 21 46 / 55%) 55%, rgb(7 21 46 / 22%) 100%),
+    linear-gradient(180deg, rgb(7 21 46 / 12%), rgb(7 21 46 / 58%) 100%);
+}
+
+.travel-selector-masthead-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.85rem;
+  padding: 4.4rem 0 2.4rem;
+}
+
+.travel-selector-masthead-copy .eyebrow,
+.travel-selector-masthead-copy h1,
+.travel-selector-masthead-copy .travel-selector-intro {
+  color: #fffdf8;
+}
+
+.travel-selector-masthead-copy .eyebrow {
+  color: var(--gold-100);
+}
+
+.travel-selector-masthead-copy h1 {
+  max-width: 16ch;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+}
+
+.travel-selector-panel {
+  width: min(46rem, calc(100% - var(--gutter) * 2));
+  margin: -1.6rem auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.travel-residence-grid {
+  display: grid;
+  gap: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--border-strong);
+  background: transparent;
+}
+
+.travel-residence-grid a.travel-residence-button,
+.travel-residence-grid a.travel-residence-haiti,
+.travel-residence-grid a.travel-residence-dominican-republic,
+.travel-residence-grid a.travel-residence-mexico,
+.travel-residence-grid a.travel-residence-usa,
+.travel-residence-grid a.travel-residence-chile,
+.travel-residence-grid a.travel-residence-brazil,
+.travel-residence-grid a.travel-residence-other,
+.travel-residence-grid a.travel-residence-button:last-child {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 5.4rem;
+  padding: 0.95rem 0.2rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-950);
+  box-shadow: none;
+}
+
+.travel-residence-index {
+  color: var(--hibiscus);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.travel-residence-grid a.travel-residence-button strong i {
+  font-style: normal;
+}
+
+.travel-residence-grid a.travel-residence-button:hover {
+  background: rgb(231 216 192 / 55%);
+  transform: none;
+}
+
+.travel-selector-seal {
+  margin-top: 1.3rem;
+}
+
+.legal-layout > nav {
+  overflow: visible;
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+}
+
+.legal-layout > nav a {
+  min-height: 3.1rem;
+  padding: 0.9rem 0.15rem;
+  font-size: 1.02rem;
+}
+
+.legal-layout > nav a[aria-current="page"] {
+  background: transparent;
+  color: var(--hibiscus);
+  box-shadow: inset 3px 0 0 var(--hibiscus);
+  padding-left: 0.75rem;
+}
+
+.legal-document-card {
+  overflow: visible;
+  border: 0;
+  border-top: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+}
+
+.legal-document-header,
+.legal-document-sections,
+.legal-contact-panel {
+  padding-inline: 0;
+}
+
+.legal-contact-panel {
+  margin-top: 1.4rem;
+  padding: 1.4rem 1.3rem;
+  border-radius: 1.1rem;
+  background: var(--ink-950);
+  color: #fffdf8;
+}
+
+.mobile-auth-page {
+  padding: 1.4rem var(--gutter) 3rem;
+}
+
+.mobile-auth-card {
+  width: min(38rem, 100%);
+  padding: 1.6rem 0 0.4rem;
+  border: 0;
+  border-top: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+}
+
+.guide-jump-card {
+  margin-top: -3.2rem;
+  border: 0;
+  border-radius: 1.15rem;
+  background: var(--ink-950);
+  color: #fffdf8;
+}
+
+.guide-jump-card > span,
+.guide-jump-card a {
+  color: #fffdf8;
+}
+
+.guide-jump-card a {
+  min-height: 2.8rem;
+  font-size: 0.95rem;
+}
+
+.guide-jump-card a:hover {
+  background: rgb(255 253 248 / 12%);
+  color: var(--gold-100);
+}
+
+.guide-fact-grid,
+.guide-life-grid,
+.official-source-grid {
+  border-color: var(--border-strong);
+  background: transparent;
+  box-shadow: none;
+}
+
+.guide-fact-grid {
+  background: rgb(255 253 248 / 42%);
+}
+
+.guide-pathway-grid > article {
+  min-height: 0;
+  border: 0;
+  border-top: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+}
+
+.guide-pathway-grid > article:nth-child(3n + 1) {
+  background: transparent;
+}
+
+.guide-life-grid article,
+.official-source-grid > article {
+  background: transparent;
+}
+
+.official-source-grid > article:hover {
+  background: rgb(231 216 192 / 45%);
+}
+
+.guide-card-icon,
+.guide-large-icon,
+.official-source-icon {
+  background: var(--gold-100);
+  color: var(--ink-950);
+}
+
+.travel-origin-hero-card,
+.travel-situation,
+.travel-step-section,
+.travel-checklist,
+.travel-official-panel {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.travel-origin-hero-card {
+  padding: 0;
+  color: #fffdf8;
+}
+
+.travel-situation,
+.travel-step-section,
+.travel-checklist,
+.travel-official-panel {
+  padding-inline: 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.travel-step-list > li {
+  padding: 1.05rem 0.15rem;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.travel-warning {
+  border: 0;
+  border-left: 4px solid var(--hibiscus);
+  border-radius: 0;
+  background: rgb(244 230 196 / 55%);
+}
+
+.mobile-profile-guest,
+.mobile-profile-member {
+  display: grid;
+  gap: 0;
+}
+
+.mobile-profile-guest-header,
+.mobile-profile-coming-soon,
+.mobile-profile-options a,
+.mobile-profile-options button,
+.profile-whatsapp-card,
+.mobile-profile-card,
+.mobile-profile-form {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mobile-profile-guest-header,
+.mobile-profile-card {
+  padding: 0.4rem 0 1.2rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.mobile-profile-coming-soon {
+  margin: 1rem 0 0.4rem;
+  padding: 1rem 1.05rem;
+  border-left: 4px solid var(--gold-500);
+  background: rgb(244 230 196 / 62%);
+}
+
+.mobile-profile-options {
+  display: grid;
+  gap: 0;
+  margin-top: 0.4rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.mobile-profile-options a,
+.mobile-profile-options button,
+.profile-whatsapp-card {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 4.7rem;
+  padding: 0.9rem 0.15rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-950);
+  text-align: left;
+}
+
+.mobile-profile-options a:hover,
+.profile-whatsapp-card:hover {
+  background: rgb(231 216 192 / 50%);
+}
+
+.profile-whatsapp-card {
+  margin-top: 0.2rem;
+}
+
+@media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
+  .mobile-profile-page {
+    width: min(46rem, calc(100% - 2.4rem));
+  }
+
+  .mobile-profile-guest-header,
+  .mobile-profile-coming-soon,
+  .mobile-profile-options :is(a, button),
+  .profile-whatsapp-card {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .mobile-profile-coming-soon {
+    border-left: 4px solid var(--gold-500);
+    background: rgb(244 230 196 / 62%);
+  }
+
+  .mobile-profile-options :is(a, button) {
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .news-experience .news-card:not(.news-card-featured) {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .news-experience .news-card:not(.news-card-featured) .news-card-image {
+    height: 12.5rem;
+  }
+
+  .simple-video-list,
+  .help-whatsapp-posters {
+    grid-template-columns: 1fr;
+  }
+
+  .travel-selector-masthead {
+    min-height: 18.5rem;
+  }
+
+  .travel-selector-masthead-copy {
+    padding: 3.2rem 0 2rem;
+  }
+
+  .travel-selector-panel {
+    width: calc(100% - 2.2rem);
+    margin-top: -1.1rem;
+  }
+
+  .simple-home .simple-topic {
+    border: 0;
+    border-top: 3px solid var(--gold-500);
+    border-radius: 0.2rem 0.2rem 1rem 1rem;
+    background: rgb(255 253 248 / 55%);
+    box-shadow: none;
+  }
+
+  .simple-home .simple-topic > span,
+  .simple-home .simple-topic:nth-child(2) > span,
+  .simple-home .simple-topic:nth-child(3) > span,
+  .simple-home .simple-topic:nth-child(4) > span {
+    background: var(--ink-950);
+    color: var(--gold-100);
+  }
+
+  .mobile-country-accordions details {
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .mobile-profile-page {
+    padding-top: 7.4rem;
+    background:
+      linear-gradient(to bottom, rgb(7 21 46 / 94%), rgb(13 33 68 / 72%) 11rem, #f3eadc 18rem),
+      url("/images/editorial/country-brazil-rio.png") top center / 100% 16rem no-repeat;
+  }
+
+  .mobile-profile-guest-header,
+  .mobile-profile-card,
+  .mobile-profile-coming-soon,
+  .mobile-profile-options a,
+  .mobile-profile-options button,
+  .profile-whatsapp-card {
+    background: transparent;
+  }
+
+  .mobile-profile-coming-soon {
+    background: rgb(244 230 196 / 72%);
+  }
+}
+
+/* Third pass: remaining white/gray template surfaces become paper atelier. */
+
+.simple-home-seal {
+  width: fit-content;
+  padding: 0.2rem 0 0.2rem 0.85rem;
+  border-radius: 0;
+  border-left: 3px solid var(--gold-500);
+  background: transparent;
+  color: var(--ink-950);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+.simple-home-hero-copy .simple-home-seal,
+.desktop-agency-copy .simple-home-seal {
+  color: #fffdf8;
+}
+
+.help-masthead,
+.countries-masthead-photo {
+  position: relative;
+  display: grid;
+  min-height: 24rem;
+  overflow: hidden;
+  align-items: end;
+}
+
+.help-masthead-image,
+.countries-masthead-image {
+  object-fit: cover;
+  animation: hero-drift 22s ease-in-out alternate infinite;
+}
+
+.help-masthead-shade,
+.countries-masthead-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(7 21 46 / 88%) 0%, rgb(7 21 46 / 52%) 58%, rgb(7 21 46 / 22%) 100%),
+    linear-gradient(180deg, rgb(7 21 46 / 16%), rgb(7 21 46 / 62%) 100%);
+}
+
+.help-masthead-copy,
+.countries-masthead-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.8rem;
+  padding: 4.6rem 0 2.5rem;
+}
+
+.help-masthead-copy h1,
+.help-masthead-copy .simple-page-intro,
+.countries-masthead-copy h1,
+.countries-masthead-copy .simple-page-intro,
+.countries-masthead-copy .eyebrow {
+  color: #fffdf8;
+}
+
+.help-masthead-copy .help-hero-kicker,
+.countries-masthead-copy .eyebrow {
+  color: var(--gold-100);
+}
+
+.help-masthead-copy h1,
+.countries-masthead-copy h1 {
+  max-width: 14ch;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+}
+
+.help-masthead-copy .simple-page-intro,
+.countries-masthead-copy .simple-page-intro {
+  max-width: 38rem;
+  color: rgb(255 253 248 / 90%);
+}
+
+.simple-page.simple-contact,
+.simple-page.simple-countries {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 3.2rem;
+}
+
+.help-body,
+.countries-body {
+  width: min(var(--shell), calc(100% - var(--gutter) * 2));
+  margin: 0 auto;
+  padding: 2.1rem 0 0.4rem;
+}
+
+.simple-countries .simple-country-buttons {
+  margin-top: 0.2rem;
+}
+
+.help-form-card input,
+.help-form-card textarea,
+.agency-country-select select,
+input,
+select,
+textarea {
+  border: 2px solid var(--ink-800);
+  border-radius: 0.7rem;
+  background: var(--ivory);
+  box-shadow: inset 0 -3px 0 rgb(196 150 58 / 35%);
+}
+
+.help-form-card input:focus,
+.help-form-card textarea:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--hibiscus);
+  outline: 3px solid rgb(180 35 58 / 28%);
+  outline-offset: 2px;
+}
+
+.legal-language-notice {
+  padding: 1.05rem 1.1rem 1.1rem 1.2rem;
+  border: 0;
+  border-left: 4px solid var(--gold-500);
+  border-radius: 0;
+  background: rgb(244 230 196 / 55%);
+}
+
+.legal-document-header {
+  background: transparent;
+}
+
+.account-unavailable-notice {
+  border: 0;
+  border-left: 4px solid var(--gold-500);
+  border-radius: 0;
+  background: rgb(244 230 196 / 62%);
+}
+
+.account-unavailable-notice > svg {
+  background: var(--ink-950);
+  color: var(--gold-100);
+}
+
+.mobile-auth-page {
+  background:
+    linear-gradient(180deg, rgb(7 21 46 / 18%), transparent 16rem),
+    radial-gradient(circle at 12% -8%, rgb(196 150 58 / 18%), transparent 26rem),
+    linear-gradient(180deg, #f7f0e4, var(--sand) 18rem);
+}
+
+.mobile-auth-card > nav a {
+  display: inline-flex;
+  min-height: 3.2rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.2rem;
+  border: 2px solid var(--ink-950);
+  border-radius: 999px;
+  color: var(--ink-950);
+  font-size: 1.05rem;
+}
+
+.travel-origin-page {
+  background: transparent;
+}
+
+.travel-origin-layout {
+  padding-block: 2.2rem 3.2rem;
+}
+
+.travel-origin-layout h2 {
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.desktop-primary-nav a:hover,
+.desktop-primary-nav a[aria-current="page"] {
+  background: transparent;
+  color: var(--gold-100);
+  box-shadow: inset 0 -3px 0 var(--gold-500);
+}
+
+.header-guide-action {
+  border-radius: 999px;
+}
+
+.travel-residence-arrow,
+.simple-country-arrow,
+.help-whatsapp-poster .travel-residence-arrow {
+  transition: transform 180ms ease;
+}
+
+.travel-residence-button:hover .travel-residence-arrow,
+.simple-country-button:hover .simple-country-arrow,
+.help-whatsapp-poster:hover .travel-residence-arrow {
+  transform: translateX(4px);
+}
+
+.simple-country-button,
+.help-whatsapp-poster,
+.desktop-destination-choice {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.simple-country-button:hover,
+.help-whatsapp-poster:hover {
+  transform: translateY(-4px);
+}
+
+.public-faq-list details[open] summary {
+  color: var(--hibiscus);
+}
+
+.public-faq-list summary,
+.profile-faq-list summary {
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.public-faq-list summary:hover,
+.profile-faq-list summary:hover {
+  color: var(--hibiscus);
+}
+
+.site-footer .footer-grid nav strong {
+  color: var(--gold-100);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .simple-home,
+  .simple-home .simple-home-body,
+  .travel-origin-page,
+  .mobile-country-experience,
+  .news-experience,
+  .videos-page {
+    background: transparent;
+  }
+
+  .simple-home .simple-home-body {
+    gap: 1.8rem;
+    margin-top: 0;
+    padding: 1.45rem 1.1rem 0.3rem;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .simple-home .simple-home-hero-photo {
+    border-bottom: 0.42rem solid transparent;
+    border-image: linear-gradient(90deg, #00209f 0 50%, #d21034 50% 100%) 1;
+  }
+
+  .simple-home .simple-home-hero-copy .home-start-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1rem;
+  }
+
+  .simple-home .simple-home-hero-copy .button-secondary {
+    border-color: var(--ivory);
+    background: rgb(255 253 248 / 12%);
+    color: #fff;
+  }
+
+  .simple-home .simple-topic-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .simple-home .simple-topic {
+    display: grid;
+    grid-template-columns: 3.1rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 0.9rem;
+    align-items: center;
+    min-height: 5.3rem;
+    padding: 0.95rem 0.15rem;
+    border: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .simple-home .simple-topic > span,
+  .simple-home .simple-topic:nth-child(2) > span,
+  .simple-home .simple-topic:nth-child(3) > span,
+  .simple-home .simple-topic:nth-child(4) > span {
+    grid-row: 1 / span 2;
+    width: 3.1rem;
+    height: 3.1rem;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--ink-950);
+    color: var(--gold-100);
+  }
+
+  .simple-home .simple-topic strong {
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 560;
+  }
+
+  .simple-home .simple-home-note {
+    border: 0;
+    border-left: 4px solid var(--gold-500);
+    border-radius: 0;
+    background: rgb(244 230 196 / 55%);
+    box-shadow: none;
+  }
+
+  .news-experience .news-card,
+  .news-experience .news-card-featured {
+    display: grid;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .news-experience .news-card-featured {
+    display: block;
+  }
+
+  .news-experience .news-card h2,
+  .news-experience .news-card-featured h2 {
+    font-family: var(--font-editorial), Georgia, serif;
+    font-weight: 560;
+  }
+
+  .travel-origin-page {
+    padding-bottom: 1.6rem;
+  }
+
+  .travel-origin-hero,
+  .travel-origin-hero > .shell {
+    min-height: 22rem;
+    background: var(--ink-950);
+  }
+
+  .travel-origin-hero > img,
+  .travel-origin-hero > span {
+    display: block;
+  }
+
+  .travel-origin-hero > span {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgb(7 21 46 / 28%), rgb(7 21 46 / 78%) 100%),
+      linear-gradient(90deg, rgb(7 21 46 / 62%), rgb(7 21 46 / 18%) 70%);
+  }
+
+  .travel-origin-hero .shell {
+    padding: 3.4rem 1.1rem 1.6rem;
+  }
+
+  .travel-origin-hero h1,
+  .travel-origin-hero p {
+    color: #fffdf8;
+  }
+
+  .travel-origin-hero-card {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .travel-checklist,
+  .travel-official-panel,
+  .travel-step-list > li {
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .mobile-country-experience {
+    padding-bottom: 1.6rem;
+  }
+
+  .mobile-country-accordions {
+    gap: 0;
+    padding: 1.1rem 1.1rem 0;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .mobile-country-accordions details,
+  .mobile-country-experience-brazil .mobile-country-accordions details {
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .help-masthead,
+  .countries-masthead-photo,
+  .atelier-masthead {
+    min-height: 20rem;
+  }
+
+  .help-masthead-copy,
+  .countries-masthead-copy,
+  .atelier-masthead-copy {
+    padding: 3.2rem 0 1.8rem;
+  }
+
+  .help-body,
+  .countries-body {
+    width: calc(100% - 2.2rem);
+  }
+
+  .videos-page .videos-hero {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .mobile-country-introduction {
+    background: transparent;
+  }
+
+  .mobile-country-accordions summary > span,
+  .mobile-country-experience-brazil .mobile-country-accordions summary > span {
+    border-radius: 50%;
+    background: var(--ink-950);
+    color: var(--gold-100);
+  }
+
+  .mobile-country-route {
+    border-radius: 0;
+    border-left: 4px solid var(--gold-500);
+    background: var(--ink-950);
+    box-shadow: none;
+  }
+
+  .mobile-country-topics a {
+    border-radius: 0.35rem;
+    background: var(--ink-950);
+    color: #fffdf8;
+  }
+
+  .mobile-profile-options a > svg,
+  .mobile-profile-options button > svg {
+    background: var(--ink-950);
+    color: var(--gold-100);
+  }
+
+  .travel-origin-hero-card {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Fourth pass: remaining template surfaces become the paper atelier. */
+
+.atelier-masthead,
+.help-masthead,
+.countries-masthead-photo {
+  position: relative;
+}
+
+.atelier-masthead {
+  display: grid;
+  min-height: 24rem;
+  overflow: hidden;
+  align-items: end;
+}
+
+.atelier-masthead-image {
+  object-fit: cover;
+  animation: hero-drift 22s ease-in-out alternate infinite;
+}
+
+.atelier-masthead-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(7 21 46 / 88%) 0%, rgb(7 21 46 / 52%) 58%, rgb(7 21 46 / 22%) 100%),
+    linear-gradient(180deg, rgb(7 21 46 / 16%), rgb(7 21 46 / 62%) 100%);
+}
+
+.atelier-masthead-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.8rem;
+  padding: 4.6rem 0 2.5rem;
+}
+
+.atelier-masthead-copy h1,
+.atelier-masthead-copy .page-lede {
+  color: #fffdf8;
+}
+
+.atelier-masthead-copy .eyebrow {
+  color: var(--gold-100);
+}
+
+.atelier-masthead-copy h1 {
+  max-width: 16ch;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+}
+
+.atelier-masthead-copy .page-lede {
+  max-width: 38rem;
+  color: rgb(255 253 248 / 90%);
+}
+
+.atelier-masthead-copy .button {
+  width: fit-content;
+  margin-top: 0.4rem;
+}
+
+.atelier-masthead::after,
+.help-masthead::after,
+.countries-masthead-photo::after,
+.videos-page .videos-hero::after,
+.travel-selector-masthead::after,
+.news-masthead::after,
+.travel-origin-hero::after,
+.news-article .news-article-hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 0.28rem;
+  background: linear-gradient(90deg, #00209f 0 50%, #d21034 50% 100%);
+}
+
+.home-section-cards {
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.home-section-cards a:hover {
+  background: rgb(231 216 192 / 42%);
+}
+
+.about-principle-grid {
+  overflow: visible;
+  gap: 1.4rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.about-principle-grid article,
+.about-principle-grid article:last-child {
+  min-height: 0;
+  padding: 1.3rem 0.2rem 1.4rem;
+  border: 0;
+  border-top: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+}
+
+.about-principle-grid svg {
+  margin-bottom: 1rem;
+  color: var(--hibiscus);
+}
+
+.guide-fact-grid {
+  overflow: visible;
+  border: 0;
+  border-top: 3px solid var(--gold-500);
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.guide-fact-grid dt {
+  color: var(--hibiscus);
+}
+
+.guide-fact-grid dd {
+  font-size: 1.45rem;
+}
+
+.travel-origin-hero-card {
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.news-article .news-article-hero > .shell > a.news-article-back {
+  min-height: 3.2rem;
+  padding: 0.35rem 0 0.45rem;
+  border: 0;
+  border-bottom: 2px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fffdf8;
+}
+
+.news-article .news-article-hero > .shell > a.news-article-back:hover {
+  color: var(--gold-100);
+}
+
+.videos-page .videos-hero {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.travel-residence-grid a.travel-residence-button {
+  transition:
+    background 180ms ease,
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+.public-faq-list details[open] {
+  background: rgb(244 230 196 / 28%);
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .atelier-masthead {
+    min-height: 20rem;
+  }
+
+  .atelier-masthead-copy {
+    padding: 3.2rem 0 1.8rem;
+  }
+
+  .about-principle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sixth pass: remaining template leftovers become the paper atelier. */
+
+.news-masthead {
+  min-height: 28rem;
+}
+
+.news-masthead .atelier-masthead-copy {
+  max-width: none;
+  padding-bottom: 2.2rem;
+}
+
+.news-masthead h1,
+.news-experience .news-index-header h1,
+.news-experience .news-masthead h1 {
+  max-width: 14ch;
+  color: #fffdf8;
+  font-family: var(--font-editorial), "Iowan Old Style", Georgia, serif;
+  font-size: clamp(2.6rem, 6.4vw, 4.8rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.news-masthead .page-lede,
+.news-masthead .news-masthead-kicker,
+.news-experience .news-index-header .page-lede {
+  color: rgb(255 253 248 / 90%);
+}
+
+.news-experience .news-header-badge,
+.news-header-badge {
+  width: fit-content;
+  padding: 0.2rem 0 0.2rem 0.85rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--gold-100);
+  box-shadow: none;
+}
+
+.news-country-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.15rem;
+  margin-top: 0.4rem;
+}
+
+.news-country-filters a {
+  min-height: 3.15rem;
+  padding: 0.55rem 0.85rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #fffdf8;
+  font-size: 1.02rem;
+  font-weight: 700;
+  box-shadow: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.news-country-filters a:hover,
+.news-country-filters a[aria-current="page"] {
+  border-bottom-color: var(--gold-500);
+  background: rgb(255 253 248 / 8%);
+  color: var(--gold-100);
+}
+
+.news-experience .news-card-image {
+  border-radius: 0.2rem;
+  box-shadow: none;
+}
+
+.news-experience .news-card-image::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0.22rem;
+  background: linear-gradient(90deg, #00209f 0 50%, #d21034 50% 100%);
+}
+
+.simple-video-filter,
+.videos-page .simple-video-filter {
+  min-height: 3.2rem;
+  border: 0;
+  border-bottom: 2px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-950);
+  box-shadow: none;
+}
+
+.simple-video-filter[aria-pressed="true"],
+.videos-page .simple-video-filter[aria-pressed="true"] {
+  border-bottom-color: var(--hibiscus);
+  background: transparent;
+  color: var(--hibiscus);
+}
+
+.simple-video-thumb {
+  border-radius: 0.2rem;
+}
+
+.travel-origin-hero {
+  position: relative;
+}
+
+.travel-origin-hero h1,
+.travel-origin-page .travel-origin-hero h1 {
+  color: #fffdf8;
+  font-family: var(--font-editorial), "Iowan Old Style", Georgia, serif;
+  font-size: clamp(2.3rem, 5.6vw, 4.4rem);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.travel-origin-hero p,
+.travel-origin-simple-intro {
+  display: block;
+  color: rgb(255 253 248 / 90%);
+}
+
+.travel-situation h2,
+.travel-step-section h2,
+.travel-checklist h2,
+.travel-official-panel h2,
+.travel-topics h2 {
+  padding-top: 0.35rem;
+}
+
+.travel-step-list > li > span {
+  color: var(--hibiscus);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 560;
+}
+
+.travel-checklist li,
+.travel-sources a {
+  transition: background 160ms ease;
+}
+
+.guide-verdict {
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.2rem;
+  box-shadow: none;
+}
+
+.guide-jump-card {
+  border-radius: 0.2rem;
+}
+
+.mobile-profile-options :is(a, button) > span,
+.mobile-profile-coming-soon > span,
+.mobile-profile-guest-header > span,
+.profile-whatsapp-card > span:first-child {
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink-950);
+  color: var(--gold-100);
+}
+
+.profile-whatsapp-card > span:last-child {
+  display: grid;
+  width: auto;
+  height: auto;
+  gap: 0.15rem;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.news-article .news-article-meta > span,
+.news-article .news-article-meta time {
+  padding: 0.2rem 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fffdf8;
+  box-shadow: none;
+}
+
+.news-article .news-article-hero > .shell > a.news-article-back {
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.help-form-card input,
+.help-form-card textarea {
+  background: var(--ivory);
+}
+
+.news-index-main,
+.help-body,
+.countries-body,
+.travel-origin-layout,
+.about-principle-grid,
+.public-faq-list,
+.simple-video-list,
+.news-card-grid {
+  animation: atelier-rise 700ms ease both;
+}
+
+@keyframes atelier-rise {
+  from {
+    transform: translateY(12px);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+.news-card,
+.simple-video-card,
+.travel-residence-button,
+.simple-country-button,
+.help-whatsapp-poster,
+.home-section-cards a,
+.mobile-profile-options a,
+.public-faq-list summary {
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .simple-home .simple-home-hero-photo,
+  .videos-page .videos-hero,
+  .news-experience .news-index-header,
+  .news-masthead,
+  .travel-origin-hero,
+  .news-article .news-article-hero {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .news-experience .news-index-header,
+  .news-masthead {
+    min-height: 24rem;
+    padding: 0;
+    background: none;
+  }
+
+  .news-experience .news-index-header h1,
+  .news-masthead h1 {
+    font-family: var(--font-editorial), "Iowan Old Style", Georgia, serif;
+    font-size: clamp(2.2rem, 10vw, 2.9rem);
+    font-weight: 560;
+  }
+
+  .news-experience .news-country-filters {
+    display: flex;
+    grid-template-columns: none;
+  }
+
+  .news-experience .news-country-filters a {
+    min-width: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #fffdf8;
+  }
+
+  .news-experience .news-country-filters a[aria-current="page"] {
+    border-bottom-color: var(--gold-500);
+    background: rgb(255 253 248 / 10%);
+    color: var(--gold-100);
+  }
+
+  .travel-origin-hero,
+  .travel-origin-hero > .shell {
+    min-height: 22rem;
+    background: transparent;
+  }
+
+  .travel-origin-hero h1 {
+    font-family: var(--font-editorial), "Iowan Old Style", Georgia, serif;
+    font-size: clamp(2rem, 8.6vw, 2.55rem);
+    font-weight: 560;
+  }
+
+  .travel-origin-hero p {
+    display: block;
+  }
+
+  .news-article .news-article-meta > span,
+  .news-article .news-article-meta time {
+    background: transparent;
+    color: #fffdf8;
+  }
+
+  .simple-home .simple-topic {
+    border-radius: 0;
+  }
+}
+
+/* Eighth pass: remaining pills, boxed logos, and template chips become the atelier. */
+
+.desktop-primary-nav a {
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+}
+
+.desktop-primary-nav a:hover,
+.desktop-primary-nav a[aria-current="page"] {
+  border-bottom-color: var(--gold-500);
+  background: transparent;
+  color: var(--gold-100);
+}
+
+.button,
+.help-form-send,
+.header-guide-action,
+.country-hero-action {
+  border-radius: 0.45rem;
+}
+
+.news-list-head span,
+.news-experience .news-list-head span {
+  padding: 0.2rem 0 0.2rem 0.8rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-950);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.country-quick-facts span,
+.premium-country-hero .country-quick-facts span {
+  min-height: 2.6rem;
+  padding: 0.35rem 0 0.35rem 0.8rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: #fffdf8;
+  font-size: 1.02rem;
+  font-weight: 700;
+  backdrop-filter: none;
+}
+
+.guide-jump-card {
+  width: min(var(--shell), calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink-950);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.guide-jump-card a {
+  min-height: 3.1rem;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: #fffdf8;
+  font-size: 1.02rem;
+}
+
+.guide-jump-card a:hover {
+  border-bottom-color: var(--gold-500);
+  background: transparent;
+  color: var(--gold-100);
+}
+
+.guide-verdict .guide-status,
+.guide-status {
+  width: fit-content;
+  padding: 0.2rem 0 0.2rem 0.8rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--gold-100);
+  font-size: 1.02rem;
+}
+
+.desktop-destination-choice,
+.simple-countries .simple-country-button,
+.help-whatsapp-poster,
+.simple-country-button {
+  overflow: hidden;
+  border-radius: 0.25rem;
+  box-shadow: none;
+}
+
+.desktop-destination-choice {
+  border: 0;
+}
+
+.desktop-destination-choice::after,
+.simple-country-button::after,
+.help-whatsapp-poster::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 0.28rem;
+  background: linear-gradient(90deg, #00209f 0 50%, #d21034 50% 100%);
+}
+
+.help-form-card input,
+.help-form-card textarea,
+.agency-country-select select,
+input,
+select,
+textarea {
+  border-radius: 0.35rem;
+  background: var(--ivory);
+}
+
+.help-form-card input:focus,
+.help-form-card textarea:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold-500);
+  outline: 3px solid var(--hibiscus);
+  outline-offset: 2px;
+}
+
+.profile-whatsapp-card {
+  color: var(--ink-950);
+}
+
+.profile-whatsapp-card small {
+  color: var(--ink-700);
+}
+
+.country-hero,
+.premium-country-hero {
+  position: relative;
+}
+
+.country-hero::after,
+.premium-country-hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 0.28rem;
+  background: linear-gradient(90deg, #00209f 0 50%, #d21034 50% 100%);
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .mobile-country-facts span {
+    min-height: 2.4rem;
+    padding: 0.3rem 0 0.3rem 0.7rem;
+    border: 0;
+    border-left: 3px solid var(--gold-500);
+    border-radius: 0;
+    background: transparent;
+    color: #fffdf8;
+    font-size: 1rem;
+    font-weight: 700;
+    backdrop-filter: none;
+  }
+
+  .mobile-country-topics {
+    gap: 0;
+    padding: 0.4rem 1.1rem 0;
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .mobile-country-topics a,
+  .mobile-country-experience .mobile-country-topics a {
+    min-height: 3.3rem;
+    padding: 0.7rem 0.2rem;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-950);
+    font-size: 1.02rem;
+  }
+
+  .mobile-country-topics a:hover,
+  .mobile-country-topics a:focus-visible {
+    border-bottom-color: var(--hibiscus);
+    color: var(--hibiscus);
+  }
+
+  .profile-whatsapp-card {
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink-950);
+  }
+
+  .profile-whatsapp-card small {
+    color: var(--ink-700);
+  }
+}
+
+/* Tenth pass: remaining mobile pills, white chips, and circular FABs become the atelier. */
+
+.country-hero-route {
+  display: none;
+}
+
+.simple-home-kicker,
+.videos-page .videos-hero-kicker,
+.news-experience .news-header-badge,
+.news-header-badge {
+  width: fit-content;
+  padding: 0.2rem 0 0.2rem 0.8rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--gold-100);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.simple-home .simple-country-button,
+.simple-countries .simple-country-button,
+.simple-country-button {
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.simple-home .simple-country-copy i,
+.simple-countries .simple-country-copy i {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.35rem;
+}
+
+.simple-home .simple-country-copy strong,
+.simple-countries .simple-country-copy strong {
+  font-family: var(--font-editorial), "Iowan Old Style", Georgia, serif;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+.simple-home .simple-country-copy small,
+.simple-countries .simple-country-copy small {
+  display: block;
+  width: fit-content;
+  margin-top: 0.55rem;
+  padding: 0.15rem 0 0.15rem 0.75rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: #fffdf8;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: none;
+}
+
+.simple-home .simple-country-arrow,
+.simple-countries .simple-country-arrow,
+.simple-country-arrow,
+.help-whatsapp-poster .travel-residence-arrow,
+.simple-whatsapp-button .travel-residence-arrow {
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 0;
+  border-bottom: 2px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--gold-100);
+  box-shadow: none;
+}
+
+.travel-residence-grid a > span.travel-residence-arrow {
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 0;
+  border-bottom: 2px solid var(--hibiscus);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-950);
+  box-shadow: none;
+}
+
+.news-card-country,
+.news-card-latest,
+.news-experience .news-card-country,
+.news-article .news-more-image .news-card-country {
+  padding: 0.2rem 0 0.2rem 0.7rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: rgb(7 21 46 / 72%);
+  color: #fffdf8;
+  box-shadow: none;
+}
+
+.news-card-latest {
+  color: var(--gold-100);
+}
+
+.travel-route-badges {
+  gap: 0.7rem;
+  color: var(--gold-100);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.travel-route-badges span:first-child,
+.travel-route-badges strong {
+  padding: 0.15rem 0 0.15rem 0.75rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: #fffdf8;
+}
+
+.travel-route-badges strong {
+  color: var(--gold-100);
+}
+
+.simple-video-thumb {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.simple-video-play {
+  border-radius: 0.2rem;
+  background: rgb(7 21 46 / 82%);
+  color: var(--gold-100);
+}
+
+.simple-video-kicker,
+.simple-video-thumb .simple-video-kicker {
+  padding: 0.15rem 0 0.15rem 0.65rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: rgb(7 21 46 / 72%);
+  color: var(--gold-100);
+}
+
+.simple-home .simple-topic > span,
+.simple-home .simple-topic:nth-child(2) > span,
+.simple-home .simple-topic:nth-child(3) > span,
+.simple-home .simple-topic:nth-child(4) > span {
+  border-radius: 0.2rem;
+}
+
+.mobile-brand-bar-help {
+  min-height: 3.15rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.35rem;
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .simple-home .simple-home-hero-photo {
+    border-radius: 0;
+  }
+
+  .simple-home .simple-country-button {
+    min-height: 14.4rem;
+    border-radius: 0;
+  }
+
+  .simple-home .simple-country-copy {
+    right: 4.2rem;
+    bottom: 1.35rem;
+    left: 1.15rem;
+  }
+
+  .simple-home .simple-country-arrow {
+    right: 0.85rem;
+    bottom: 1.2rem;
+  }
+
+  .simple-countries .simple-country-button {
+    min-height: 17rem;
+    border-radius: 0;
+  }
+
+  .mobile-brand-bar-help {
+    min-height: 3.15rem;
+    border-radius: 0.35rem;
+  }
+
+  .news-experience .news-card-country,
+  .news-card-country,
+  .news-card-latest {
+    background: rgb(7 21 46 / 78%);
+    color: #fffdf8;
+  }
+
+  .travel-route-badges span:first-child,
+  .travel-route-badges strong {
+    padding: 0.15rem 0 0.15rem 0.65rem;
+  }
+}
+
+/* Eleventh pass: remaining template chrome, hidden country titles, and circular badges. */
+
+.simple-countries .simple-country-chile .simple-country-arrow,
+.simple-home .simple-country-chile .simple-country-arrow,
+.simple-country-chile .simple-country-arrow {
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 0;
+  border-bottom: 2px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--gold-100);
+  box-shadow: none;
+}
+
+.simple-whatsapp-icon,
+.help-whatsapp-intro .simple-whatsapp-icon {
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-950);
+}
+
+.help-whatsapp-poster-copy i {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.mobile-profile-guest-header > span,
+.mobile-profile-coming-soon > span,
+.mobile-profile-options :is(a, button) > span,
+.mobile-profile-options :is(a, button):nth-child(2) > span,
+.mobile-profile-options :is(a, button):nth-child(3) > span,
+.mobile-profile-options :is(a, button):nth-child(4) > span,
+.mobile-profile-options :is(a, button):nth-child(5) > span,
+.mobile-profile-options :is(a, button):nth-child(6) > span,
+.profile-whatsapp-card > span:first-child {
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-950);
+}
+
+.mobile-profile-option-status,
+.mobile-profile-coming-soon small {
+  width: fit-content;
+  padding: 0.12rem 0 0.12rem 0.6rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--gold-600) !important;
+  font-size: 0.82rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.mobile-country-accordions summary > span,
+.mobile-country-experience-brazil .mobile-country-accordions summary > span {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-950);
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .simple-step-number {
+    display: block;
+    width: auto;
+    height: auto;
+    min-width: 2.4rem;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--hibiscus);
+    font-family: var(--font-editorial), "Iowan Old Style", Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 560;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .simple-home .simple-step-head {
+    align-items: baseline;
+    gap: 0.85rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .mobile-country-banner,
+  .mobile-country-banner-chile,
+  .mobile-country-banner-brazil {
+    min-height: 18.5rem;
+    overflow: hidden;
+  }
+
+  .mobile-country-banner > div {
+    right: 1.15rem;
+    bottom: 1.35rem;
+    left: 1.15rem;
+  }
+
+  .mobile-country-banner h1 {
+    color: #fffdf8;
+    font-family: var(--font-editorial), "Iowan Old Style", Georgia, serif;
+    font-size: clamp(2.7rem, 12vw, 3.5rem);
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  .mobile-country-facts span {
+    padding: 0.2rem 0 0.2rem 0.7rem;
+    border: 0;
+    border-left: 3px solid var(--gold-500);
+    border-radius: 0;
+    background: transparent;
+    color: #fffdf8;
+  }
+
+  .mobile-bottom-navigation {
+    min-height: calc(5.15rem + env(safe-area-inset-bottom));
+    border-top: 0;
+    background: rgb(7 21 46 / 97%);
+    box-shadow: none;
+    backdrop-filter: blur(16px);
+  }
+
+  .mobile-bottom-navigation::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 0.28rem;
+    background: linear-gradient(90deg, #00209f 0 50%, #d21034 50% 100%);
+  }
+
+  .mobile-bottom-navigation a,
+  .mobile-bottom-navigation a[data-nav-key="news"],
+  .mobile-bottom-navigation a[aria-current="page"],
+  .mobile-bottom-navigation a[data-pending="true"] {
+    min-height: 4.6rem;
+    color: #f4e6c4;
+    transform: none;
+  }
+
+  .mobile-bottom-navigation a::before,
+  .mobile-bottom-navigation a[data-nav-key="news"]::before,
+  .mobile-bottom-navigation a[aria-current="page"]::before {
+    display: block;
+    top: auto;
+    right: 22%;
+    bottom: 0.35rem;
+    left: 22%;
+    height: 2px;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .mobile-bottom-navigation a[aria-current="page"]::before,
+  .mobile-bottom-navigation a[data-pending="true"]::before {
+    background: var(--gold-500);
+  }
+
+  .mobile-bottom-navigation a > span,
+  .mobile-bottom-navigation a[data-nav-key="news"] > span,
+  .mobile-bottom-navigation a[aria-current="page"] > span,
+  .mobile-bottom-navigation a[data-nav-key="news"][aria-current="page"] > span,
+  .mobile-bottom-navigation a[data-pending="true"] > span {
+    width: auto;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    transform: none;
+    animation: none;
+  }
+
+  .mobile-bottom-navigation a[aria-current="page"] small,
+  .mobile-bottom-navigation a[data-nav-key="news"] small,
+  .mobile-bottom-navigation small {
+    color: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .mobile-bottom-navigation a[aria-current="page"],
+  .mobile-bottom-navigation a[data-nav-key="news"][aria-current="page"],
+  .mobile-bottom-navigation a[aria-current="page"] small {
+    color: #fffdf8;
+  }
+
+  .mobile-profile-option-status {
+    font-size: 0.82rem !important;
+  }
+
+  .mobile-profile-options :is(a, button) > span,
+  .mobile-profile-options :is(a, button):nth-child(2) > span,
+  .mobile-profile-options :is(a, button):nth-child(3) > span,
+  .mobile-profile-options :is(a, button):nth-child(4) > span,
+  .mobile-profile-options :is(a, button):nth-child(5) > span,
+  .mobile-profile-options :is(a, button):nth-child(6) > span {
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-950);
+  }
+}
+
+/* Thirteenth pass: remaining generic buttons, badges, form chrome, and icon-only controls. */
+
+.button,
+.help-form-send,
+.header-guide-action,
+.country-hero-action,
+.mobile-brand-bar-help,
+.button-secondary,
+.button-quiet,
+.button-light {
+  border-radius: 0.2rem;
+  box-shadow: none;
+}
+
+.header-guide-action {
+  border-radius: 0.2rem;
+}
+
+.brand-mark,
+.mobile-brand-bar-mark {
+  border-radius: 0.2rem;
+}
+
+.desktop-agency-copy .simple-home-note {
+  padding: 0.85rem 0 0.85rem 1rem;
+  border: 0;
+  border-left: 4px solid var(--gold-500);
+  background: rgb(7 21 46 / 28%);
+}
+
+.desktop-agency-copy .simple-home-seal {
+  padding: 0.3rem 0 0.3rem 0.8rem;
+  border-left: 3px solid var(--gold-500);
+  background: transparent;
+  box-shadow: none;
+}
+
+.news-experience .news-read-link,
+.news-experience .news-card-featured .news-read-link,
+.news-experience .news-card[data-country="Brezil"] .news-read-link,
+.news-read-link,
+.news-more-read {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 3.15rem;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  padding: 0.45rem 0;
+  border: 0;
+  border-bottom: 2px solid var(--hibiscus);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--hibiscus);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.news-experience .news-read-link svg,
+.news-more-read svg {
+  transition: transform 180ms ease;
+}
+
+.news-card:hover .news-read-link svg,
+.news-more-read:hover svg {
+  transform: translateX(4px);
+}
+
+.simple-home .simple-topic > span,
+.simple-home .simple-topic:nth-child(2) > span,
+.simple-home .simple-topic:nth-child(3) > span,
+.simple-home .simple-topic:nth-child(4) > span {
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-950);
+}
+
+.simple-home .simple-topic:hover,
+.simple-home .simple-topic:focus-visible {
+  background: rgb(231 216 192 / 42%);
+}
+
+.travel-step-list > li > span,
+.travel-origin-chile .travel-step-list > li > span {
+  display: block;
+  width: auto;
+  height: auto;
+  min-width: 2.4rem;
+  border-radius: 0;
+  background: transparent;
+  color: var(--hibiscus);
+  font-family: var(--font-editorial), "Iowan Old Style", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.mobile-auth-card > nav a {
+  border: 0;
+  border-radius: 0.2rem;
+  background: var(--hibiscus);
+  color: #fffdf8;
+}
+
+.mobile-auth-card > nav a:hover {
+  background: var(--hibiscus-dark);
+  color: #fffdf8;
+}
+
+.help-form-card input,
+.help-form-card textarea,
+.agency-country-select select,
+input,
+select,
+textarea {
+  min-height: 3.35rem;
+  padding: 0.8rem 0.95rem;
+  border: 2px solid var(--ink-800);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--gold-500);
+  border-radius: 0.15rem;
+  background: var(--ivory);
+  box-shadow: none;
+}
+
+.help-form-trap,
+.help-form-card input.help-form-trap {
+  display: none;
+}
+
+.help-form-card textarea,
+textarea {
+  min-height: 9.5rem;
+  padding-top: 0.85rem;
+}
+
+.help-form-card input:focus,
+.help-form-card textarea:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--hibiscus);
+  outline: 3px solid rgb(180 35 58 / 28%);
+  outline-offset: 2px;
+}
+
+.simple-video-play,
+.simple-video-thumb .simple-video-play {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  min-height: 2.9rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.2rem;
+  background: rgb(7 21 46 / 88%);
+  color: #fffdf8;
+  font-size: 0.98rem;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.simple-video-card:hover .simple-video-play {
+  background: var(--hibiscus);
+  color: #fffdf8;
+}
+
+.guide-verdict-mark {
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+}
+
+.guide-jump-card {
+  border-top: 3px solid var(--gold-500);
+}
+
+.mobile-profile-options a > svg,
+.mobile-profile-options button > svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-950);
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .news-experience .news-read-link,
+  .news-experience .news-card-featured .news-read-link,
+  .news-experience .news-card[data-country="Brezil"] .news-read-link {
+    display: flex;
+    width: 100%;
+    min-height: 3.4rem;
+    justify-content: center;
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border: 0;
+    border-radius: 0.2rem;
+    background: var(--hibiscus);
+    color: #fffdf8;
+    font-size: 1.12rem;
+  }
+
+  .simple-home .simple-topic > span,
+  .simple-home .simple-topic:nth-child(2) > span,
+  .simple-home .simple-topic:nth-child(3) > span,
+  .simple-home .simple-topic:nth-child(4) > span {
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-950);
+  }
+
+  .mobile-profile-options a > svg,
+  .mobile-profile-options button > svg {
+    width: 1.7rem;
+    height: 1.7rem;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-950);
+  }
+
+  .simple-video-play,
+  .simple-video-thumb .simple-video-play {
+    top: auto;
+    right: auto;
+    bottom: 0.85rem;
+    left: 0.85rem;
+    transform: none;
+  }
+}
+
+.news-article .news-article-hero > .shell > a.news-article-back {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-start;
+}
+
+.news-article-body aside,
+.news-article .news-article-body aside {
+  padding: 1.15rem 0 1.2rem 1.15rem;
+  border: 0;
+  border-left: 4px solid var(--gold-500);
+  border-radius: 0;
+  background: rgb(244 230 196 / 48%);
+}
+
+.news-article-source,
+.news-article .news-article-source {
+  padding: 0.95rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-700);
+}
+
+.news-article-source a,
+.news-article .news-article-source a {
+  color: var(--hibiscus);
+  font-weight: 700;
+}
+
+.news-more-card,
+.news-article .news-more-card {
+  overflow: hidden;
+  border: 0;
+  border-top: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.news-more-copy,
+.news-article .news-more-copy {
+  padding: 0.95rem 0 1.1rem;
+}
+
+.news-more-copy time,
+.news-article .news-more-copy time {
+  color: var(--ink-700);
+}
+
+.news-more-copy h3,
+.news-article .news-more-copy h3 {
+  color: var(--ink-950);
+  font-family: var(--font-editorial), "Iowan Old Style", Georgia, serif;
+  font-weight: 560;
+}
+
+.news-article .news-article-actions .button {
+  border-radius: 0.2rem;
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .news-article .news-more-copy {
+    padding: 0.85rem 0.9rem 0.95rem;
+  }
+}
+
+/* Final pass: country contents become an editorial index, not a boxed toolbar. */
+
+.guide-jump-card {
+  display: grid;
+  gap: 0.55rem;
+  width: min(var(--shell), calc(100% - var(--gutter) * 2));
+  margin: 0 auto 2.4rem;
+  padding: 1.2rem 0 0.35rem;
+  border: 0;
+  border-top: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-950);
+  box-shadow: none;
+}
+
+.guide-jump-card > span {
+  color: var(--hibiscus);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.guide-jump-card nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.15rem 1.2rem;
+}
+
+.guide-jump-card a {
+  min-height: 3.15rem;
+  padding: 0.45rem 0;
+  border: 0;
+  border-bottom: 2px solid rgb(196 150 58 / 55%);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-950);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.guide-jump-card a:hover,
+.guide-jump-card a:focus-visible {
+  border-bottom-color: var(--gold-500);
+  background: transparent;
+  color: var(--ink-950);
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .guide-jump-card,
+  .guide-jump-card nav {
+    display: grid;
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .guide-jump-card {
+    margin-top: 0;
+    margin-bottom: 1.6rem;
+    padding: 1rem 0 0.2rem;
+  }
+
+  .guide-jump-card a {
+    width: 100%;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+  }
+}
+
+/* Home hero copy stays in the page shell; the guide result stays readable. */
+
+.desktop-agency-copy.shell,
+.desktop-agency-copy {
+  width: min(var(--shell), calc(100% - var(--gutter) * 2));
+  max-width: none;
+  margin: 0 auto 7.2rem;
+}
+
+.desktop-residence-panel {
+  padding: 1.6rem 0 1.7rem;
+  border: 0;
+  border-top: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.desktop-residence-panel h2,
+.desktop-residence-panel p,
+.desktop-residence-panel .eyebrow {
+  color: var(--ink-950);
+}
+
+.desktop-residence-panel p {
+  color: var(--ink-800);
+}
+
+.desktop-agency-result {
+  padding: clamp(1.6rem, 3vw, 2.4rem) 1.5rem 1.8rem;
+  border: 0;
+  border-top: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: var(--ink-950);
+  color: #fffdf8;
+  box-shadow: none;
+}
+
+.desktop-agency-result h2,
+.desktop-agency-result h3,
+.desktop-agency-result p,
+.desktop-agency-result .eyebrow {
+  color: #fffdf8;
+}
+
+.desktop-agency-result p {
+  color: rgb(255 253 248 / 90%);
+}
+
+.desktop-agency-result .eyebrow,
+.desktop-result-number {
+  color: var(--gold-100);
+}
+
+.footer-grid nav a {
+  min-height: 3.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Identity pass: journal masthead, square posters, richer home rhythm. */
+
+.site-header,
+.mobile-brand-bar {
+  box-shadow: inset 0 -2px 0 var(--gold-500);
+}
+
+.desktop-destination-choice,
+.simple-country-button,
+.help-whatsapp-poster,
+.simple-video-thumb,
+.news-experience .news-card-image {
+  border-radius: 0;
+}
+
+.desktop-destination-choice {
+  border: 0;
+  box-shadow: none;
+  outline: 1px solid rgb(255 253 248 / 28%);
+}
+
+.desktop-destination-choice::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0.38rem;
+  background: linear-gradient(90deg, #00209f 0 50%, #d21034 50% 100%);
+}
+
+.home-section-posters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.2rem;
+  border: 0;
+  background: transparent;
+}
+
+.home-section-posters a {
+  display: grid;
+  grid-template-rows: 9.5rem auto auto;
+  gap: 0.55rem;
+  min-height: 0;
+  padding: 0 0 1.1rem;
+  border: 0;
+  border-top: 3px solid var(--gold-500);
+  background: var(--ivory);
+}
+
+.home-section-posters a::before {
+  display: none;
+}
+
+.home-poster-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 9.5rem;
+  background: var(--ink-950);
+}
+
+.home-poster-image img {
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.home-section-posters a:hover .home-poster-image img,
+.home-section-posters a:focus-visible .home-poster-image img {
+  transform: scale(1.06);
+}
+
+.home-section-posters strong,
+.home-section-posters a > span:last-child {
+  padding-inline: 0.95rem;
+}
+
+.home-process,
+.home-news-strip {
+  padding: clamp(2.6rem, 6vw, 4.4rem) 0;
+}
+
+.home-process {
+  margin-top: 1.4rem;
+  background: linear-gradient(180deg, rgb(7 21 46 / 4%), transparent 8rem), var(--sand-deep);
+}
+
+.home-process h2,
+.home-news-strip h2,
+.home-help-band h2 {
+  margin: 0.25rem 0 1.4rem;
+}
+
+.home-process-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-process-list li {
+  display: grid;
+  gap: 0.45rem;
+  min-height: 12rem;
+  padding: 1.3rem 1.2rem 1.4rem;
+  border-top: 3px solid var(--gold-500);
+  background: var(--ivory);
+}
+
+.home-process-list span {
+  color: var(--hibiscus);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.home-process-list strong {
+  color: var(--ink-950);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 560;
+}
+
+.home-process-list p {
+  margin: 0;
+  color: var(--ink-700);
+  font-size: 1.08rem;
+}
+
+.home-news-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.home-news-head h2 {
+  margin-bottom: 0;
+}
+
+.home-news-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 1.2rem 1.4rem;
+}
+
+.home-news-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.home-news-card-featured {
+  grid-row: span 2;
+}
+
+.home-news-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 12rem;
+  background: var(--ink-950);
+}
+
+.home-news-card-featured .home-news-image {
+  min-height: 22rem;
+}
+
+.home-news-image img {
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.home-news-card:hover .home-news-image img {
+  transform: scale(1.05);
+}
+
+.home-news-copy p {
+  margin: 0;
+  color: var(--ink-700);
+  font-size: 1.02rem;
+}
+
+.home-news-copy h3 {
+  margin: 0.2rem 0 0.45rem;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+}
+
+.home-news-card-featured .home-news-copy h3 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.home-news-copy h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-help-band {
+  padding: clamp(2.4rem, 5vw, 3.6rem) 0;
+  background:
+    radial-gradient(circle at 12% 0, rgb(196 150 58 / 18%), transparent 18rem),
+    linear-gradient(180deg, #0d2144, #07152e);
+  color: #fffdf8;
+}
+
+.home-help-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+  gap: 1.6rem;
+  align-items: center;
+}
+
+.home-help-band .eyebrow,
+.home-help-band h2,
+.home-help-band p {
+  color: #fffdf8;
+}
+
+.home-help-band .eyebrow {
+  color: var(--gold-100);
+}
+
+.home-help-band p {
+  max-width: 36rem;
+  color: rgb(255 253 248 / 90%);
+  font-size: 1.15rem;
+}
+
+.home-help-actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.home-help-band .button-secondary {
+  border-color: var(--ivory);
+  background: transparent;
+  color: #fffdf8;
+}
+
+.home-help-band .button-secondary:hover {
+  background: rgb(255 253 248 / 12%);
+  color: #fffdf8;
+}
+
+.public-faq-list details[open] {
+  padding-bottom: 1.15rem;
+}
+
+.public-faq-list details p,
+.profile-faq-list details p {
+  max-width: 46rem;
+  padding: 0.35rem 0 0.2rem 2.4rem;
+  color: var(--ink-800);
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+
+.guide-pathways-section {
+  background: transparent;
+}
+
+.guide-pathway-grid {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.guide-pathway-grid > article {
+  min-height: 0;
+  padding: 1.7rem 0 1.8rem;
+  border: 0;
+  border-top: 3px solid var(--gold-500);
+  background: transparent;
+}
+
+.guide-card-icon,
+.guide-large-icon,
+.official-source-icon {
+  border-radius: 0;
+}
+
+.guide-action-box {
+  margin-block: 1.1rem 1.2rem;
+  padding: 1rem 0 1rem 1.1rem;
+  border: 0;
+  border-left: 3px solid var(--gold-500);
+  border-radius: 0;
+  background: rgb(244 230 196 / 42%);
+}
+
+.guide-action-box p {
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.guide-pathway-grid a,
+.guide-life-grid a,
+.guide-update-grid a {
+  min-height: 3rem;
+  font-size: 1.02rem;
+}
+
+.news-experience .news-card-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.3rem 1.5rem;
+  align-items: center;
+}
+
+.news-experience .news-card-featured .news-card-image {
+  min-height: 22rem;
+}
+
+.simple-video-thumb {
+  border-width: 0;
+  border-bottom: 0.38rem solid transparent;
+  border-image: linear-gradient(90deg, #00209f 0 50%, #d21034 50% 100%) 1;
+}
+
+.simple-home-news {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.simple-home-news-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.simple-home-news-card {
+  display: grid;
+  gap: 0.4rem;
+  min-height: 3.2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-950);
+  text-decoration: none;
+}
+
+.simple-home-news-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: 10.5rem;
+  background: var(--ink-950);
+}
+
+.simple-home-news-image img {
+  object-fit: cover;
+}
+
+.simple-home-news-card strong {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.28rem;
+  font-weight: 560;
+  line-height: 1.25;
+}
+
+.simple-home-news-card small {
+  color: var(--ink-700);
+  font-size: 0.98rem;
+}
+
+@media (max-width: 1100px) {
+  .home-section-posters,
+  .home-process-list,
+  .home-news-grid,
+  .home-help-inner,
+  .news-experience .news-card-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .home-news-card-featured {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .simple-home .simple-home-hero-photo {
+    border-radius: 0;
+  }
+
+  .simple-home-news .button {
+    width: 100%;
+    justify-content: center;
+  }
+}

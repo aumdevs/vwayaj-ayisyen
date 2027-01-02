@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ArrowRight, BadgeCheck, Globe2 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { localizedPath } from "@/lib/i18n/paths";
 import { CountryCard } from "@/components/ui/country-card";
@@ -17,46 +18,74 @@ export default async function CountriesPage({ params }: CountriesPageProps) {
   if (locale === "ht") {
     return (
       <main className="simple-page simple-countries">
-        <h1>Ki peyi ou vle ale?</h1>
-        <p className="simple-page-intro">
-          Klike sou Brezil oswa Chili. W ap wè papye, travay, kay ak sante. W ap wè paj ofisyèl yo
-          tou.
-        </p>
-        <div className="simple-country-buttons">
-          <Link
-            className="simple-country-button simple-country-brazil"
-            href={localizedPath("ht", "countries/brazil")}
-          >
-            <span aria-hidden="true" className="simple-country-flag">
-              🇧🇷
-            </span>
-            <span>
-              <strong>BREZIL</strong>
-              <small>Papye, travay, kay, sante</small>
-            </span>
-            <span aria-hidden="true" className="simple-country-arrow">
-              <ArrowRight size={22} />
-            </span>
-          </Link>
-          <Link
-            className="simple-country-button simple-country-chile"
-            href={localizedPath("ht", "countries/chile")}
-          >
-            <span aria-hidden="true" className="simple-country-flag">
-              🇨🇱
-            </span>
-            <span>
-              <strong>CHILI</strong>
-              <small>Papye, travay, kay, sante</small>
-            </span>
-            <span aria-hidden="true" className="simple-country-arrow">
-              <ArrowRight size={22} />
-            </span>
-          </Link>
+        <header className="countries-masthead countries-masthead-photo">
+          <Image
+            alt=""
+            className="countries-masthead-image"
+            fill
+            priority
+            sizes="100vw"
+            src="/images/editorial/onboarding-guidance.webp"
+          />
+          <span aria-hidden="true" className="countries-masthead-shade" />
+          <div className="shell countries-masthead-copy">
+            <p className="eyebrow">Gid peyi yo</p>
+            <h1>Ki peyi ou vle ale?</h1>
+            <p className="simple-page-intro">
+              Klike sou Brezil oswa Chili. W ap wè papye, travay, kay ak sante. W ap wè paj ofisyèl
+              yo tou.
+            </p>
+          </div>
+        </header>
+        <div className="countries-body">
+          <div className="simple-country-buttons">
+            <Link
+              className="simple-country-button simple-country-brazil"
+              href={localizedPath("ht", "countries/brazil")}
+            >
+              <Image
+                alt=""
+                className="simple-country-bg"
+                fill
+                sizes="(max-width: 767px) 100vw, 50vw"
+                src="/images/editorial/country-brazil-rio.png"
+              />
+              <span aria-hidden="true" className="simple-country-shade" />
+              <span className="simple-country-copy">
+                <i aria-hidden="true">🇧🇷</i>
+                <strong>BREZIL</strong>
+                <small>Papye, travay, kay, sante</small>
+              </span>
+              <span aria-hidden="true" className="simple-country-arrow">
+                <ArrowRight size={22} />
+              </span>
+            </Link>
+            <Link
+              className="simple-country-button simple-country-chile"
+              href={localizedPath("ht", "countries/chile")}
+            >
+              <Image
+                alt=""
+                className="simple-country-bg"
+                fill
+                sizes="(max-width: 767px) 100vw, 50vw"
+                src="/images/editorial/country-chile-santiago.png"
+              />
+              <span aria-hidden="true" className="simple-country-shade" />
+              <span className="simple-country-copy">
+                <i aria-hidden="true">🇨🇱</i>
+                <strong>CHILI</strong>
+                <small>Papye, travay, kay, sante</small>
+              </span>
+              <span aria-hidden="true" className="simple-country-arrow">
+                <ArrowRight size={22} />
+              </span>
+            </Link>
+          </div>
+          <p className="simple-home-seal">
+            <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • nou pa pwomèt viza
+          </p>
         </div>
-        <p className="simple-home-seal">
-          <BadgeCheck aria-hidden="true" size={20} /> Enfòmasyon ofisyèl • nou pa pwomèt viza
-        </p>
       </main>
     );
   }

@@ -122,8 +122,8 @@ export function HelpMessageForm({ labels }: HelpMessageFormProps) {
         <input
           aria-hidden="true"
           autoComplete="off"
+          className="help-form-trap"
           onChange={(event) => setWebsite(event.target.value)}
-          style={{ display: "none" }}
           tabIndex={-1}
           type="text"
           value={website}
