@@ -156,6 +156,76 @@ export type NewsArticle = {
 
 export const NEWS_ARTICLES: readonly NewsArticle[] = [
   {
+    slug: "chili-gad-ayisyen-isselin-registe-mouri-puente-alto-2027",
+    country: "Chili",
+    publishedAt: "2027-01-01",
+    title: "Chili: yon gad ayisyen mouri apre yo tire sou li nan yon sipèmache Puente Alto",
+    summary:
+      "Isselin Registe t ap travay kòm gad sekirite. Li mouri nan lopital apre atak la. Polis ap chèche moun ki fè sa.",
+    image: "/images/editorial/news-chile-work-health.webp",
+    imageAlt: "Pwofesyonèl ayisyen k ap resevwa konsèy sou travay nan Santiago",
+    paragraphs: [
+      "Jedi 31 desanm 2026, vè 6è nan aswè, yon gwoup moun ame antre nan sipèmache aCuenta sou Avenida Eyzaguirre, nan Puente Alto, Santiago. Yo ale sou gad sekirite yo. Yo tire. De gad blese ak bal.",
+      "Yo mennen yo vit nan Lopital Sótero del Río. Youn nan yo mouri la. Yo idantifye l 1ye janvye: se Isselin Registe, yon Ayisyen. Li t ap travay pou konpayi sekirite MK RRHH. Lòt gad la vivan. Li pa an danje pou l mouri, dapre polis PDI.",
+      "Pwokirè a di se yon vòl ki fini ak omisid. Gwoup la te vle rive kote yo sere lajan magazen an. Gad yo anpeche vòl la. Lè sa a, atakè yo tire sou yo. Polis PDI ap mennen ankèt la. 1ye janvye, yo poko te arete pèsonn.",
+      "Nou voye kondoleyans bay fanmi Isselin Registe. Ou travay kòm gad sekirite nan Chili? Lavi ou pi enpòtan pase machandiz magazen an. Si moun ame antre, pa mete lavi ou an danje. Ale lwen, rele Carabineros nan 133 lè ou an sekirite. Ou gen enfòmasyon sou atak sa a? Ou ka rele PDI, oswa Denuncia Seguro nan *4242. Ou pa oblije bay non ou."
+    ],
+    points: [
+      "Isselin Registe, gad ayisyen, mouri nan lopital.",
+      "Atak la fèt 31 desanm nan Puente Alto.",
+      "Polis ap chèche atakè yo. Yo poko arete pèsonn."
+    ],
+    sourceName: "Medio Local / BioBioChile / Fiscalía",
+    sourceUrl:
+      "https://www.mediolocal.cl/metropolitana/puente-alto/puente-alto-guardia-muere-supermercado-acuenta/"
+  },
+  {
+    slug: "brezil-cuiaba-kado-nwel-timoun-ayisyen-2027",
+    country: "Brezil",
+    publishedAt: "2027-01-01",
+    title: "Cuiabá, Brezil: yo bay timoun fanmi ayisyen kado Nwèl",
+    summary:
+      "Yon asosyasyon ale nan katye Silvanópolis. Yo bay kado bay timoun fanmi ayisyen ak lòt fanmi migran.",
+    image: "/images/editorial/news-brazil-community.webp",
+    imageAlt: "Kominote ayisyèn nan Brezil k ap rankontre",
+    paragraphs: [
+      "1ye janvye 2027, yo anonse yon aksyon solidarite nan Cuiabá, kapital Mato Grosso. Asosyasyon Companhia da Alegria ale nan katye Silvanópolis ak katye ki tou pre yo pandan fèt Nwèl 2026 la.",
+      "Yo pale ak fanmi yo, yo anbrase yo, epi yo bay timoun yo kado. Te gen anpil timoun fanmi ayisyen. Te gen timoun fanmi senegalè ak lòt nasyonalite tou.",
+      "Asosyasyon an remèsye volontè yo ak tout moun ki bay don. Aksyon sa a montre kominote a ap resevwa fanmi migran yo nan Cuiabá."
+    ],
+    points: [
+      "Aksyon an fèt nan Silvanópolis, Cuiabá.",
+      "Timoun fanmi ayisyen resevwa kado Nwèl.",
+      "Se asosyasyon Companhia da Alegria ki fè l."
+    ],
+    sourceName: "Companhia da Alegria MT",
+    sourceUrl:
+      "https://www.companhiadaalegriamt.com.br/noticias/316-solidariedade-sem-fronteiras-companhia-da-alegria-leva-presentes-de-natal-as-criancas-de-familias-imigrantes-em-cuiaba/"
+  },
+  {
+    slug: "chili-nouvo-anbasade-chili-ayiti-sepulveda-2026",
+    country: "Chili",
+    publishedAt: "2026-12-31",
+    title: "Chili chwazi Juan Pedro Sepúlveda kòm nouvo anbasadè li nan Ayiti",
+    summary:
+      "Prezidan Kast chwazi l 31 desanm. Li te deja travay nan anbasad Chili nan Ayiti anvan.",
+    image: "/images/editorial/news-chile-documents.webp",
+    imageAlt: "Yon fanm ayisyèn k ap resevwa konsèy sou rezidans nan Santiago",
+    paragraphs: [
+      "31 desanm 2026, Ministè Relasyon Eksteryè Chili anonse Prezidan José Antonio Kast chwazi Juan Pedro Sepúlveda kòm anbasadè Chili nan Ayiti. Ayiti deja bay apwobasyon li. Li ka kòmanse travay li.",
+      "Juan Pedro Sepúlveda se diplomat karyè. Anvan, li t ap travay nan anbasad Chili nan Ajantin. Li te deja travay nan anbasad Chili nan Ayiti. Li te travay tou ak Nasyonzini sou Ayiti.",
+      "Sa pa chanje règ viza yo kounye a. Sèvis konsilè Chili nan Pòtoprens toujou sispann. Pa peye moun ki di yo ka ba ou viza la. Toujou verifye enfòmasyon sou paj ofisyèl Chili yo anvan ou fè yon demach."
+    ],
+    points: [
+      "Juan Pedro Sepúlveda se nouvo anbasadè Chili nan Ayiti.",
+      "Li te deja travay nan Ayiti anvan.",
+      "Sèvis konsilè Pòtoprens toujou sispann."
+    ],
+    sourceName: "Ministerio de Relaciones Exteriores de Chile",
+    sourceUrl:
+      "https://www.minrel.gob.cl/sala-de-prensa/presidente-jose-antonio-kast-designa-nuevos-embajadores-de-chile-en-haiti"
+  },
+  {
     slug: "chili-la-serena-kontwol-migrasyon-31-desanm-2026",
     country: "Chili",
     publishedAt: "2026-12-31",
