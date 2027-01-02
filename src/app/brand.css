@@ -4753,4 +4753,14 @@ textarea:focus {
     width: 100%;
     justify-content: center;
   }
+
+  .news-experience .news-card-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .news-experience .news-card-featured .news-card-image {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+  }
 }
