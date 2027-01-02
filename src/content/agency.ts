@@ -281,6 +281,28 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
       "https://www.chillanonline.cl/V7/fiscalizacion-migratoria-en-predio-agricola-de-pinto-deriva-en-el-inicio-de-un-sumario-sanitario/"
   },
   {
+    slug: "brezil-votorantim-kres-timoun-kreyol-2027",
+    country: "Brezil",
+    publishedAt: "2026-12-28",
+    title: "Votorantim, Brezil: paran ayisyen ka enskri timoun nan krèch sou entènèt an kreyòl",
+    summary: "Nouvo sistèm nan kòmanse 4 janvye 2027. Li pale kreyòl ayisyen tou.",
+    image: "/images/editorial/news-brazil-community.webp",
+    imageAlt: "Yon fanmi ayisyen reyini nan yon katye São Paulo",
+    paragraphs: [
+      "28 desanm 2026, Meri Votorantim anonse yon nouvo sistèm sou entènèt. Votorantim se yon vil nan eta São Paulo. Sistèm nan se pou enskri bebe ak timoun piti nan krèch minisipal yo. Krèch se lekòl pou timoun piti.",
+      "Sistèm nan kòmanse 4 janvye 2027. Paran yo ka enskri sou entènèt. Yo ka wè lis apèl yo. Yo ka wè papye yo bezwen yo tou. Paj la pale pòtigè, anglè, espayòl ak kreyòl ayisyen. Sa ap ede fanmi ayisyen ki rete nan vil la.",
+      "Ou rete Votorantim epi ou gen yon timoun piti? Prepare papye timoun nan ak papye ou yo. Si ou gen dout, ale nan Sekretarya Edikasyon an: Avenida Santo Antônio, 562, Barra Funda. Telefòn: (15) 3343-2800."
+    ],
+    points: [
+      "Sistèm nan kòmanse 4 janvye 2027.",
+      "Enskripsyon an fèt sou entènèt, an kreyòl ayisyen tou.",
+      "Li se pou bebe ak timoun piti nan krèch minisipal yo."
+    ],
+    sourceName: "Prefeitura de Votorantim",
+    sourceUrl:
+      "https://www.votorantim.sp.gov.br/portal/noticias/0/3/16441/prefeitura-lanca-plataforma-para-inscricoes-on-line-nas-creches-municipais-de-votorantim"
+  },
+  {
     slug: "brezil-santa-rosa-asosyasyon-ayisyen-nwel-2026",
     country: "Brezil",
     publishedAt: "2026-12-26",
@@ -331,6 +353,28 @@ export const NEWS_ARTICLES: readonly NewsArticle[] = [
     ],
     sourceName: "Diario Constitucional",
     sourceUrl: "https://ernestovera.com/migraciones-orden-abandono-padre-haitiano-chile/"
+  },
+  {
+    slug: "chili-kou-siprem-90-jou-papye-rezidans-ayisyen-2026",
+    country: "Chili",
+    publishedAt: "2026-12-23",
+    title: "Chili: Kou Siprèm bay yon Ayisyen 90 jou anplis pou papye rezidans li",
+    summary:
+      "Li te manke sètifika antecedentes penales Ayiti a. Tribinal la di yo dwe ba li tan pou l pote l.",
+    image: "/images/editorial/news-chile-documents.webp",
+    imageAlt: "Yon fanm ayisyèn k ap resevwa konsèy sou rezidans nan Santiago",
+    paragraphs: [
+      "23 desanm 2026, yo pibliye yon desizyon Kou Siprèm Chili an favè yon Ayisyen. Sèvis Migrasyon an te refize rezidans definitif li. Li te mande l kite peyi a. Rezon an: li pa t pote sètifika antecedentes penales Ayiti a, legalize oswa apostiye.",
+      "Kou Apèl Chillán te refize demann li anvan. Men Kou Siprèm chanje desizyon an. Li di pwosedi a dwe jis. Yo dwe bay moun nan yon chans rezonab pou l konplete papye yo. Sa enpòtan sitou si moun nan gen lavi li nan Chili.",
+      "Tribinal la mande Sèvis Migrasyon an bay nonm lan 90 jou anplis. Apre sa, yo dwe gade demann rezidans li ankò. Desizyon sa a pa bay rezidans otomatikman. Ou manke yon papye nan dosye ou? Kenbe prèv ou te eseye jwenn li. Chèche èd legal anvan dat limit la fini."
+    ],
+    points: [
+      "Kou Siprèm bay 90 jou anplis pou papye a.",
+      "Papye ki te manke a se sètifika antecedentes penales la.",
+      "Apre 90 jou yo, Sèvis Migrasyon an dwe gade dosye a ankò."
+    ],
+    sourceName: "Ernesto Vera Rodríguez",
+    sourceUrl: "https://ernestovera.com/residencia-definitiva-plazo-90-dias-corte-suprema/"
   },
   {
     slug: "chili-trwa-bebe-paran-ayisyen-chillan-2026",
