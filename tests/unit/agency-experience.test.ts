@@ -40,11 +40,11 @@ describe("agency experience", () => {
     expect(getConsularHelp("brazil", "chile").body).toContain("visa.santiago@itamaraty.gov.br");
   });
 
-  it("publishes substantial Haitian Creole news articles about Chile and Brazil", () => {
+  it("publishes substantial Haitian Creole news articles about Haitians in the seven countries", () => {
     expect(NEWS_ARTICLES.length).toBeGreaterThanOrEqual(10);
     expect(new Set(NEWS_ARTICLES.map(({ slug }) => slug)).size).toBe(NEWS_ARTICLES.length);
     for (const article of NEWS_ARTICLES) {
-      expect(article.paragraphs).toHaveLength(3);
+      expect(article.paragraphs.length).toBeGreaterThanOrEqual(3);
       expect(article.sourceUrl).toMatch(/^https:\/\//);
       expect(article.image).toContain("/images/editorial/news-");
     }
@@ -56,9 +56,9 @@ describe("agency experience", () => {
       expect(getNewsArticle(article.slug)?.slug).toBe(article.slug);
     }
     // Old accented/percent-encoded links still resolve.
-    expect(
-      getNewsArticle("chili-kou-sipr%C3%A8m-anile-ekspilsyon-ayisyen-2026")?.slug
-    ).toBe("chili-kou-siprem-anile-ekspilsyon-ayisyen-2026");
+    expect(getNewsArticle("chili-kou-sipr%C3%A8m-anile-ekspilsyon-ayisyen-2026")?.slug).toBe(
+      "chili-kou-siprem-anile-ekspilsyon-ayisyen-2026"
+    );
   });
 
   it("uses the WhatsApp number of each destination and only the support email", () => {

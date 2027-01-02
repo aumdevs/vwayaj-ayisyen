@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
 import { notFound } from "next/navigation";
 import { SaveNewsButton } from "@/components/auth/save-news-button";
 import { AdSlot } from "@/components/public/ad-slot";
-import { getNewsArticle, NEWS_ARTICLES } from "@/content/agency";
+import { getNewsArticle, NEWS_ARTICLES, newsCountryFlag } from "@/content/agency";
 import { formatLocalizedDate } from "@/lib/i18n/dates";
 import { localizedPath } from "@/lib/i18n/paths";
 import { getFirebaseViewer } from "@/lib/firebase/session";
@@ -45,8 +45,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
           </Link>
           <div className="news-article-meta">
             <span>
-              <span aria-hidden="true">{article.country === "Chili" ? "🇨🇱" : "🇧🇷"}</span>{" "}
-              {article.country}
+              <span aria-hidden="true">{newsCountryFlag(article.country)}</span> {article.country}
             </span>
             <time dateTime={article.publishedAt}>
               <CalendarDays aria-hidden="true" size={15} />
@@ -111,7 +110,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
                     />
                     <span aria-hidden="true" className="news-card-shade" />
                     <span className="news-card-country">
-                      <span aria-hidden="true">{other.country === "Chili" ? "🇨🇱" : "🇧🇷"}</span>{" "}
+                      <span aria-hidden="true">{newsCountryFlag(other.country)}</span>{" "}
                       {other.country}
                     </span>
                   </Link>
