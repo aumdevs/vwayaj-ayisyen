@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Newspaper } from "lucide-react";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/public/ad-slot";
-import { NEWS_ARTICLES } from "@/content/agency";
+import { NEWS_ARTICLES, NEWS_COUNTRIES } from "@/content/agency";
 import { formatLocalizedDate } from "@/lib/i18n/dates";
 import { localizedPath } from "@/lib/i18n/paths";
 
@@ -17,8 +17,7 @@ export default async function NewsPage({ params, searchParams }: NewsPageProps) 
   if (locale !== "ht") notFound();
   const query = await searchParams;
   const requestedCountry = Array.isArray(query.country) ? undefined : query.country;
-  const country =
-    requestedCountry === "chile" ? "Chili" : requestedCountry === "brazil" ? "Brezil" : null;
+  const country = NEWS_COUNTRIES.find((item) => item.code === requestedCountry)?.label ?? null;
   const articles = [...NEWS_ARTICLES]
     .filter((article) => !country || article.country === country)
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
@@ -28,42 +27,34 @@ export default async function NewsPage({ params, searchParams }: NewsPageProps) 
       <header className="news-index-header">
         <div className="shell">
           <p className="news-header-badge">
-            <Newspaper aria-hidden="true" size={18} /> Pou Ayisyen nan Chili ak Brezil
+            <Newspaper aria-hidden="true" size={18} /> Pou Ayisyen nan peyi yo ye anpil la
           </p>
           <h1>Nouvèl enpòtan</h1>
           <p>
-            Men sa k ap pase ak Ayisyen Chili ak Brezil. Papye, travay, fanmi ak lavi chak jou. Nou
-            esplike tout bagay klè, an kreyòl. Klike sou yon nouvèl pou w li l.
+            Men sa k ap pase ak Ayisyen nan Chili, Brezil, Meksik, Etazini, Kanada, Frans ak
+            Repiblik Dominikèn. Papye, travay, fanmi ak lavi chak jou. Nou esplike tout bagay klè,
+            an kreyòl. Klike sou yon nouvèl pou w li l.
           </p>
           <div className="news-country-filters" aria-label="Chwazi peyi a">
             <Link aria-current={!country ? "page" : undefined} href={localizedPath("ht", "news")}>
               Tout
             </Link>
-            <Link
-              aria-current={country === "Chili" ? "page" : undefined}
-              href={{ pathname: localizedPath("ht", "news"), query: { country: "chile" } }}
-            >
-              <span aria-hidden="true">🇨🇱</span> Chili
-            </Link>
-            <Link
-              aria-current={country === "Brezil" ? "page" : undefined}
-              href={{ pathname: localizedPath("ht", "news"), query: { country: "brazil" } }}
-            >
-              <span aria-hidden="true">🇧🇷</span> Brezil
-            </Link>
+            {NEWS_COUNTRIES.map((item) => (
+              <Link
+                aria-current={country === item.label ? "page" : undefined}
+                href={{ pathname: localizedPath("ht", "news"), query: { country: item.code } }}
+                key={item.code}
+              >
+                <span aria-hidden="true">{item.flag}</span> {item.label}
+              </Link>
+            ))}
           </div>
         </div>
       </header>
 
       <div className="shell news-index-main">
         <div className="news-list-head">
-          <h2>
-            {country === "Chili"
-              ? "Nouvèl Chili yo"
-              : country === "Brezil"
-                ? "Nouvèl Brezil yo"
-                : "Tout nouvèl yo"}
-          </h2>
+          <h2>{country ? `Nouvèl ${country} yo` : "Tout nouvèl yo"}</h2>
           <span>{articles.length} nouvèl</span>
         </div>
         {articles.length === 0 ? (
@@ -94,7 +85,9 @@ export default async function NewsPage({ params, searchParams }: NewsPageProps) 
                   <span className="news-card-shade" aria-hidden="true" />
                   {index === 0 ? <span className="news-card-latest">Dènye nouvèl</span> : null}
                   <span className="news-card-country">
-                    <span aria-hidden="true">{article.country === "Chili" ? "🇨🇱" : "🇧🇷"}</span>{" "}
+                    <span aria-hidden="true">
+                      {NEWS_COUNTRIES.find((item) => item.label === article.country)?.flag}
+                    </span>{" "}
                     {article.country}
                   </span>
                 </Link>

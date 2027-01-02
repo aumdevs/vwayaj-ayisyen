@@ -140,9 +140,25 @@ export function getConsularHelp(destination: AgencyDestination, residence: Resid
   };
 }
 
+export const NEWS_COUNTRIES = [
+  { code: "chile", flag: "🇨🇱", label: "Chili" },
+  { code: "brazil", flag: "🇧🇷", label: "Brezil" },
+  { code: "mexico", flag: "🇲🇽", label: "Meksik" },
+  { code: "usa", flag: "🇺🇸", label: "Etazini" },
+  { code: "canada", flag: "🇨🇦", label: "Kanada" },
+  { code: "france", flag: "🇫🇷", label: "Frans" },
+  { code: "dominican-republic", flag: "🇩🇴", label: "Repiblik Dominikèn" }
+] as const;
+
+export type NewsCountry = (typeof NEWS_COUNTRIES)[number]["label"];
+
+export function newsCountryFlag(country: NewsCountry): string {
+  return NEWS_COUNTRIES.find((item) => item.label === country)?.flag ?? "🌎";
+}
+
 export type NewsArticle = {
   slug: string;
-  country: "Chili" | "Brezil";
+  country: NewsCountry;
   publishedAt: string;
   title: string;
   summary: string;
@@ -155,6 +171,120 @@ export type NewsArticle = {
 };
 
 export const NEWS_ARTICLES: readonly NewsArticle[] = [
+  {
+    slug: "repiblik-dominiken-7169-moun-depote-desenm-2026",
+    country: "Repiblik Dominikèn",
+    publishedAt: "2027-01-01",
+    title: "Repiblik Dominikèn: 7 169 moun depòte nan dènye semèn 2026 la",
+    summary:
+      "Migración di li depòte 7 169 etranje san papye regilye ant 24 ak 30 desanm. Operasyon yo kontinye 31 desanm tou.",
+    image: "/images/editorial/news-chile-documents.webp",
+    imageAlt: "Moun k ap resevwa konsèy sou dokiman migrasyon",
+    paragraphs: [
+      "1ye janvye 2027, Direksyon Jeneral Migrasyon Repiblik Dominikèn (DGM) anonse li depòte 7 169 etranje ki te san estati migratwa regilye pandan dènye semèn 2026 la. Yo pase yo nan fwontyè Dajabón, Elías Piña, Jimaní ak Pedernales. Ant 24 ak 30 desanm, otorite yo te kenbe 7 746 moun nan operasyon yo.",
+      "Dajabón se kote yo kenbe plis moun: 1 136. Apre sa Santo Domingo ak 1 092 moun. Te gen operasyon Valverde, Elías Piña ak Pedernales tou. Operasyon yo kontinye 31 desanm, depi granmaten, nan plizyè katye Gran Santo Domingo ak Distri Nasyonal la.",
+      "Ou rete Repiblik Dominikèn san papye regilye? Kontwòl yo ap kontinye. Kenbe dokiman ou yo sou ou. Si ou gen yon demach an kou, kenbe prèv li. Chèche èd legal si yo kenbe ou oswa si fanmi ou pa konnen kote ou ye."
+    ],
+    points: [
+      "7 169 moun depòte nan dènye semèn 2026 la.",
+      "7 746 moun te kenbe ant 24 ak 30 desanm.",
+      "Operasyon yo kontinye 31 desanm tou."
+    ],
+    sourceName: "DiarioDigitalRD / DGM",
+    sourceUrl:
+      "https://diariodigitalrd.com/2027/01/01/migracion-cierra-el-2027-con-7169-haitianos-deportados.html/"
+  },
+  {
+    slug: "kanada-pewi-travay-ayisyen-renouvle-2027",
+    country: "Kanada",
+    publishedAt: "2027-01-01",
+    title: "Kanada: Ayisyen ki gen pèmi travay espesyal ka renouvle l jiska 30 desanm 2027",
+    summary:
+      "Se sèlman moun ki deja gen pèmi travay nan mezi espesyal yo ki ka mande yon sèl renouvèlman. Nouvo pèmi a ka dire jiska 3 an.",
+    image: "/images/editorial/news-chile-work-health.webp",
+    imageAlt: "Travayè k ap resevwa konsèy sou travay",
+    paragraphs: [
+      "Ayisyen k ap travay Kanada ak mezi espesyal 2024 yo gen jiska 30 desanm 2027 pou yo mande renouvle pèmi travay yo. Imigrasyon Kanada (IRCC) chanje mezi yo 28 oktòb 2026. Renouvèlman an se sèlman pou moun ki deja gen yon pèmi travay yo te ba yo nan mezi espesyal sa yo.",
+      "Chak moun ka jwenn yon sèl renouvèlman. Nouvo pèmi a ka valab jiska 3 an. Li pa ka depase dat paspò ou fini. Si paspò ou ap fini anvan 3 an, li pi bon pou ou renouvle paspò a anvan ou depoze demann lan. Demann lan fèt sou entènèt, nan kont IRCC ou. Frè yo rete: 155 dola kanadyen plis 100 dola pou pèmi ouvè a.",
+      "Atansyon: vizitè, etidyan ak moun ki gen pèmi sejou tanporè pa ka chanje pèmi ak mezi espesyal yo ankò. Yo dwe itilize wout nòmal yo. Sa a se enfòmasyon jeneral, se pa konsèy legal. Verifye sitiyasyon ou sou paj ofisyèl IRCC a anvan ou peye nenpòt moun."
+    ],
+    points: [
+      "Dat limit pou mande: 30 desanm 2027.",
+      "Yon sèl renouvèlman, jiska 3 an.",
+      "Se sèlman pou moun ki deja gen pèmi espesyal la."
+    ],
+    sourceName: "IRCC / AYINEWS",
+    sourceUrl: "https://www.ayinews.com/haitiens-canada-permis-travail-2027/"
+  },
+  {
+    slug: "etazini-ice-kenbe-koup-ayisyen-entevyou-kat-vet-2026",
+    country: "Etazini",
+    publishedAt: "2026-12-29",
+    title: "Etazini: ICE kenbe yon koup ayisyen nan entèvyou kat vèt yo",
+    summary:
+      "Ralph ak Isenada Jules rete Etazini depi plis pase 35 an. Yo travay nan lopital. Sendika yo mande pou yo lage yo touswit.",
+    image: "/images/editorial/news-brazil-humanitarian.webp",
+    imageAlt: "Fanmi migran k ap resevwa èd",
+    paragraphs: [
+      "17 desanm 2026, Ralph Jules ak madanm li Isenada Jules ale nan entèvyou rezidans pèmanan yo, kat vèt la, nan Long Island, New York. Se pitit gason yo, sitwayen ameriken, ki te depoze demann lan an 2024. Ajan ICE mete yo minòt pandan entèvyou a. Ralph rete nan prizon New Jersey. Isenada rete Texas.",
+      "Koup la rete Etazini depi plis pase 35 an. Yo tou de travay nan lopital kòm teknisyen swen pasyan. Ralph te gen TPS depi 2010. TPS pou Ayisyen fini an jiyè 2026, men demann kat vèt li toujou an kou epi li gen pèmi travay ki mache ak demann sa a.",
+      "Ralph te gen kansè de fwa. Li bezwen medikaman li chak jou ak tretman nan venn chak mwa. Sendika 1199SEIU mande 29 desanm pou ICE lage koup la touswit, ba Ralph tout swen li bezwen, epi kite demann kat vèt yo kontinye. Ou gen entèvyou migrasyon Etazini? Pale ak yon avoka imigrasyon anvan ou ale."
+    ],
+    points: [
+      "Yo kenbe koup la 17 desanm nan entèvyou kat vèt la.",
+      "Yo rete Etazini depi plis pase 35 an.",
+      "Sendika yo mande liberasyon yo touswit."
+    ],
+    sourceName: "1199SEIU",
+    sourceUrl:
+      "https://www.1199seiu.org/1199seiu-demands-immediate-release-of-two-long-island-hospital-workers-detained-by-ice-at-green-card-interview/"
+  },
+  {
+    slug: "frans-regilarizasyon-metiers-en-tension-fini-31-desanm-2026",
+    country: "Frans",
+    publishedAt: "2026-12-28",
+    title: "Frans: wout regilarizasyon « métiers en tension » la fini 31 desanm 2026",
+    summary:
+      "28 desanm, pa t gen okenn pwolongasyon ki te pibliye. Anpil Ayisyen an Frans travay nan sektè sa yo: batiman, restoran, èd adomisil.",
+    image: "/images/editorial/news-brazil-policy.webp",
+    imageAlt: "Travayè k ap li enfòmasyon sou papye travay",
+    paragraphs: [
+      "28 desanm 2026, yo verifye: wout regilarizasyon « métiers en tension » la fini 31 desanm 2026 an Frans. Se wout pou moun san papye k ap travay nan metye ki manke travayè, tankou batiman, restoran ak èd adomisil. Aswè 28 desanm lan, okenn pwolongasyon pa t pibliye nan Journal officiel.",
+      "Kondisyon yo te: omwen 3 an an Frans san koupe, omwen 12 mwa travay salarye nan 24 dènye mwa yo nan yon metye ki sou lis ofisyèl la, epi travay nan metye sa a lè ou depoze dosye a. Se ou menm ki depoze dosye a nan prefekti kote ou rete a, san patwon ou.",
+      "Apre 31 desanm, wout espesyal sa a fèmen. Ap rete wout jeneral la, ki pi difisil epi prefè a deside. Si ou te depoze dosye ou an desanm, kenbe prèv dat depo a byen. Sa a se enfòmasyon jeneral, se pa konsèy legal. Pale ak yon avoka oswa yon asosyasyon ki ede migran."
+    ],
+    points: [
+      "Dat limit la te 31 desanm 2026.",
+      "28 desanm, pa t gen pwolongasyon ki pibliye.",
+      "Kenbe prèv dat depo dosye ou a byen."
+    ],
+    sourceName: "Haïti Today / service-public.fr",
+    sourceUrl:
+      "https://haititodaymedia.com/france-la-regularisation-metiers-en-tension-se-termine-le-31-decembre-2026-toujours-aucune-prolongation-publiee-au-soir-du-28-decembre/"
+  },
+  {
+    slug: "meksik-tapachula-65-mil-migran-tann-comar-2026",
+    country: "Meksik",
+    publishedAt: "2026-12-24",
+    title: "Meksik: anviwon 65 000 migran bloke Tapachula ap tann repons COMAR",
+    summary:
+      "Pifò moun sa yo se Ayisyen ak Kiben. Anpil ladan yo pase Nwèl lwen fanmi yo, nan sid Meksik.",
+    image: "/images/editorial/news-brazil-community.webp",
+    imageAlt: "Kominote migran k ap rankontre",
+    paragraphs: [
+      "24 desanm 2026, anpil migran pase Nwèl Tapachula, nan sid Meksik, lwen fanmi yo. Òganizasyon sivil yo estime anviwon 65 000 migran bloke nan fwontyè sid la. Yo ap tann repons Komisyon Meksiken Èd Refijye yo, COMAR. Pifò moun sa yo se Ayisyen ak Kiben.",
+      "Anvan, Meksik te sèlman yon wout pou pase ale Etazini. Kounye a, ak règ Etazini yo ki vin pi di, anpil moun rete Tapachula. Yo chèche travay la pou yo viv epi ede fanmi yo. Gen moun yo depòte soti Etazini ki pase fèt yo la tou, san fanmi yo.",
+      "Ou Tapachula ap tann COMAR? Kenbe tout papye demann ou yo. Ale nan randevou ou yo. Pa peye moun ki pwomèt yo ka fè dosye ou pase pi vit. Chèche èd nan òganizasyon ki ede migran gratis."
+    ],
+    points: [
+      "Anviwon 65 000 migran bloke nan sid Meksik.",
+      "Pifò se Ayisyen ak Kiben.",
+      "Yo ap tann repons COMAR."
+    ],
+    sourceName: "El Horizonte / EFE",
+    sourceUrl:
+      "https://www.elhorizonte.mx/nacional/caravana-migrante-centroamericana-celebra-navidad-en-chiapas/7979400846"
+  },
   {
     slug: "chili-gad-ayisyen-isselin-registe-mouri-puente-alto-2027",
     country: "Chili",
