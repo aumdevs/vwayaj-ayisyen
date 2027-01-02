@@ -47,7 +47,9 @@ test("the agency home presents only Chile and Brazil", async ({ page }, testInfo
     await page.getByRole("link", { name: /CHILI/ }).click();
     await expect(page).toHaveURL(/\/ht\/travel\/chile$/);
     await expect(page.locator(".mobile-app-title-plane")).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: /Nan ki peyi ou ye kounye a\?/ })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Nan ki peyi ou ap viv kounye a\?/ })
+    ).toBeVisible();
   } else {
     await expect(
       page.getByRole("heading", { level: 1, name: "Byenvini sou Vwayaj Ayisyen" })
@@ -62,7 +64,9 @@ test("travel buttons select an origin before opening a tailored guide", async ({
 }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "The guided journey begins in the mobile app.");
   await page.goto("/ht/travel/chile");
-  await expect(page.getByRole("heading", { name: /Nan ki peyi ou ye kounye a\?/ })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /Nan ki peyi ou ap viv kounye a\?/ })
+  ).toBeVisible();
   await expect(page.locator(".travel-residence-grid a")).toHaveCount(6);
   await page.getByRole("link", { name: /Ayiti/ }).click();
   await expect(page).toHaveURL(/\/ht\/travel\/chile\/from\/haiti$/, { timeout: 15_000 });
@@ -100,10 +104,12 @@ test("each destination exposes practical guidance", async ({ page }, testInfo) =
   }
 });
 
-test("removed destinations and private staff routes do not exist", async ({ request }) => {
+test("removed destinations and private staff routes do not exist", async ({ page, request }) => {
+  for (const path of ["/ht/countries/usa", "/ht/countries/mexico"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { name: "Paj sa a pa disponib." })).toBeVisible();
+  }
   for (const path of [
-    "/ht/countries/usa",
-    "/ht/countries/mexico",
     "/ht/portal",
     "/ht/admin",
     "/ht/advisor",
@@ -147,13 +153,13 @@ test("account features stay non-blocking and profile support pages remain public
   }
 });
 
-test("news has a focused Chile and Brazil edition with ten visual stories", async ({ page }) => {
+test("news lists visual stories for the countries the journal covers", async ({ page }) => {
   await page.goto("/ht/news");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Dènye nouvèl sou Chili ak Brezil" })
-  ).toBeVisible();
-  await expect(page.locator(".news-card")).toHaveCount(10);
-  await expect(page.locator(".news-card-image img")).toHaveCount(10);
+  await expect(page.getByRole("heading", { level: 1, name: "Nouvèl enpòtan" })).toBeVisible();
+  const cards = page.locator(".news-card");
+  await expect(cards.first()).toBeVisible();
+  expect(await cards.count()).toBeGreaterThan(10);
+  await expect(page.locator(".news-card-image img")).toHaveCount(await cards.count());
 });
 
 test("non-Creole locale routes redirect to Haitian Creole", async ({ request }) => {

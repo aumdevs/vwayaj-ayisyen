@@ -2061,8 +2061,7 @@ h3 {
 
 /* Official source directory */
 .official-source-directory {
-  background:
-    radial-gradient(circle at 0 0, rgb(11 31 58 / 7%), transparent 32rem), var(--surface);
+  background: radial-gradient(circle at 0 0, rgb(11 31 58 / 7%), transparent 32rem), var(--surface);
 }
 
 .official-source-directory-heading {
@@ -4826,11 +4825,7 @@ h3 {
     height: 0.22rem;
     margin: 0.45rem auto 0;
     border-radius: 999px;
-    background: linear-gradient(
-      90deg,
-      var(--ink-950) 0 62%,
-      var(--gold-500) 62% 100%
-    );
+    background: linear-gradient(90deg, var(--ink-950) 0 62%, var(--gold-500) 62% 100%);
     content: "";
   }
 
@@ -10705,7 +10700,12 @@ h3 {
     border-bottom: 0;
     border-radius: 0 0 1.8rem 1.8rem;
     background:
-      linear-gradient(160deg, rgb(4 30 66 / 94%) 0%, rgb(6 58 110 / 88%) 55%, rgb(11 31 58 / 82%) 100%),
+      linear-gradient(
+        160deg,
+        rgb(4 30 66 / 94%) 0%,
+        rgb(6 58 110 / 88%) 55%,
+        rgb(11 31 58 / 82%) 100%
+      ),
       url("/images/editorial/onboarding-news.webp") center / cover;
     box-shadow: 0 18px 38px rgb(3 24 54 / 28%);
   }

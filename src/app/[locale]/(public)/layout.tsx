@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
+import { MobileBrandBar } from "@/components/layout/mobile-brand-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { GuestAccountReminder } from "@/components/pwa/guest-account-reminder";
@@ -24,6 +25,7 @@ export default async function PublicLayout({ children, params }: PublicLayoutPro
   return (
     <div className="site-frame">
       <SiteHeader locale={locale} />
+      <MobileBrandBar locale={locale} />
       <StructuredData
         data={[
           {

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { Manrope, Newsreader } from "next/font/google";
+import { Atkinson_Hyperlegible, Fraunces } from "next/font/google";
 import type { ReactNode } from "react";
 import { NetworkStatus } from "@/components/pwa/network-status";
 import { PwaUpdatePrompt } from "@/components/pwa/pwa-update-prompt";
@@ -9,15 +9,18 @@ import { getSiteUrl, isIndexingAllowed } from "@/lib/config/runtime";
 import { normalizeLocale } from "@/lib/i18n/config";
 import { BRAND } from "@/config/brand";
 import "./globals.css";
+import "./brand.css";
 
-const bodyFont = Manrope({
+const bodyFont = Atkinson_Hyperlegible({
   subsets: ["latin"],
+  weight: ["400", "700"],
   variable: "--font-body",
   display: "swap"
 });
 
-const editorialFont = Newsreader({
+const editorialFont = Fraunces({
   subsets: ["latin"],
+  axes: ["SOFT", "WONK", "opsz"],
   variable: "--font-editorial",
   display: "swap"
 });
@@ -75,7 +78,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0b1f3a",
+  themeColor: "#07152e",
   colorScheme: "light",
   viewportFit: "cover"
 };

@@ -152,27 +152,25 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
   return (
     <>
-      <section className="about-hero premium-about-hero">
-        <div className="shell about-hero-grid">
-          <div>
-            <p className="eyebrow">{BRAND.name}</p>
-            <h1>{page.title}</h1>
-            <p className="page-lede">{page.body}</p>
-            <Link className="button button-large" href={localizedPath(locale, "countries")}>
-              {copy.home.primary} <ArrowRight aria-hidden="true" size={18} />
-            </Link>
-          </div>
-          <div className="about-hero-image">
-            <Image
-              alt="Vwayaj Ayisyen"
-              fill
-              priority
-              sizes="(max-width: 900px) 100vw, 48vw"
-              src={BRAND.editorialImages.hero}
-            />
-          </div>
+      <header className="atelier-masthead about-masthead">
+        <Image
+          alt="Yon fanm ak yon gason ap prepare dokiman vwayaj yo ansanm"
+          className="atelier-masthead-image"
+          fill
+          priority
+          sizes="100vw"
+          src={BRAND.editorialImages.hero}
+        />
+        <span aria-hidden="true" className="atelier-masthead-shade" />
+        <div className="shell atelier-masthead-copy">
+          <p className="eyebrow">{BRAND.name}</p>
+          <h1>{page.title}</h1>
+          <p className="page-lede">{page.body}</p>
+          <Link className="button button-large" href={localizedPath(locale, "countries")}>
+            {copy.home.primary} <ArrowRight aria-hidden="true" size={18} />
+          </Link>
         </div>
-      </section>
+      </header>
       <section className="section section-white">
         <div className="shell about-principle-grid">
           {page.principles.map(([title, body], index) => {

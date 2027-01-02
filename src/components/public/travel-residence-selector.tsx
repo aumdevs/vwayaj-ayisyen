@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck } from "lucide-react";
 import { DESTINATION_COPY, RESIDENCE_COUNTRIES, type AgencyDestination } from "@/content/agency";
@@ -25,23 +26,42 @@ export function TravelResidenceSelector({ destination }: { destination: AgencyDe
 
   return (
     <main className={`travel-selector-page travel-selector-${destination}`}>
-      <section className="travel-selector-panel" aria-labelledby="residence-selector-title">
-        <h1 id="residence-selector-title">
-          Ou vle ale {destinationCopy.name.toUpperCase()}. Nan ki peyi ou ap viv kounye a?
-        </h1>
-        <p className="travel-selector-intro">
-          Klike sou peyi kote ou ap viv la. N ap montre ou etap yo pou peyi sa a.
-        </p>
+      <header className="travel-selector-masthead">
+        <Image
+          alt=""
+          className="travel-selector-masthead-image"
+          fill
+          priority
+          sizes="100vw"
+          src={destinationCopy.image}
+        />
+        <span aria-hidden="true" className="travel-selector-masthead-shade" />
+        <div className="shell travel-selector-masthead-copy">
+          <p className="eyebrow">Gid vwayaj · {destinationCopy.name}</p>
+          <h1 id="residence-selector-title">
+            Ou vle ale {destinationCopy.name.toUpperCase()}. Nan ki peyi ou ap viv kounye a?
+          </h1>
+          <p className="travel-selector-intro">
+            Klike sou peyi kote ou ap viv la. N ap montre ou etap yo pou peyi sa a.
+          </p>
+        </div>
+      </header>
 
+      <section className="travel-selector-panel" aria-labelledby="residence-selector-title">
         <div className="travel-residence-grid">
-          {ordered.map((residence) => (
+          {ordered.map((residence, index) => (
             <Link
               className={`travel-residence-button travel-residence-${residence.code}`}
               href={localizedPath("ht", `travel/${destination}/from/${residence.code}`)}
               key={residence.code}
             >
+              <span aria-hidden="true" className="travel-residence-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
               <span className="travel-residence-text">
-                <strong>{residence.label}</strong>
+                <strong>
+                  <i aria-hidden="true">{residence.flag}</i> {residence.label}
+                </strong>
                 <small>{SUBTITLES[residence.code]}</small>
               </span>
               <span aria-hidden="true" className="travel-residence-arrow">

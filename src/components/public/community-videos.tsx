@@ -35,6 +35,7 @@ export function CommunityVideos() {
           <p className="videos-hero-kicker">
             <Play aria-hidden="true" size={17} /> Brezil • Chili
           </p>
+          <p className="videos-masthead-kicker">Gade. Konprann. Prepare.</p>
           <h1 id="videos-title">Videyo</h1>
           <p className="simple-videos-intro videos-hero-lead">
             Isit la w ap jwenn videyo k ap ede w konprann pi byen.
@@ -74,10 +75,12 @@ export function CommunityVideos() {
                     fill
                     sizes="(max-width: 767px) 100vw, 44rem"
                     src={thumbnail}
+                    unoptimized
                   />
                 ) : null}
-                <span aria-hidden="true" className="simple-video-play">
-                  <Play size={26} />
+                <span className="simple-video-play">
+                  <Play aria-hidden="true" size={22} />
+                  Gade videyo a
                 </span>
                 <span className="simple-video-kicker">{video.country.toUpperCase()}</span>
               </span>

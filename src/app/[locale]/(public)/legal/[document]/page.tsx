@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarDays, FileText, Languages, Mail } from "lucide-react";
@@ -55,13 +56,22 @@ export default async function LegalPage({ params, searchParams }: LegalPageProps
 
   return (
     <>
-      <section className="page-hero page-hero-legal">
-        <div className="shell page-hero-inner" lang={officialLocale}>
+      <header className="atelier-masthead legal-masthead">
+        <Image
+          alt=""
+          className="atelier-masthead-image"
+          fill
+          priority
+          sizes="100vw"
+          src="/images/editorial/onboarding-news.webp"
+        />
+        <span aria-hidden="true" className="atelier-masthead-shade" />
+        <div className="shell atelier-masthead-copy" lang={officialLocale}>
           <p className="eyebrow">{published.kicker}</p>
           <h1>{published.title}</h1>
           <p className="page-lede">{published.summary}</p>
         </div>
-      </section>
+      </header>
       <section className="section section-white legal-page-section">
         <div className="shell legal-layout">
           <nav aria-label={copy.footer.legal}>
