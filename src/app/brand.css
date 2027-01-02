@@ -4715,3 +4715,161 @@ textarea:focus {
     min-height: 0;
   }
 }
+
+/* Mobile News header stays compact. Desktop keeps the journal masthead. */
+.news-mobile-header {
+  display: none;
+}
+
+@media (max-width: 767px),
+  (max-width: 1366px) and (pointer: coarse) and (hover: none),
+  (display-mode: standalone),
+  (display-mode: fullscreen) {
+  .news-experience > .news-index-header {
+    display: none;
+  }
+
+  .news-mobile-header {
+    position: relative;
+    display: grid;
+    overflow: visible;
+    align-items: end;
+    min-height: 0;
+    border-bottom: 0.28rem solid transparent;
+    border-image: linear-gradient(90deg, #00209f 0 50%, #d21034 50% 100%) 1;
+    background: var(--ink-950);
+  }
+
+  .news-mobile-header-image {
+    object-fit: cover;
+  }
+
+  .news-mobile-header-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgb(7 21 46 / 42%), rgb(7 21 46 / 78%) 100%),
+      linear-gradient(90deg, rgb(7 21 46 / 78%), rgb(7 21 46 / 38%));
+  }
+
+  .news-mobile-header-copy {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 0.55rem;
+    width: calc(100% - 2.2rem);
+    padding: 1rem 0 1.05rem;
+  }
+
+  .news-mobile-header h1 {
+    max-width: none;
+    margin: 0;
+    color: #fffdf8;
+    font-family: var(--font-editorial), "Iowan Old Style", Georgia, serif;
+    font-size: clamp(1.85rem, 8vw, 2.25rem);
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .news-mobile-header p {
+    max-width: 28ch;
+    margin: 0;
+    color: rgb(255 253 248 / 92%);
+    font-size: 1.08rem;
+    line-height: 1.4;
+  }
+
+  .news-country-select {
+    position: relative;
+    margin-top: 0.25rem;
+  }
+
+  .news-country-select summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 3.6rem;
+    padding: 0.55rem 0.9rem;
+    border: 2px solid rgb(255 253 248 / 72%);
+    background: rgb(7 21 46 / 72%);
+    color: #fffdf8;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .news-country-select summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .news-country-select summary:focus-visible {
+    outline: 3px solid #fffdf8;
+    outline-offset: 2px;
+  }
+
+  .news-country-select-copy {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .news-country-select-label {
+    color: var(--gold-100);
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .news-country-select-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .news-country-select-icon {
+    flex: none;
+    color: var(--gold-100);
+  }
+
+  .news-country-select[open] .news-country-select-icon {
+    transform: rotate(180deg);
+  }
+
+  .news-country-select ul {
+    position: absolute;
+    right: 0;
+    left: 0;
+    z-index: 4;
+    display: grid;
+    max-height: min(22rem, 52vh);
+    margin: 0.35rem 0 0;
+    padding: 0.3rem;
+    overflow: auto;
+    border: 2px solid var(--border-strong);
+    background: var(--ivory);
+    box-shadow: 0 16px 32px rgb(7 21 46 / 28%);
+    list-style: none;
+  }
+
+  .news-country-select a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 3.35rem;
+    padding: 0.55rem 0.8rem;
+    color: var(--ink-950);
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .news-country-select a[aria-current="page"] {
+    background: var(--gold-100);
+    color: var(--ink-950);
+  }
+
+  .news-country-select a:focus-visible {
+    outline: 3px solid var(--ink-950);
+    outline-offset: -3px;
+  }
+}
