@@ -2,7 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getFirebasePublicConfig } from "@/lib/config/runtime";
 import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n/config";
 
-const NEXT_IMAGE_FILL_STYLE_SHA256 = "'sha256-ZDrxqUOB4m/L0JWL/+gS52g1CRH0l/qwMhjTw5Z/Fsc='";
+const NEXT_IMAGE_FILL_STYLE_SHA256 =
+  "'sha256-ZDrxqUOB4m/L0JWL/+gS52g1CRH0l/qwMhjTw5Z/Fsc='";
 
 function buildContentSecurityPolicy(nonce: string): string {
   const isDevelopment = process.env.NODE_ENV === "development";
@@ -11,18 +12,22 @@ function buildContentSecurityPolicy(nonce: string): string {
     "'self'",
     "https://formsubmit.co",
     "https://pagead2.googlesyndication.com",
-    "https://googleads.g.doubleclick.net"
+    "https://googleads.g.doubleclick.net",
+    "https://www.google-analytics.com",
+    "https://analytics.google.com",
+    "https://www.googletagmanager.com",
   ];
   const scriptSources = [
     "'self'",
     `'nonce-${nonce}'`,
     "'strict-dynamic'",
-    "https://pagead2.googlesyndication.com"
+    "https://pagead2.googlesyndication.com",
+    "https://www.googletagmanager.com",
   ];
   const frameSources: string[] = [
     "https://googleads.g.doubleclick.net",
     "https://tpc.googlesyndication.com",
-    "https://www.google.com"
+    "https://www.google.com",
   ];
   // img.youtube.com serves the real video thumbnails shown before the click.
   const imageSources = [
@@ -32,17 +37,25 @@ function buildContentSecurityPolicy(nonce: string): string {
     "https://img.youtube.com",
     "https://pagead2.googlesyndication.com",
     "https://googleads.g.doubleclick.net",
-    "https://tpc.googlesyndication.com"
+    "https://tpc.googlesyndication.com",
+    "https://www.google-analytics.com",
+    "https://www.googletagmanager.com",
   ];
   const firebase = getFirebasePublicConfig();
   if (firebase) {
     connectSources.push(
       "https://identitytoolkit.googleapis.com",
       "https://securetoken.googleapis.com",
-      "https://www.googleapis.com"
+      "https://www.googleapis.com",
     );
-    frameSources.push("https://accounts.google.com", `https://${firebase.authDomain}`);
-    imageSources.push("https://lh3.googleusercontent.com", "https://*.googleusercontent.com");
+    frameSources.push(
+      "https://accounts.google.com",
+      `https://${firebase.authDomain}`,
+    );
+    imageSources.push(
+      "https://lh3.googleusercontent.com",
+      "https://*.googleusercontent.com",
+    );
   }
 
   if (isDevelopment) {
@@ -66,13 +79,14 @@ function buildContentSecurityPolicy(nonce: string): string {
     "base-uri 'self'",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    ...(isDevelopment ? [] : ["upgrade-insecure-requests"])
+    ...(isDevelopment ? [] : ["upgrade-insecure-requests"]),
   ].join("; ");
 }
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname === "/") return NextResponse.redirect(new URL(`/${DEFAULT_LOCALE}`, request.url));
+  if (pathname === "/")
+    return NextResponse.redirect(new URL(`/${DEFAULT_LOCALE}`, request.url));
   if (pathname === "/offline") return NextResponse.next();
 
   const firstSegment = pathname.split("/").filter(Boolean)[0];
@@ -80,7 +94,10 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(`/${DEFAULT_LOCALE}`, request.url));
   }
   if (firstSegment !== "ht") {
-    const redirectedPath = pathname.replace(/^\/(?:fr|es|pt|en)(?=\/|$)/, "/ht");
+    const redirectedPath = pathname.replace(
+      /^\/(?:fr|es|pt|en)(?=\/|$)/,
+      "/ht",
+    );
     return NextResponse.redirect(new URL(redirectedPath, request.url));
   }
 
@@ -105,7 +122,7 @@ export const config = {
   matcher: [
     {
       source:
-        "/((?!api(?:/|$)|_next/|icons/|images/|screenshots/|favicon\\.ico$|icon(?:-maskable|-monochrome)?\\.svg$|opengraph-image$|robots\\.txt$|ads\\.txt$|llms\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$|sw\\.js$).*)"
-    }
-  ]
+        "/((?!api(?:/|$)|_next/|icons/|images/|screenshots/|favicon\\.ico$|icon(?:-maskable|-monochrome)?\\.svg$|opengraph-image$|robots\\.txt$|ads\\.txt$|llms\\.txt$|sitemap\\.xml$|manifest\\.webmanifest$|sw\\.js$).*)",
+    },
+  ],
 };
