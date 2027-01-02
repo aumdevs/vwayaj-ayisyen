@@ -445,56 +445,6 @@ export function AgencyHome({ dailyMessage, displayName }: AgencyHomeProps) {
             </div>
           </section>
 
-          <section className="simple-home-news" aria-labelledby="simple-home-news-title">
-            <div className="simple-step-head">
-              <span aria-hidden="true" className="simple-step-number">
-                3
-              </span>
-              <div>
-                <h2 id="simple-home-news-title">Dènye nouvèl</h2>
-                <p>Klike sou yon nouvèl pou w li l.</p>
-              </div>
-            </div>
-            <div className="simple-home-news-list">
-              {LATEST_NEWS.slice(0, 2).map((article) => (
-                <Link
-                  className="simple-home-news-card"
-                  href={localizedPath("ht", `news/${article.slug}`)}
-                  key={article.slug}
-                >
-                  <span className="simple-home-news-image">
-                    <Image alt="" fill sizes="100vw" src={article.image} />
-                  </span>
-                  <strong>{article.title}</strong>
-                  <small>
-                    {article.country} • {formatLocalizedDate(article.publishedAt, "ht")}
-                  </small>
-                </Link>
-              ))}
-            </div>
-            <Link
-              className="button button-secondary button-large"
-              href={localizedPath("ht", "news")}
-            >
-              Li tout nouvèl yo
-            </Link>
-          </section>
-
-          <nav aria-label="Lòt seksyon yo" className="home-section-cards">
-            <Link href={localizedPath("ht", "news")}>
-              <strong>Nouvèl</strong>
-              <span>Li dènye nouvèl yo.</span>
-            </Link>
-            <Link href={localizedPath("ht", "videos")}>
-              <strong>Videyo</strong>
-              <span>Gade videyo yo.</span>
-            </Link>
-            <Link href={localizedPath("ht", "contact")}>
-              <strong>Èd</strong>
-              <span>Mande èd kounye a.</span>
-            </Link>
-          </nav>
-
           <p className="simple-home-note">
             <Info aria-hidden="true" size={26} />
             <span className="simple-home-note-copy">
