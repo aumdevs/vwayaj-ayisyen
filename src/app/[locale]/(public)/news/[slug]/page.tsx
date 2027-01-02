@@ -8,6 +8,7 @@ import { getNewsArticle, NEWS_ARTICLES, newsCountryFlag } from "@/content/agency
 import { formatLocalizedDate } from "@/lib/i18n/dates";
 import { localizedPath } from "@/lib/i18n/paths";
 import { getFirebaseViewer } from "@/lib/firebase/session";
+import { headers } from "next/headers";
 
 type NewsArticlePageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -21,6 +22,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
   const { locale, slug } = await params;
   const article = getNewsArticle(slug);
   if (locale !== "ht" || !article) notFound();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const viewer = await getFirebaseViewer();
   const initialSaved = viewer?.savedArticleSlugs?.includes(slug) ?? false;
   // Other news to keep reading: same country first, then the newest ones.
@@ -32,6 +34,29 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
 
   return (
     <article className="news-article">
+      <script
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "NewsArticle",
+            headline: article.title,
+            description: article.summary,
+            image: [`https://vwayajayisyen.com${article.image}`],
+            datePublished: article.publishedAt,
+            dateModified: article.publishedAt,
+            inLanguage: "ht",
+            author: {
+              "@type": "Person",
+              name: "Bendjy",
+              url: "https://vwayajayisyen.com/ht/about"
+            },
+            publisher: { "@id": "https://vwayajayisyen.com/#bendjy" },
+            mainEntityOfPage: `https://vwayajayisyen.com/ht/news/${article.slug}`
+          })
+        }}
+        nonce={nonce}
+        type="application/ld+json"
+      />
       <header className="news-article-hero">
         <Image alt={article.imageAlt} fill priority sizes="100vw" src={article.image} />
         <span aria-hidden="true" />
