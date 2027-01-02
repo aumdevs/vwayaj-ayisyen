@@ -14,6 +14,8 @@ type NewsArticlePageProps = {
   params: Promise<{ locale: string; slug: string }>;
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return NEWS_ARTICLES.map(({ slug }) => ({ slug }));
 }

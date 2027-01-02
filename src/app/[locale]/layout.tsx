@@ -26,7 +26,11 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
   if (!isLocale(locale)) return {};
   const pathname = (await headers()).get("x-pathname") ?? localizedPath(locale);
   const path = pathname.split("/").filter(Boolean).slice(1).join("/");
-  const allowIndexing = isIndexingAllowed() && isPromotablePublicPath(path, locale);
+  const newsSlugForIndexing = path.match(/^news\/([a-z0-9-]+)$/)?.[1];
+  const allowIndexing =
+    isIndexingAllowed() &&
+    isPromotablePublicPath(path, locale) &&
+    (!newsSlugForIndexing || Boolean(getNewsArticle(newsSlugForIndexing)));
   const alternateLocales = ["ht"] as const;
   const canonicalLocale = "ht" as const;
   const copy = publicCopy[locale];
