@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Newspaper } from "lucide-react";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/public/ad-slot";
+import { NewsCountrySelect } from "@/components/public/news-country-select";
 import { NEWS_ARTICLES, NEWS_COUNTRIES } from "@/content/agency";
 import { formatLocalizedDate } from "@/lib/i18n/dates";
 import { localizedPath } from "@/lib/i18n/paths";
@@ -17,7 +18,8 @@ export default async function NewsPage({ params, searchParams }: NewsPageProps) 
   if (locale !== "ht") notFound();
   const query = await searchParams;
   const requestedCountry = Array.isArray(query.country) ? undefined : query.country;
-  const country = NEWS_COUNTRIES.find((item) => item.code === requestedCountry)?.label ?? null;
+  const selectedCountry = NEWS_COUNTRIES.find((item) => item.code === requestedCountry) ?? null;
+  const country = selectedCountry?.label ?? null;
   const articles = [...NEWS_ARTICLES]
     .filter((article) => !country || article.country === country)
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
@@ -60,6 +62,23 @@ export default async function NewsPage({ params, searchParams }: NewsPageProps) 
               </Link>
             ))}
           </div>
+        </div>
+      </header>
+
+      <header className="news-mobile-header">
+        <Image
+          alt=""
+          className="news-mobile-header-image"
+          fill
+          priority
+          sizes="100vw"
+          src="/images/editorial/onboarding-news.webp"
+        />
+        <span aria-hidden="true" className="news-mobile-header-shade" />
+        <div className="shell news-mobile-header-copy">
+          <h1>Nouvèl enpòtan</h1>
+          <p>Jwenn nouvèl sou Ayisyen ki nan peyi etranje.</p>
+          <NewsCountrySelect selectedCode={selectedCountry?.code ?? null} />
         </div>
       </header>
 

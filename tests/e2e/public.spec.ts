@@ -153,13 +153,43 @@ test("account features stay non-blocking and profile support pages remain public
   }
 });
 
-test("news lists visual stories for the countries the journal covers", async ({ page }) => {
+test("news lists visual stories for the countries the journal covers", async ({
+  page
+}, testInfo) => {
   await page.goto("/ht/news");
   await expect(page.getByRole("heading", { level: 1, name: "Nouvèl enpòtan" })).toBeVisible();
   const cards = page.locator(".news-card");
   await expect(cards.first()).toBeVisible();
   expect(await cards.count()).toBeGreaterThan(10);
   await expect(page.locator(".news-card-image img")).toHaveCount(await cards.count());
+
+  if (testInfo.project.name === "mobile") {
+    await expect(page.locator(".news-mobile-header")).toBeVisible();
+    await expect(page.locator(".news-index-header")).toBeHidden();
+    await expect(page.getByText("Jwenn nouvèl sou Ayisyen ki nan peyi etranje.")).toBeVisible();
+    await expect(page.locator(".news-country-filters")).toBeHidden();
+    await page.locator(".news-country-select summary").click();
+    await page.locator(".news-country-select").getByRole("link", { name: "Chili" }).click();
+    await expect(page).toHaveURL(/country=chile/);
+    await expect(page.getByRole("heading", { name: "Nouvèl Chili yo" })).toBeVisible();
+    await expect(page.locator(".news-country-select-value")).toContainText("Chili");
+  } else {
+    await expect(page.locator(".news-index-header")).toBeVisible();
+    await expect(page.locator(".news-mobile-header")).toBeHidden();
+    await expect(page.getByText("Pou Ayisyen nan peyi yo ye anpil la")).toBeVisible();
+    await expect(page.getByText("Jounal Vwayaj Ayisyen")).toBeVisible();
+    await expect(
+      page.getByText(
+        "Men sa k ap pase ak Ayisyen nan Chili, Brezil, Meksik, Etazini, Kanada, Frans ak Repiblik Dominikèn."
+      )
+    ).toBeVisible();
+    await expect(
+      page.locator(".news-country-filters").getByRole("link", { name: "Tout" })
+    ).toBeVisible();
+    await expect(
+      page.locator(".news-country-filters").getByRole("link", { name: "Repiblik Dominikèn" })
+    ).toBeVisible();
+  }
 });
 
 test("non-Creole locale routes redirect to Haitian Creole", async ({ request }) => {
