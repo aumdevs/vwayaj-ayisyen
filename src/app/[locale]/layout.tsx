@@ -10,6 +10,7 @@ import { BRAND } from "@/config/brand";
 import { getCountry, isCountryCode } from "@/lib/content/catalog";
 import { publicCopy } from "@/content/public-copy";
 import { COUNTRY_MIGRATION_GUIDES } from "@/content/migration-guides";
+import { getNewsArticle } from "@/content/agency";
 
 type LocaleLayoutProps = {
   children: ReactNode;
@@ -82,7 +83,10 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     faq: "Kesyon moun poze souvan | Preguntas viaje haitiano"
   };
   const guideMatch = path.match(/^travel\/(brazil|chile)\/from\/(.+)$/);
+  const newsSlug = path.match(/^news\/([a-z0-9-]+)$/)?.[1];
+  const newsArticle = newsSlug ? getNewsArticle(newsSlug) : undefined;
   const title =
+    newsArticle?.title ??
     seoTitles[path] ??
     (guideMatch
       ? `Soti ${guideMatch[2]} ale ${guideMatch[1] === "brazil" ? "Brezil" : "Chili"} | Gid Ayisyen etap pa etap`
@@ -116,15 +120,18 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
       "Vwayaj Ayisyen se yon paj Bendjy kreye pou bay Ayisyen enfòmasyon vwayaj pou Brezil ak Chili sèlman. Nou pa òganize vwayaj, nou pa pwomèt viza."
   };
   const description =
+    newsArticle?.summary ??
     seoDescriptions[path] ??
     (countryPathSegment && isCountryCode(countryPathSegment)
       ? COUNTRY_MIGRATION_GUIDES[countryPathSegment].summary[locale]
       : path === "about" || path === "contact"
         ? copy.footer.promise
         : BRAND.descriptions[locale]);
-  const socialImages = countryRecord
-    ? [{ url: countryRecord.image, alt: countryRecord.imageAlt[locale] }]
-    : [{ url: "/opengraph-image", width: 1200, height: 630, alt: BRAND.name }];
+  const socialImages = newsArticle
+    ? [{ url: newsArticle.image, alt: newsArticle.imageAlt }]
+    : countryRecord
+      ? [{ url: countryRecord.image, alt: countryRecord.imageAlt[locale] }]
+      : [{ url: "/opengraph-image", width: 1200, height: 630, alt: BRAND.name }];
   return {
     title: { absolute: title.includes(BRAND.name) ? title : `${title} · ${BRAND.name}` },
     keywords: [
@@ -153,14 +160,26 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     robots: allowIndexing
       ? { index: true, follow: true }
       : { index: false, follow: true, noarchive: true },
-    openGraph: {
-      type: "website",
-      title,
-      description,
-      url: localizedPath(canonicalLocale, path),
-      locale: { ht: "ht_HT", fr: "fr_FR", es: "es_ES", pt: "pt_BR", en: "en_US" }[locale],
-      images: socialImages
-    },
+    openGraph: newsArticle
+      ? {
+          type: "article",
+          title,
+          description,
+          url: localizedPath(canonicalLocale, path),
+          locale: "ht_HT",
+          images: socialImages,
+          publishedTime: newsArticle.publishedAt,
+          authors: ["Bendjy"],
+          section: newsArticle.country
+        }
+      : {
+          type: "website",
+          title,
+          description,
+          url: localizedPath(canonicalLocale, path),
+          locale: { ht: "ht_HT", fr: "fr_FR", es: "es_ES", pt: "pt_BR", en: "en_US" }[locale],
+          images: socialImages
+        },
     twitter: {
       card: "summary_large_image",
       title,
